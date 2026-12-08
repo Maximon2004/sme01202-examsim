@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>SME.01202 Prüfungssimulation — UNIFR BMS 1</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- ===================================================================
+       1. STARTBILDSCHIRM
+       =================================================================== -->
+  <section id="view-start" class="view">
+    <main class="start-shell">
+      <div class="editorial-kicker">
+        <span>Universität Freiburg (UNIFR)</span>
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>BSc Biomedizinische Wissenschaften (BMS 1)</span>
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Offline-Prüfungsmodus</span>
+      </div>
+      <h1 class="start-title">SME.01202 — Morphologische und funktionelle Grundlagen (Systeme Ia)</h1>
+      <p class="start-subtitle">
+        Realistische Prüfungssimulation nach offiziellem UNIFR-Blueprint: 60 Fragen (60 Punkte),
+        Typ A und Typ K&#8217;, integrierte Histologie- und Physiologie-Abbildungen sowie exakte SME-Notenskala ohne Rundung.
+      </p>
+
+      <div id="resume-banner" class="resume-banner hidden" role="status">
+        <div class="resume-banner-info">
+          <strong>Aktive Prüfung gespeichert</strong>
+          <span id="resume-summary">Fortschritt vorhanden.</span>
+        </div>
+        <div class="resume-actions">
+          <button id="btn-resume" type="button" class="btn btn-primary">Prüfung fortsetzen</button>
+          <button id="btn-discard-saved" type="button" class="btn">Verwerfen</button>
+        </div>
+      </div>
+
+      <div class="start-grid">
+        <div class="card">
+          <h2 class="section-heading">Prüfungs-Blueprint (SME.01202)</h2>
+          <table class="blueprint-table">
+            <thead>
+              <tr>
+                <th>Modul</th>
+                <th>Fragen / Punkte</th>
+              </tr>
+            </thead>
+            <tbody id="start-blueprint-body"></tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td>Total (inkl. TP-Integration &amp; <span id="start-visual-count">20</span> Bildfragen)</td>
+                <td id="start-total-count">60</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <ul class="rules-list">
+            <li><span class="rules-bullet">•</span><span><strong>Typ A (Fragen 1–39):</strong> 5 Optionen (A–E), 1 beste/korrekte Antwort (1.0 Punkt).</span></li>
+            <li><span class="rules-bullet">•</span><span><strong>Typ K&#8217; (Fragen 40–60):</strong> 4 unabhängige Aussagen (Wahr/Falsch): 4/4 = 1.0 Pkt., 3/4 = 0.5 Pkt., &le; 2/4 = 0 Pkt.</span></li>
+            <li><span class="rules-bullet">•</span><span><strong>Strikter Prüfungsmodus:</strong> Keine Lösungen oder Erklärungen bis zur Abgabe; stiller Zeittracker pro Frage.</span></li>
+            <li><span class="rules-bullet">•</span><span><strong>Bestehensgrenze (SME):</strong> 60.0 % = Note 4.0 (keine Rundung).</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="section-heading">Prüfungsdauer wählen</h2>
+          <div class="duration-options" role="radiogroup" aria-label="Prüfungsdauer">
+            <button type="button" class="duration-card selected" data-duration="120" aria-pressed="true">
+              <span>
+                <span class="duration-title">120 Minuten</span>
+                <span class="duration-desc">Strafferes Training (2.0 Min./Frage)</span>
+              </span>
+              <span class="duration-badge">Standard</span>
+            </button>
+            <button type="button" class="duration-card" data-duration="150" aria-pressed="false">
+              <span>
+                <span class="duration-title">150 Minuten</span>
+                <span class="duration-desc">Offizielle SME.01202-Zeit (2.5 Min./Frage)</span>
+              </span>
+              <span class="duration-badge">Offiziell</span>
+            </button>
+          </div>
+
+          <button id="btn-start-exam" type="button" class="btn btn-primary btn-full">
+            Prüfung starten
+          </button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================
+       2. PRÜFUNGSMODUS
+       =================================================================== -->
+  <section id="view-exam" class="view hidden">
+    <header class="exam-topbar">
+      <div class="exam-topbar-inner">
+        <div class="topbar-left">
+          <span class="brand-chip">SME.01202</span>
+          <span id="exam-progress-text" class="progress-pill tabular">Frage 1 / 60</span>
+          <span id="exam-answered-text" class="answered-pill tabular">0 / 60 beantwortet</span>
+        </div>
+        <div class="topbar-right">
+          <div id="exam-timer" class="timer-box tabular" aria-live="off">120:00</div>
+          <button id="btn-open-drawer" type="button" class="btn nav-drawer-btn" aria-label="Fragenübersicht öffnen">
+            1–60
+          </button>
+          <button id="btn-request-submit" type="button" class="btn btn-primary">
+            Prüfung abgeben
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <div class="exam-workspace">
+      <article class="question-card" aria-live="polite">
+        <div class="question-meta-row">
+          <div class="meta-badges">
+            <span id="q-num-badge" class="q-num-badge tabular">Frage 1</span>
+            <span id="q-type-badge" class="tag-pill type-badge">Typ A</span>
+            <span id="q-module-badge" class="tag-pill">SystemPhysiologie</span>
+            <span id="q-tp-badge" class="tag-pill tp-badge hidden">TP-Relevant</span>
+          </div>
+          <div class="question-tools">
+            <button id="btn-flag" type="button" class="tool-toggle" aria-pressed="false">
+              <span>&#9873;</span> Markiert
+            </button>
+            <button id="btn-conf-sicher" type="button" class="tool-toggle" aria-pressed="false">
+              Sicher
+            </button>
+            <button id="btn-conf-geraten" type="button" class="tool-toggle" aria-pressed="false">
+              Geraten
+            </button>
+          </div>
+        </div>
+
+        <p id="q-stem" class="question-stem"></p>
+
+        <figure id="q-figure" class="question-figure hidden">
+          <button id="btn-open-lightbox" type="button" class="figure-btn" aria-label="Abbildung vergrössern">
+            <img id="q-image" src="" alt="Prüfungsabbildung">
+          </button>
+          <figcaption class="figure-caption-bar">
+            <span id="q-image-caption"></span>
+            <span class="zoom-hint">Tippen zum Vergrössern</span>
+          </figcaption>
+        </figure>
+
+        <div id="q-interaction-area"></div>
+
+        <div class="question-nav-footer">
+          <button id="btn-prev" type="button" class="btn">&larr; Zurück</button>
+          <button id="btn-next" type="button" class="btn btn-primary">Weiter &rarr;</button>
+        </div>
+      </article>
+
+      <aside id="navigator-panel" class="navigator-panel" aria-label="Fragen-Navigator">
+        <div class="navigator-header">
+          <h2>Fragen 1–60</h2>
+          <button id="btn-close-drawer" type="button" class="btn navigator-close-btn" aria-label="Schliessen">&times;</button>
+        </div>
+        <div id="navigator-grid" class="navigator-grid"></div>
+        <div class="navigator-legend">
+          <div class="legend-item"><span class="legend-swatch ans"></span><span>Beantwortet</span></div>
+          <div class="legend-item"><span class="legend-swatch"></span><span>Offen</span></div>
+          <div class="legend-item"><span class="legend-swatch part"></span><span>Teilweise (K&#8217;)</span></div>
+          <div class="legend-item"><span class="legend-swatch flag"></span><span>Markiert</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       3. AUSWERTUNG & REVIEW
+       =================================================================== -->
+  <section id="view-review" class="view hidden">
+    <main class="review-shell">
+      <div class="review-topbar">
+        <div>
+          <div class="editorial-kicker">
+            <span>SME.01202 Auswertung</span>
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>Offizielle UNIFR-Notenskala (ohne Rundung)</span>
+          </div>
+          <h1 class="start-title" style="margin-bottom:0;">Prüfungsergebnis &amp; Detailanalyse</h1>
+        </div>
+        <button id="btn-new-attempt" type="button" class="btn btn-primary">Neue Prüfung starten</button>
+      </div>
+
+      <div class="review-hero">
+        <div class="card grade-card">
+          <span class="grade-label">SME-Note</span>
+          <div id="rev-grade" class="grade-value tabular">4.0</div>
+          <span id="rev-pass-pill" class="status-pill pass">Bestanden</span>
+          <div id="rev-score-sub" class="grade-sub tabular">36.0 / 60.0 Punkte (60.00 %)</div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-heading">Kennzahlen</h2>
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <div class="kpi-title">Gesamtpunktzahl</div>
+              <div id="kpi-points" class="kpi-num tabular">0.0 / 60</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-title">Prozent (exakt)</div>
+              <div id="kpi-percent" class="kpi-num tabular">0.00 %</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-title">Benötigte Zeit</div>
+              <div id="kpi-total-time" class="kpi-num tabular">00:00</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-title">&Oslash; Zeit / Frage</div>
+              <div id="kpi-avg-time" class="kpi-num tabular">0s</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-title">Sicher aber Falsch</div>
+              <div id="kpi-sicher-falsch" class="kpi-num warn-text tabular">0</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-title">Typ A / Typ K&#8217;</div>
+              <div id="kpi-type-split" class="kpi-num tabular">0 / 0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analytics-row">
+        <div class="card">
+          <h2 class="section-heading">Ergebnis nach Modul</h2>
+          <div id="rev-module-bars"></div>
+        </div>
+        <div class="card">
+          <h2 class="section-heading">Offizielle SME-Notenskala</h2>
+          <table class="scale-table">
+            <thead>
+              <tr><th>Schwelle</th><th>Note</th></tr>
+            </thead>
+            <tbody id="rev-scale-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="review-filters">
+        <div class="filter-pills" role="tablist" aria-label="Fragen filtern">
+          <button type="button" class="filter-pill active" data-filter="all">Alle (60)</button>
+          <button type="button" class="filter-pill" data-filter="wrong">Falsch / Teilpunkte</button>
+          <button type="button" class="filter-pill" data-filter="flagged">Markiert</button>
+          <button type="button" class="filter-pill" data-filter="slowest">Langsamste</button>
+          <button type="button" class="filter-pill" data-filter="sicher_falsch">Sicher aber Falsch</button>
+        </div>
+        <select id="rev-module-filter" class="module-select" aria-label="Modul filtern">
+          <option value="ALL">Alle Module</option>
+        </select>
+      </div>
+
+      <div id="review-list" class="review-list"></div>
+    </main>
+  </section>
+
+  <!-- ===================================================================
+       MODAL: PRÜFUNG ABGEBEN
+       =================================================================== -->
+  <div id="modal-submit" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="modal-card">
+      <h3 id="submit-modal-title">Prüfung jetzt abgeben?</h3>
+      <p style="margin:0;color:var(--ink-muted);font-size:0.93rem;">
+        Nach der Abgabe werden Ihre Antworten ausgewertet und Lösungen sowie Quellenverweise freigeschaltet.
+      </p>
+      <div class="modal-stats">
+        <div class="modal-stat-item">Beantwortet<strong id="sub-stat-answered">0</strong></div>
+        <div class="modal-stat-item">Unbeantwortet / Teilw.<strong id="sub-stat-unanswered">60</strong></div>
+        <div class="modal-stat-item">Markiert<strong id="sub-stat-flagged">0</strong></div>
+        <div class="modal-stat-item">Restzeit<strong id="sub-stat-time">120:00</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-cancel-submit" type="button" class="btn">Weiter prüfen</button>
+        <button id="btn-confirm-submit" type="button" class="btn btn-primary">Definitiv abgeben</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL: VOLLBILD-LIGHTBOX (PINCH-TO-ZOOM & PAN)
+       =================================================================== -->
+  <div id="modal-lightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Bildvergrösserung">
+    <div class="lightbox-toolbar">
+      <div id="lb-caption" class="lightbox-caption">Abbildung</div>
+      <div class="lightbox-controls">
+        <button id="lb-zoom-out" type="button" class="lb-btn" aria-label="Verkleinern">&minus;</button>
+        <button id="lb-zoom-reset" type="button" class="lb-btn tabular">100%</button>
+        <button id="lb-zoom-in" type="button" class="lb-btn" aria-label="Vergrössern">+</button>
+        <button id="lb-close" type="button" class="lb-btn" aria-label="Schliessen">&times;</button>
+      </div>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage">
+      <img id="lb-img" src="" alt="Vergrösserte Prüfungsabbildung">
+    </div>
+    <div class="lightbox-hint">Pinch-to-Zoom oder Doppeltippen zum Vergrössern &middot; Ziehen zum Verschieben &middot; Esc zum Schliessen</div>
+  </div>
+
+  <script src="./data/exam_1.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

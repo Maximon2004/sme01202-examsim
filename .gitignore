@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+scripts/
+extracted_cache/
+SME01202_Klausur.html
+.DS_Store
+*.log
+*.tmp
