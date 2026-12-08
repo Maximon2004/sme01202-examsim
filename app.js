@@ -200,7 +200,7 @@
 
   // Pure timing accumulator helper (testable in Node.js)
   function verifyPin(input) {
-    return String(input == null ? "" : input).trim() === PIN_CODE;
+    return String(input == null ? "" : input).trim() === "2027";
   }
 
   function commitElapsedToQuestion(state, nowMs) {
@@ -1342,6 +1342,29 @@
     }
   });
 
+  function attemptPinUnlock() {
+    var val = els.pinInput ? els.pinInput.value : "";
+    if (verifyPin(val)) {
+      markPinUnlocked();
+      if (els.pinInput) {
+        els.pinInput.value = "";
+        els.pinInput.classList.remove("is-error", "pin-shake");
+      }
+      if (els.pinError) els.pinError.textContent = "";
+      showView("start");
+      renderStartScreen();
+    } else {
+      if (els.pinError) els.pinError.textContent = "Falscher PIN";
+      if (els.pinInput) {
+        els.pinInput.value = "";
+        els.pinInput.classList.remove("pin-shake");
+        void els.pinInput.offsetWidth;
+        els.pinInput.classList.add("is-error", "pin-shake");
+        els.pinInput.focus();
+      }
+    }
+  }
+
   // PIN Gate Events
   if (els.pinInput) {
     els.pinInput.addEventListener("input", function () {
@@ -1354,31 +1377,23 @@
         els.pinError.textContent = "";
       }
     });
+
+    els.pinInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.keyCode === 13) {
+        e.preventDefault();
+        attemptPinUnlock();
+      }
+    });
+  }
+
+  if (els.btnPinUnlock) {
+    els.btnPinUnlock.addEventListener("click", attemptPinUnlock);
   }
 
   if (els.pinForm) {
     els.pinForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var val = els.pinInput ? els.pinInput.value : "";
-      if (verifyPin(val)) {
-        markPinUnlocked();
-        if (els.pinInput) {
-          els.pinInput.value = "";
-          els.pinInput.classList.remove("is-error", "pin-shake");
-        }
-        if (els.pinError) els.pinError.textContent = "";
-        showView("start");
-        renderStartScreen();
-      } else {
-        if (els.pinError) els.pinError.textContent = "Falscher PIN";
-        if (els.pinInput) {
-          els.pinInput.value = "";
-          els.pinInput.classList.remove("pin-shake");
-          void els.pinInput.offsetWidth;
-          els.pinInput.classList.add("is-error", "pin-shake");
-          els.pinInput.focus();
-        }
-      }
+      attemptPinUnlock();
     });
   }
 

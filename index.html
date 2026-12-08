@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>SME.01202 Prüfungssimulation — UNIFR BMS 1</title>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body>
   <!-- ===================================================================
@@ -23,21 +23,24 @@
       <p class="pin-subtitle">
         Bitte geben Sie den 4-stelligen PIN ein, um die Prüfungssimulation zu öffnen.
       </p>
-      <form id="pin-form" class="pin-form" autocomplete="off" novalidate>
+      <form id="pin-form" class="pin-form" autocomplete="off" novalidate onsubmit="return false;">
         <input
           id="pin-input"
           class="pin-input tabular"
-          type="password"
+          type="text"
           inputmode="numeric"
           pattern="[0-9]*"
           maxlength="4"
           placeholder="••••"
-          autocomplete="one-time-code"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
           aria-label="4-stelliger PIN"
           autofocus
         >
         <div id="pin-error" class="pin-error" role="alert" aria-live="assertive"></div>
-        <button id="btn-pin-unlock" type="submit" class="btn btn-primary btn-full">
+        <button id="btn-pin-unlock" type="button" class="btn btn-primary btn-full">
           Entsperren
         </button>
       </form>
@@ -340,7 +343,7 @@
     <div class="lightbox-hint">Pinch-to-Zoom oder Doppeltippen zum Vergrössern &middot; Ziehen zum Verschieben &middot; Esc zum Schliessen</div>
   </div>
 
-  <script src="./data/exam_1.js"></script>
-  <script src="./app.js"></script>
+  <script src="./data/exam_1.js?v=2"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>
