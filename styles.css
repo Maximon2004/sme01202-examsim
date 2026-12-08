@@ -607,6 +607,33 @@ button {
   background: #FFFFFF;
 }
 
+.svg-wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.svg-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.start-export-row {
+  margin-top: 10px;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
 .figure-caption-bar {
   display: flex;
   flex-wrap: wrap;

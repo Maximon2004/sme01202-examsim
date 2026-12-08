@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>SME.01202 Prüfungssimulation — UNIFR BMS 1</title>
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <title>Probeklausur 1 — SME.01202 (UNIFR BMS 1)</title>
+  <link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body>
   <!-- ===================================================================
@@ -59,7 +59,7 @@
         <span class="kicker-dot" aria-hidden="true"></span>
         <span>Offline-Prüfungsmodus</span>
       </div>
-      <h1 class="start-title">SME.01202 — Morphologische und funktionelle Grundlagen (Systeme Ia)</h1>
+      <h1 class="start-title">Probeklausur 1 — SME.01202: Morphologische und funktionelle Grundlagen (Systeme Ia)</h1>
       <p class="start-subtitle">
         Realistische Prüfungssimulation nach offiziellem UNIFR-Blueprint: 60 Fragen (60 Punkte),
         Typ A und Typ K&#8217;, integrierte Histologie- und Physiologie-Abbildungen sowie exakte SME-Notenskala ohne Rundung.
@@ -125,6 +125,11 @@
           <button id="btn-start-exam" type="button" class="btn btn-primary btn-full">
             Prüfung starten
           </button>
+          <div class="start-export-row">
+            <button id="btn-start-export-paper" type="button" class="btn btn-full">
+              Prüfungsbogen ohne Lösungen (.md)
+            </button>
+          </div>
         </div>
       </div>
     </main>
@@ -182,6 +187,7 @@
         <figure id="q-figure" class="question-figure hidden">
           <button id="btn-open-lightbox" type="button" class="figure-btn" aria-label="Abbildung vergrössern">
             <img id="q-image" src="" alt="Prüfungsabbildung">
+            <div id="q-svg-wrap" class="svg-wrap hidden"></div>
           </button>
           <figcaption class="figure-caption-bar">
             <span id="q-image-caption"></span>
@@ -227,7 +233,11 @@
           </div>
           <h1 class="start-title" style="margin-bottom:0;">Prüfungsergebnis &amp; Detailanalyse</h1>
         </div>
-        <button id="btn-new-attempt" type="button" class="btn btn-primary">Neue Prüfung starten</button>
+        <div class="review-actions">
+          <button id="btn-export-paper" type="button" class="btn">Prüfungsbogen (.md)</button>
+          <button id="btn-export-key" type="button" class="btn">Lösungsschlüssel (.md)</button>
+          <button id="btn-new-attempt" type="button" class="btn btn-primary">Neue Prüfung starten</button>
+        </div>
       </div>
 
       <div class="review-hero">
@@ -343,7 +353,7 @@
     <div class="lightbox-hint">Pinch-to-Zoom oder Doppeltippen zum Vergrössern &middot; Ziehen zum Verschieben &middot; Esc zum Schliessen</div>
   </div>
 
-  <script src="./data/exam_1.js?v=2"></script>
-  <script src="./app.js?v=2"></script>
+  <script src="./data/exam_1.js?v=3"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>

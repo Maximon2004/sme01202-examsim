@@ -1,19 +1,15 @@
 /**
- * SME.01202 - Morphologische und funktionelle Grundlagen: Systeme Ia
+ * Probeklausur 1 — SME.01202 (Morphologische und funktionelle Grundlagen: Systeme Ia)
  * Offizielle Prüfungssimulation (UNIFR BMS 1, 60 Fragen = 60 Punkte)
  *
  * Modulverteilung:
- *   - SystemPhysiologie : 18 Fragen (12 Typ A, 6 Typ K', 5 Bildfragen)
- *   - Lokom             : 15 Fragen (10 Typ A, 5 Typ K', 5 Bildfragen)
- *   - Zelle             : 12 Fragen ( 8 Typ A, 4 Typ K', 4 Bildfragen)
- *   - Inform            : 10 Fragen ( 6 Typ A, 4 Typ K', 3 Bildfragen)
- *   - Haut              :  5 Fragen ( 3 Typ A, 2 Typ K', 3 Bildfragen)
+ *   - SystemPhysiologie : 18 Fragen (12 Typ A, 6 Typ K')
+ *   - Lokom             : 15 Fragen (10 Typ A, 5 Typ K')
+ *   - Zelle             : 12 Fragen ( 8 Typ A, 4 Typ K')
+ *   - Inform            : 10 Fragen ( 6 Typ A, 4 Typ K')
+ *   - Haut              :  5 Fragen ( 3 Typ A, 2 Typ K')
  *
- * Typenverteilung:
- *   - Typ A  (Fragen 1–39)  : 39 Fragen (65.0 %), je 5 Optionen (A–E), 1 beste/korrekte Antwort
- *   - Typ K' (Fragen 40–60) : 21 Fragen (35.0 %), je 4 Aussagen (A–D), unabhängig Wahr/Falsch
- *
- * Klassisches Script-Bundle für 100 % Offline-Betrieb über file:// ohne CORS-Fehler.
+ * Visuals: 10 echte Histologie-/EM-Mikroskopiebilder (PNG) + 10 vollständig beschriftete SVG-Diagramme.
  */
 (function (global) {
   "use strict";
@@ -21,9 +17,9 @@
   var EXAM_DATA = {
   "meta": {
     "code": "SME.01202",
-    "title": "Morphologische und funktionelle Grundlagen – Systeme Ia",
+    "title": "Probeklausur 1 — SME.01202 (Systeme Ia · 60 Fragen)",
     "institution": "Universität Freiburg (UNIFR) – BSc in Biomedizinischen Wissenschaften (BMS 1)",
-    "examId": "exam_1",
+    "examId": "probeklausur_1",
     "totalQuestions": 60,
     "maxPoints": 60,
     "defaultDurationMinutes": 120,
@@ -63,34 +59,35 @@
       "topic": "Herz-Kreislauf-System: Hämodynamik",
       "type": "A",
       "tp_integrated": false,
-      "image": "./assets/images/q01_hkl_druckprofil.png",
-      "image_caption": "Profil von Druck, Strömungsgeschwindigkeit und Gesamtquerschnitt im Kreislauf.",
-      "stem": "Welche Aussage beschreibt anhand des abgebildeten Kreislaufprofils den Zusammenhang zwischen Gefässabschnitt, Druckabfall, Gesamtquerschnitt und Blutflussgeschwindigkeit im grossen Kreislauf am besten?",
+      "image": null,
+      "image_caption": "Hämodynamisches Kreislaufprofil (Druck, Gesamtquerschnitt und Flussgeschwindigkeit).",
+      "stem": "Analysieren Sie das abgebildete hämodynamische Kreislaufprofil: Warum steigt die Flussgeschwindigkeit nach dem Kapillarminimum (~0.05 cm/s) bis in die Hohlvenen wieder auf ~15 cm/s an, obwohl der mittlere Blutdruck dort nur noch ~4 mmHg beträgt?",
       "options": [
         {
           "key": "A",
-          "text": "Der grösste mittlere Druckabfall im systemischen Kreislauf erfolgt entlang der grossen elastischen Arterien vor den Arteriolen."
+          "text": "Weil die glatte Muskulatur der Hohlvenen durch rhythmische Peristaltik einen Drucksprung auf 95 mmHg erzeugt"
         },
         {
           "key": "B",
-          "text": "Die Blutflussgeschwindigkeit ist in den Kapillaren minimal, weil dort der Gesamtquerschnitt aller parallel geschalteten Gefässe maximal ist."
+          "text": "Weil bei konstantem Gesamtzeitvolumen (I = A · v) der Gesamtquerschnitt von ~4500 cm² in den Kapillaren Richtung Venen wieder drastisch abnimmt"
         },
         {
           "key": "C",
-          "text": "Die Blutflussgeschwindigkeit erreicht in den Hohlvenen ihr absolutes Minimum, da der venöse Druck unter 10 mmHg fällt."
+          "text": "Weil die Blutviskosität in den Hohlvenen durch Hämokonzentration um das Dreissigfache ansteigt"
         },
         {
           "key": "D",
-          "text": "In den Lungenkapillaren liegt der mittlere hydrostatische Druck bei etwa 80–90 mmHg, um den Gasaustausch zu sichern."
+          "text": "Weil der Gesamtquerschnitt aller Hohlvenen grösser ist als der aller systemischen Kapillaren zusammen"
         },
         {
           "key": "E",
-          "text": "Der Gesamtquerschnitt der Aorta ist grösser als der Gesamtquerschnitt aller systemischen Kapillaren zusammen."
+          "text": "Weil die Arteriolen ihren Strömungswiderstand hinter den Kapillaren auf 120 mmHg zurückstellen"
         }
       ],
       "correct": "B",
-      "explanation": "Nach der Kontinuitätsgleichung (Q = v · A) bleibt das Herzzeitvolumen über alle Gefässabschnitte konstant; da die Kapillaren parallel geschaltet sind und einen riesigen Gesamtquerschnitt (~3000 cm² vs. ~4 cm² in der Aorta) bilden, sinkt die Strömungsgeschwindigkeit dort auf ein Minimum (< 0.1 cm/s). Der steilste Druckabfall findet in den Arteriolen (Widerstandsgefässe) statt, nicht in den grossen Arterien (A falsch). In den Venen steigt die Geschwindigkeit durch den abnehmenden Gesamtquerschnitt wieder an (C falsch). Der Lungenkreislauf ist ein Niederdrucksystem mit ~15 mmHg Mitteldruck in den Pulmonalarterien (D falsch), und der Aortenquerschnitt ist viel kleiner als der Kapillarquerschnitt (E falsch).",
-      "source_ref": "2.01-2.04 - Einführung des Herz-Kreislauf-Systems (Zhihong Yang).pdf, S. 17"
+      "explanation": "Nach der Kontinuitätsgleichung (Stromstärke I = Gesamtquerschnitt A × mittlere Geschwindigkeit v) verhält sich v umgekehrt proportional zum Gesamtquerschnitt. In den Kapillaren sinkt v durch den maximalen Gesamtquerschnitt (~4500 cm²) auf ~0.05 cm/s; Richtung Venen und Hohlvenen vereinigen sich die Gefässe wieder zu einem kleinen Gesamtquerschnitt, sodass v trotz tiefem Druck (~4 mmHg) wieder ansteigt (B richtig).",
+      "source_ref": "2.01-2.04 - Einführung des Herz-Kreislauf-Systems (Zhihong Yang).pdf, S. 17",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 440\" width=\"760\" height=\"440\" style=\"max-width:100%;height:auto;display:block;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;\"><defs>\n  <marker id=\"arr-ink\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1A1A19\"/>\n  </marker>\n  <marker id=\"arr-blue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2E5A88\"/>\n  </marker>\n  <marker id=\"arr-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B83B3B\"/>\n  </marker>\n  <marker id=\"arr-green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#348753\"/>\n  </marker>\n  <marker id=\"arr-amber\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B87A1E\"/>\n  </marker>\n</defs><rect x=\"1\" y=\"1\" width=\"758\" height=\"438\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CEC8BA\" stroke-width=\"1.5\"/><text x=\"38\" y=\"34\" font-size=\"16\" font-weight=\"700\" fill=\"#1A1A19\" font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif\">Hämodynamisches Profil des grossen Kreislaufs (Druck, Querschnitt, Geschwindigkeit)</text><line x1=\"125\" y1=\"54\" x2=\"125\" y2=\"395\" stroke=\"#ECE8DF\" stroke-width=\"1\"/><line x1=\"215\" y1=\"54\" x2=\"215\" y2=\"395\" stroke=\"#ECE8DF\" stroke-width=\"1\"/><line x1=\"305\" y1=\"54\" x2=\"305\" y2=\"395\" stroke=\"#ECE8DF\" stroke-width=\"1\"/><line x1=\"405\" y1=\"54\" x2=\"405\" y2=\"395\" stroke=\"#ECE8DF\" stroke-width=\"1\"/><line x1=\"505\" y1=\"54\" x2=\"505\" y2=\"395\" stroke=\"#ECE8DF\" stroke-width=\"1\"/><line x1=\"595\" y1=\"54\" x2=\"595\" y2=\"395\" stroke=\"#ECE8DF\" stroke-width=\"1\"/><line x1=\"685\" y1=\"54\" x2=\"685\" y2=\"395\" stroke=\"#ECE8DF\" stroke-width=\"1\"/>\n    <!-- Panel 1: Druck -->\n    <rect x=\"95\" y=\"54\" width=\"625\" height=\"106\" fill=\"none\" stroke=\"#CEC8BA\"/>\n    <text x=\"86\" y=\"72\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">120</text>\n    <text x=\"86\" y=\"115\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">60</text>\n    <text x=\"86\" y=\"156\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">0</text>\n    <text x=\"20\" y=\"108\" font-size=\"12\" font-weight=\"700\" fill=\"#B83B3B\">Druck</text>\n    <text x=\"20\" y=\"124\" font-size=\"11\" fill=\"#5E5D57\">(mmHg)</text>\n    <polyline points=\"125,68 215,74 305,104\" fill=\"none\" stroke=\"#B83B3B\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n    <polyline points=\"125,84 215,90 305,118\" fill=\"none\" stroke=\"#B83B3B\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n    <polyline points=\"125,75 215,82 305,112 405,134 505,142 595,148 685,152\" fill=\"none\" stroke=\"#B83B3B\" stroke-width=\"3\"/>\n    <text x=\"128\" y=\"63\" font-size=\"11\" font-weight=\"600\" fill=\"#B83B3B\">120/80 (MAP 95)</text>\n    <text x=\"316\" y=\"96\" font-size=\"11\" font-weight=\"600\" fill=\"#B83B3B\">Grösster ΔP (85→35)</text>\n    <text x=\"415\" y=\"130\" font-size=\"11\" fill=\"#B83B3B\">~20 mmHg</text>\n    <text x=\"640\" y=\"144\" font-size=\"11\" fill=\"#B83B3B\">~4 mmHg</text>\n\n    <!-- Panel 2: Gesamtquerschnitt -->\n    <rect x=\"95\" y=\"172\" width=\"625\" height=\"98\" fill=\"none\" stroke=\"#CEC8BA\"/>\n    <text x=\"86\" y=\"186\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">4500</text>\n    <text x=\"86\" y=\"264\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">2.5</text>\n    <text x=\"20\" y=\"216\" font-size=\"12\" font-weight=\"700\" fill=\"#2E5A88\">Querschnitt</text>\n    <text x=\"20\" y=\"232\" font-size=\"11\" fill=\"#5E5D57\">(cm²)</text>\n    <polyline points=\"125,258 215,254 305,246 405,182 505,235 595,250 685,256\" fill=\"none\" stroke=\"#2E5A88\" stroke-width=\"3\"/>\n    <circle cx=\"405\" cy=\"182\" r=\"4.5\" fill=\"#2E5A88\"/>\n    <text x=\"415\" y=\"192\" font-size=\"11\" font-weight=\"700\" fill=\"#2E5A88\">Maximum (~4500 cm²)</text>\n\n    <!-- Panel 3: Geschwindigkeit -->\n    <rect x=\"95\" y=\"282\" width=\"625\" height=\"106\" fill=\"none\" stroke=\"#CEC8BA\"/>\n    <text x=\"86\" y=\"298\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">35</text>\n    <text x=\"86\" y=\"382\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">0</text>\n    <text x=\"20\" y=\"328\" font-size=\"12\" font-weight=\"700\" fill=\"#348753\">Tempo v</text>\n    <text x=\"20\" y=\"344\" font-size=\"11\" fill=\"#5E5D57\">(cm/s)</text>\n    <polyline points=\"125,295 215,305 305,332 405,375 505,362 595,342 685,326\" fill=\"none\" stroke=\"#348753\" stroke-width=\"3\"/>\n    <circle cx=\"405\" cy=\"375\" r=\"4.5\" fill=\"#348753\"/>\n    <text x=\"415\" y=\"352\" font-size=\"11\" font-weight=\"700\" fill=\"#348753\">Minimum (~0.05 cm/s)</text>\n    <text x=\"615\" y=\"318\" font-size=\"11\" fill=\"#348753\">Wiederanstieg ~15 cm/s</text>\n    <text x=\"125\" y=\"418\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1A1A19\">Aorta</text><text x=\"215\" y=\"418\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1A1A19\">Arterien</text><text x=\"305\" y=\"418\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1A1A19\">Arteriolen</text><text x=\"405\" y=\"418\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1A1A19\">Kapillaren</text><text x=\"505\" y=\"418\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1A1A19\">Venolen</text><text x=\"595\" y=\"418\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1A1A19\">Venen</text><text x=\"685\" y=\"418\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1A1A19\">Hohlvenen</text></svg>"
     },
     {
       "id": 2,
@@ -104,23 +101,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Purkinje-Fasern mit etwa 60 Schlägen/min"
+          "text": "Purkinje-Fasern mit etwa 60 Schlägen pro Minute"
         },
         {
           "key": "B",
-          "text": "Arbeitsmyokard der Vorhöfe mit etwa 75 Schlägen/min"
+          "text": "Arbeitsmyokard der Vorhöfe mit etwa 75 Schlägen pro Minute"
         },
         {
           "key": "C",
-          "text": "AV-Knoten (Atrioventrikularknoten) mit etwa 40 Schlägen/min"
+          "text": "AV-Knoten (Atrioventrikularknoten) mit rund 40 Schlägen/min"
         },
         {
           "key": "D",
-          "text": "His-Bündel mit etwa 15 Schlägen/min"
+          "text": "His-Bündel im Ventrikelseptum mit rund 15 Schlägen/min"
         },
         {
           "key": "E",
-          "text": "Arbeitsmyokard der Ventrikel mit etwa 80 Schlägen/min"
+          "text": "Arbeitsmyokard der Ventrikel mit etwa 80 Schlägen pro Minute"
         }
       ],
       "correct": "C",
@@ -168,34 +165,35 @@
       "topic": "Respiratorisches System: O2-Transport & CO-Vergiftung",
       "type": "A",
       "tp_integrated": false,
-      "image": "./assets/images/q04_hb_co_kurve.png",
-      "image_caption": "Sauerstoffkonzentration im Blut in Abhängigkeit vom Sauerstoffpartialdruck (PO2) unter drei Bedingungen.",
-      "stem": "Das Diagramm zeigt die Sauerstoffkonzentration im Blut als Funktion des PO2 für Normalblut (Kurve A) sowie für zwei pathologische Zustände (Kurve B und Kurve C). Welcher Zustand entspricht Kurve B und warum?",
+      "image": null,
+      "image_caption": "Sauerstoffkonzentration [O2] gegen PO2 bei Normalblut, 50 % Anämie und 50 % CO-Vergiftung.",
+      "stem": "Vergleichen Sie anhand des abgebildeten O2-Bindungsdiagramms die beiden pathologischen Zustände bei einem kapillären Gewebe-PO2 von 40 mmHg: Warum verursacht die 50 % CO-Vergiftung eine deutlich schwerere Gewebehypoxie als eine 50 % Anämie, obwohl beide ein identisches Maximum von ~100 mL O2/L erreichen?",
       "options": [
         {
           "key": "A",
-          "text": "50 % Anämie, weil die Gesamtkapazität halbiert und die Kurve bei erhaltener Kooperativität nach rechts verlagert bleibt."
+          "text": "Weil CO das Hämoglobin in der T-Konformation fixiert und P50 auf über 60 mmHg nach rechts verschiebt"
         },
         {
           "key": "B",
-          "text": "50 % CO-Intoxikation (HbCO), weil CO die verbleibenden O2-Bindungsstellen blockiert, die Kooperativität aufhebt und die Kurve linksverlagert-hyperbolisch wird."
+          "text": "Weil gebundenes CO die R-Konformation stabilisiert (Linksverschiebung, hyperbolisch) und die O2-Abgabe ans Gewebe bei 40 mmHg hemmt"
         },
         {
           "key": "C",
-          "text": "Respiratorische Azidose (Bohr-Effekt), da ein Abfall des pH-Werts die O2-Affinität des Hämoglobins stark erhöht."
+          "text": "Weil bei Anämie der physikalisch gelöste Sauerstoff im Plasma um den Faktor zehn ansteigt"
         },
         {
           "key": "D",
-          "text": "Polycythämie, weil eine erhöhte Erythrozytenzahl das Plateau auf 100 mL O2/L absenkt."
+          "text": "Weil CO den alveolären Sauerstoffpartialdruck (PAO2) auf unter 20 mmHg absenkt"
         },
         {
           "key": "E",
-          "text": "Höhenadaptation mit erhöhtem 2,3-BPG, weil dadurch die O2-Affinität des Hämoglobins linksverlagert wird."
+          "text": "Weil bei 50 % Anämie die sigmoide Kooperativität verloren geht und kein O2 unter 60 mmHg abgegeben wird"
         }
       ],
       "correct": "B",
-      "explanation": "Sowohl bei 50 % Anämie (Kurve C) als auch bei 50 % CO-Vergiftung (Kurve B) sinkt die maximale O2-Transportkapazität auf ~100 mL O2/L (halbes Plateau). Bei der CO-Intoxikation stabilisiert gebundenes CO jedoch die R-Konformation des Hämoglobins: Der kooperative Effekt geht verloren, die Kurve wird hyperbolisch und nach links verschoben (höhere Affinität bei tiefem PO2, daher schlechtere O2-Abgabe ans Gewebe und schwere Hypoxie). Kurve C zeigt eine 50-%-Anämie mit normaler sigmoider Form (A falsch). Azidose und erhöhtes 2,3-BPG verschieben die Kurve nach rechts, nicht nach links (C, E falsch).",
-      "source_ref": "3.01-3.04 - Système respiratoire (David Hoogewijs).pdf, S. 30"
+      "explanation": "Wie im Diagramm sichtbar, verlaufen bei 50 % CO-Vergiftung die Kurve hyperbolisch und linksverlagert: Gebundenes CO blockiert Bindungsstellen und erhöht zugleich die O2-Affinität der übrigen Untereinheiten (R-Zustand). Bei PO2 = 40 mmHg bleibt daher fast der gesamte O2 am HbCO gebunden und kann kaum ans Gewebe abgegeben werden, während bei reiner Anämie (normale P50 ≈ 26 mmHg, sigmoidal) das O2 normal abgeladen wird (B richtig).",
+      "source_ref": "3.01-3.04 - Système respiratoire (David Hoogewijs).pdf, S. 30",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 440\" width=\"760\" height=\"440\" style=\"max-width:100%;height:auto;display:block;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;\"><defs>\n  <marker id=\"arr-ink\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1A1A19\"/>\n  </marker>\n  <marker id=\"arr-blue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2E5A88\"/>\n  </marker>\n  <marker id=\"arr-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B83B3B\"/>\n  </marker>\n  <marker id=\"arr-green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#348753\"/>\n  </marker>\n  <marker id=\"arr-amber\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B87A1E\"/>\n  </marker>\n</defs><rect x=\"1\" y=\"1\" width=\"758\" height=\"438\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CEC8BA\" stroke-width=\"1.5\"/><text x=\"38\" y=\"34\" font-size=\"16\" font-weight=\"700\" fill=\"#1A1A19\" font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif\">Sauerstoffgehalt [O₂] bei Normalblut, 50 % Anämie und 50 % CO-Intoxikation</text><line x1=\"89\" y1=\"365.0\" x2=\"95\" y2=\"365.0\" stroke=\"#1A1A19\"/><line x1=\"95\" y1=\"365.0\" x2=\"675\" y2=\"365.0\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"369.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">0</text><line x1=\"89\" y1=\"300.2\" x2=\"95\" y2=\"300.2\" stroke=\"#1A1A19\"/><line x1=\"95\" y1=\"300.2\" x2=\"675\" y2=\"300.2\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"304.2\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">50</text><line x1=\"89\" y1=\"235.5\" x2=\"95\" y2=\"235.5\" stroke=\"#1A1A19\"/><line x1=\"95\" y1=\"235.5\" x2=\"675\" y2=\"235.5\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"239.5\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">100</text><line x1=\"89\" y1=\"170.7\" x2=\"95\" y2=\"170.7\" stroke=\"#1A1A19\"/><line x1=\"95\" y1=\"170.7\" x2=\"675\" y2=\"170.7\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"174.7\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">150</text><line x1=\"89\" y1=\"105.9\" x2=\"95\" y2=\"105.9\" stroke=\"#1A1A19\"/><line x1=\"95\" y1=\"105.9\" x2=\"675\" y2=\"105.9\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"109.9\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">200</text><line x1=\"95.0\" y1=\"365\" x2=\"95.0\" y2=\"371\" stroke=\"#1A1A19\"/><text x=\"95.0\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">0</text><line x1=\"200.5\" y1=\"365\" x2=\"200.5\" y2=\"371\" stroke=\"#1A1A19\"/><text x=\"200.5\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">20</text><line x1=\"305.9\" y1=\"365\" x2=\"305.9\" y2=\"371\" stroke=\"#1A1A19\"/><text x=\"305.9\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">40</text><line x1=\"411.4\" y1=\"365\" x2=\"411.4\" y2=\"371\" stroke=\"#1A1A19\"/><text x=\"411.4\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">60</text><line x1=\"516.8\" y1=\"365\" x2=\"516.8\" y2=\"371\" stroke=\"#1A1A19\"/><text x=\"516.8\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">80</text><line x1=\"622.3\" y1=\"365\" x2=\"622.3\" y2=\"371\" stroke=\"#1A1A19\"/><text x=\"622.3\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">100</text>\n    <line x1=\"95\" y1=\"365\" x2=\"685\" y2=\"365\" stroke=\"#1A1A19\" stroke-width=\"1.8\" marker-end=\"url(#arr-ink)\"/>\n    <line x1=\"95\" y1=\"365\" x2=\"95\" y2=\"70\" stroke=\"#1A1A19\" stroke-width=\"1.8\" marker-end=\"url(#arr-ink)\"/>\n    <text x=\"390\" y=\"418\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1A1A19\">Sauerstoffpartialdruck PO₂ (mmHg)</text>\n    <text x=\"26\" y=\"220\" transform=\"rotate(-90 26 220)\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1A1A19\">O₂-Konzentration [O₂] (mL O₂ / L Blut)</text>\n\n    <!-- Venous / Arterial markers -->\n    <line x1=\"305.9\" y1=\"80\" x2=\"305.9\" y2=\"365\" stroke=\"#CEC8BA\" stroke-dasharray=\"4 4\"/>\n    <text x=\"305.9\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5E5D57\">Gewebe (40 mmHg)</text>\n    <line x1=\"595.9\" y1=\"80\" x2=\"595.9\" y2=\"365\" stroke=\"#CEC8BA\" stroke-dasharray=\"4 4\"/>\n    <text x=\"595.9\" y=\"74\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5E5D57\">Arteriell (95 mmHg)</text>\n\n    <polyline points=\"95.0,365.0 110.8,364.2 126.6,360.2 142.5,351.3 158.3,337.2 174.1,318.5 189.9,296.9 205.7,274.0 221.5,251.7 237.4,231.1 253.2,212.8 269.0,196.9 284.8,183.3 300.6,171.9 316.5,162.3 332.3,154.2 348.1,147.4 363.9,141.7 379.7,136.9 395.5,132.8 411.4,129.3 427.2,126.3 443.0,123.7 458.8,121.4 474.6,119.4 490.5,117.7 506.3,116.2 522.1,114.9 537.9,113.7 553.7,112.6 569.5,111.6 585.4,110.7 601.2,110.0 617.0,109.2 632.8,108.6 648.6,108.0\" fill=\"none\" stroke=\"#348753\" stroke-width=\"3.2\"/>\n    <polyline points=\"95.0,365.0 110.8,345.4 126.6,326.4 142.5,311.4 158.3,299.8 174.1,290.7 189.9,283.5 205.7,277.6 221.5,272.9 237.4,268.9 253.2,265.6 269.0,262.7 284.8,260.2 300.6,258.1 316.5,256.2 332.3,254.5 348.1,253.0 363.9,251.7 379.7,250.5 395.5,249.4 411.4,248.4 427.2,247.5 443.0,246.6 458.8,245.9 474.6,245.1 490.5,244.4 506.3,243.8 522.1,243.2 537.9,242.6 553.7,242.1 569.5,241.6 585.4,241.1 601.2,240.7 617.0,240.3 632.8,239.8 648.6,239.4\" fill=\"none\" stroke=\"#B83B3B\" stroke-width=\"3\" stroke-dasharray=\"7 3\"/>\n    <polyline points=\"95.0,365.0 110.8,364.5 126.6,362.5 142.5,358.0 158.3,350.9 174.1,341.5 189.9,330.6 205.7,319.1 221.5,307.9 237.4,297.5 253.2,288.3 269.0,280.3 284.8,273.5 300.6,267.7 316.5,262.8 332.3,258.7 348.1,255.3 363.9,252.4 379.7,249.9 395.5,247.8 411.4,246.0 427.2,244.4 443.0,243.1 458.8,241.9 474.6,240.8 490.5,239.9 506.3,239.1 522.1,238.4 537.9,237.7 553.7,237.1 569.5,236.6 585.4,236.1 601.2,235.6 617.0,235.2 632.8,234.8 648.6,234.4\" fill=\"none\" stroke=\"#2E5A88\" stroke-width=\"3\"/>\n\n    <!-- Direct curve labels -->\n    <rect x=\"440\" y=\"128\" width=\"248\" height=\"44\" rx=\"6\" fill=\"#EAF3ED\" stroke=\"#348753\"/>\n    <text x=\"450\" y=\"147\" font-size=\"12\" font-weight=\"700\" fill=\"#348753\">Normalblut ([Hb] = 150 g/L)</text>\n    <text x=\"450\" y=\"163\" font-size=\"11\" fill=\"#1A1A19\">sigmoidal · P₅₀ ≈ 26 mmHg · Max ~200 mL/L</text>\n\n    <rect x=\"135\" y=\"196\" width=\"236\" height=\"44\" rx=\"6\" fill=\"#FBEAEA\" stroke=\"#B83B3B\"/>\n    <text x=\"145\" y=\"215\" font-size=\"12\" font-weight=\"700\" fill=\"#B83B3B\">50 % CO-Vergiftung (50 % HbCO)</text>\n    <text x=\"145\" y=\"231\" font-size=\"11\" fill=\"#1A1A19\">hyperbolisch &amp; linksverlagert (Max ~100 mL/L)</text>\n\n    <rect x=\"440\" y=\"268\" width=\"248\" height=\"44\" rx=\"6\" fill=\"#EDF3F9\" stroke=\"#2E5A88\"/>\n    <text x=\"450\" y=\"287\" font-size=\"12\" font-weight=\"700\" fill=\"#2E5A88\">50 % Anämie ([Hb] = 75 g/L)</text>\n    <text x=\"450\" y=\"303\" font-size=\"11\" fill=\"#1A1A19\">sigmoidal · P₅₀ ≈ 26 mmHg · Max ~100 mL/L</text></svg>"
     },
     {
       "id": 5,
@@ -209,11 +207,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Hemmung des apikalen ENaC-Kanals im Sammelrohr; führt zu Hyperkaliämie."
+          "text": "Hemmung des apikalen ENaC-Kanals im Sammelrohr; führt zu ausgeprägter Hyperkaliämie."
         },
         {
           "key": "B",
-          "text": "Blockade der basolateralen Na+-K+-ATPase im distalen Konvolut (DCT); führt zu Hyperkalzämie."
+          "text": "Blockade der basolateralen Na+-K+-ATPase im distalen Tubulus; führt zu Hyperkalzämie."
         },
         {
           "key": "C",
@@ -221,11 +219,11 @@
         },
         {
           "key": "D",
-          "text": "Antagonismus am V2-Rezeptor der Hauptzellen des Sammelrohrs; verhindert den Einbau von Aquaporin-2."
+          "text": "Antagonismus am V2-Rezeptor im Sammelrohr; blockiert den Einbau von Aquaporin-2."
         },
         {
           "key": "E",
-          "text": "Hemmung des Na+-K+-2Cl−-Kotransporters (NKCC2) in der dicken aufsteigenden Henle-Schleife (TAL); kann zu Hypokaliämie führen."
+          "text": "Hemmung des NKCC2-Kotransporters in der dicken aufsteigenden Henle-Schleife; Hypokaliämie."
         }
       ],
       "correct": "E",
@@ -238,34 +236,35 @@
       "topic": "Renales System: Intrarenale Hämodynamik",
       "type": "A",
       "tp_integrated": false,
-      "image": "./assets/images/q07_renal_druckprofil.png",
+      "image": null,
       "image_caption": "Verlauf des intravaskulären hydrostatischen Drucks entlang der Nierengefässe.",
-      "stem": "Welcher Wert entspricht bei einem normalen systemischen arteriellen Druck dem mit «?» markierten mittleren hydrostatischen Druck in den Glomeruluskapillaren, und welche Gefässreaktion würde diesen Druck direkt steigern?",
+      "stem": "Betrachten Sie die beiden hintereinandergeschalteten Arteriolen im intrarenalen Druckprofil (P_glom ≈ 55 mmHg, Peritubulär ≈ 18 mmHg). Welche Gefässreaktion steigert gleichzeitig den glomerulären Filtrationsdruck (P_glom) UND senkt den hydrostatischen Druck in den nachgeschalteten peritubulären Kapillaren?",
       "options": [
         {
           "key": "A",
-          "text": "~20 mmHg; Vasokonstriktion der afferenten Arteriole (↑ Raff)"
+          "text": "Vasodilatation der afferenten Arteriole (↓ R_aff) bei unveränderter efferenter Arteriole"
         },
         {
           "key": "B",
-          "text": "~50–55 mmHg; Vasokonstriktion der afferenten Arteriole (↑ Raff) und Vasodilatation der efferenten Arteriole (↓ Reff)"
+          "text": "Vasokonstriktion der afferenten Arteriole (↑ R_aff) kombiniert mit Dilatation der efferenten Arteriole (↓ R_eff)"
         },
         {
           "key": "C",
-          "text": "~95 mmHg; Vasodilatation der efferenten Arteriole (↓ Reff)"
+          "text": "Isolierte Vasodilatation der efferenten Arteriole (↓ R_eff) bei konstantem R_aff"
         },
         {
           "key": "D",
-          "text": "~50–55 mmHg; Vasodilatation der afferenten Arteriole (↓ Raff) oder Vasokonstriktion der efferenten Arteriole (↑ Reff)"
+          "text": "Vasokonstriktion der efferenten Arteriole (↑ R_eff) bei unveränderter afferenter Arteriole"
         },
         {
           "key": "E",
-          "text": "~10 mmHg; Aktivierung des tubuloglomerulären Feedbacks durch erhöhtes NaCl an der Macula densa"
+          "text": "Gleichzeitige maximal starke Vasokonstriktion sowohl von R_aff als auch von V. renalis"
         }
       ],
       "correct": "D",
-      "explanation": "Die Glomeruluskapillaren liegen zwischen zwei Arteriolen (afferent und efferent) und weisen daher einen deutlich höheren hydrostatischen Druck (~50–55 mmHg) als gewöhnliche systemische Kapillaren (~15–20 mmHg in den peritubulären Kapillaren) auf. Eine präglomeruläre Vasodilatation (↓ Raff) oder eine postglomeruläre Vasokonstriktion (↑ Reff) erhöht den Druck in den Glomeruluskapillaren (Pglom) und damit die GFR. Umgekehrt senken ↑ Raff oder ↓ Reff den glomerulären Kapillardruck (A, C, B falsch).",
-      "source_ref": "4.03-4.04 - Système rénal 2 (David Hoogewijs).pdf, S. 8"
+      "explanation": "Eine Konstriktion der efferenten Arteriole (↑ R_eff) staut das Blut vor diesem Widerstand auf und erhöht damit P_glom (~55 → >60 mmHg), während dahinter (in den peritubulären Kapillaren) ein grösserer Druckabfall stattfindet und der peritubuläre Druck sinkt (< 18 mmHg, D richtig). Eine Dilatation von R_aff (A) steigert beide Drücke; eine Konstriktion von R_aff oder Dilatation von R_eff senkt P_glom (B, C falsch).",
+      "source_ref": "4.03-4.04 - Système rénal 2 (David Hoogewijs).pdf, S. 8",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 440\" width=\"760\" height=\"440\" style=\"max-width:100%;height:auto;display:block;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;\"><defs>\n  <marker id=\"arr-ink\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1A1A19\"/>\n  </marker>\n  <marker id=\"arr-blue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2E5A88\"/>\n  </marker>\n  <marker id=\"arr-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B83B3B\"/>\n  </marker>\n  <marker id=\"arr-green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#348753\"/>\n  </marker>\n  <marker id=\"arr-amber\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B87A1E\"/>\n  </marker>\n</defs><rect x=\"1\" y=\"1\" width=\"758\" height=\"438\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CEC8BA\" stroke-width=\"1.5\"/><text x=\"38\" y=\"34\" font-size=\"16\" font-weight=\"700\" fill=\"#1A1A19\" font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif\">Intrarenales Druckprofil entlang zweier serieller Widerstandsarteriolen</text><line x1=\"90\" y1=\"360.0\" x2=\"700\" y2=\"360.0\" stroke=\"#ECE8DF\"/><text x=\"80\" y=\"364.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">0</text><line x1=\"90\" y1=\"309.1\" x2=\"700\" y2=\"309.1\" stroke=\"#ECE8DF\"/><text x=\"80\" y=\"313.1\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">20</text><line x1=\"90\" y1=\"258.2\" x2=\"700\" y2=\"258.2\" stroke=\"#ECE8DF\"/><text x=\"80\" y=\"262.2\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">40</text><line x1=\"90\" y1=\"207.3\" x2=\"700\" y2=\"207.3\" stroke=\"#ECE8DF\"/><text x=\"80\" y=\"211.3\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">60</text><line x1=\"90\" y1=\"156.4\" x2=\"700\" y2=\"156.4\" stroke=\"#ECE8DF\"/><text x=\"80\" y=\"160.4\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">80</text><line x1=\"90\" y1=\"105.5\" x2=\"700\" y2=\"105.5\" stroke=\"#ECE8DF\"/><text x=\"80\" y=\"109.5\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">100</text>\n    <line x1=\"90\" y1=\"360\" x2=\"710\" y2=\"360\" stroke=\"#1A1A19\" stroke-width=\"1.8\" marker-end=\"url(#arr-ink)\"/>\n    <line x1=\"90\" y1=\"360\" x2=\"90\" y2=\"65\" stroke=\"#1A1A19\" stroke-width=\"1.8\" marker-end=\"url(#arr-ink)\"/>\n    <text x=\"26\" y=\"220\" transform=\"rotate(-90 26 220)\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1A1A19\">Hydrostatischer Druck P (mmHg)</text>\n\n    <!-- Highlight bands for arterioles -->\n    <rect x=\"210\" y=\"75\" width=\"75\" height=\"285\" fill=\"#FDF5E6\" opacity=\"0.65\"/>\n    <text x=\"247\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#B87A1E\">Afferente</text>\n    <text x=\"247\" y=\"109\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#B87A1E\">Arteriole (R_aff)</text>\n\n    <rect x=\"395\" y=\"75\" width=\"75\" height=\"285\" fill=\"#EDF3F9\" opacity=\"0.65\"/>\n    <text x=\"432\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2E5A88\">Efferente</text>\n    <text x=\"432\" y=\"109\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2E5A88\">Arteriole (R_eff)</text>\n\n    <polyline points=\"120,105.5 210,115.6 285,220.0 395,225.1 470,314.2 580,321.8 675,339.6\" fill=\"none\" stroke=\"#B83B3B\" stroke-width=\"3.5\"/>\n    <circle cx=\"165\" cy=\"110.5\" r=\"4.5\" fill=\"#B83B3B\"/>\n    <circle cx=\"340\" cy=\"222.5\" r=\"5.5\" fill=\"#B83B3B\"/>\n    <circle cx=\"525\" cy=\"318.0\" r=\"4.5\" fill=\"#B83B3B\"/>\n    <circle cx=\"675\" cy=\"339.6\" r=\"4.5\" fill=\"#B83B3B\"/>\n\n    <text x=\"155\" y=\"96.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1A1A19\">A. renalis (~100 mmHg)</text>\n    <rect x=\"292\" y=\"180.5\" width=\"112\" height=\"32\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#B83B3B\"/>\n    <text x=\"348\" y=\"201.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#B83B3B\">P_glom ≈ 55 mmHg</text>\n    <text x=\"530\" y=\"304.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1A1A19\">Peritubulär (~18 mmHg)</text>\n    <text x=\"655\" y=\"327.6\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#5E5D57\">V. renalis (8)</text>\n\n    <text x=\"155\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1A1A19\">A. renalis</text>\n    <text x=\"247\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#B87A1E\">R_aff</text>\n    <text x=\"340\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#B83B3B\">Glomerulus</text>\n    <text x=\"432\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#2E5A88\">R_eff</text>\n    <text x=\"545\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1A1A19\">Peritubuläre Kap.</text>\n    <text x=\"665\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#5E5D57\">Vene</text></svg>"
     },
     {
       "id": 7,
@@ -314,23 +313,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Sie werden durch den SGLT1-Transporter im Ileum aktiv in den Blutkreislauf aufgenommen und dienen als sofortiger Energielieferant für Erythrozyten."
+          "text": "Zellulose wird im Dünndarm durch Bürstensaum-Laktasen direkt zu freier Glukose gespalten."
         },
         {
           "key": "B",
-          "text": "Sie dienen dem intestinalen Mikrobiom als Substrat zur Fermentation (u. a. Bildung kurzkettiger Fettsäuren, SCFA) und fördern die Darmmotilität."
+          "text": "Unlösliche Ballaststoffe erhöhen das Stuhlvolumen; lösliche werden im Kolon zu SCFA fermentiert."
         },
         {
           "key": "C",
-          "text": "Sie hemmen im Magen die Umwandlung von Pepsinogen zu Pepsin durch Neutralisation der Salzsäure."
+          "text": "Pflanzliche Zellulose wird bereits in der Mundhöhle durch Speichel-α-Amylase abgebaut."
         },
         {
           "key": "D",
-          "text": "Sie werden durch Gallensalze in Chylomikronen verpackt und über die Lymphgefässe transportiert."
+          "text": "Unlösliche Faserstoffe gelangen im Ileum via SGLT1 und Chylomikronen direkt in die Lymphe."
         },
         {
           "key": "E",
-          "text": "Sie aktivieren im Duodenum direkt die Parietalzellen zur Sekretion von Intrinsic Factor."
+          "text": "Eine fehlende Zellulose-Aufnahme löst im Duodenum eine gesteigerte Pepsin-Sekretion aus."
         }
       ],
       "correct": "B",
@@ -343,34 +342,35 @@
       "topic": "Säure-Basen-Haushalt: Van-Slyke-Diagramm",
       "type": "A",
       "tp_integrated": false,
-      "image": "./assets/images/q10_van_slyke.png",
-      "image_caption": "Van-Slyke-Diagramm (PCO2 gegen [HCO3−]) mit Normalpunkt N und vier markierten Zustandsänderungen.",
-      "stem": "Im Van-Slyke-Diagramm stellt Punkt N den arteriellen Normalzustand (pH 7.40, PCO2 40 mmHg, [HCO3−] 24 mmol/L) dar. Welche Kombination beschreibt eine akute respiratorische Azidose und deren anschliessende renale Kompensation?",
+      "image": null,
+      "image_caption": "Van-Slyke-/Davenport-Diagramm mit Normalpunkt N, PCO2-Isobars und Pufferlinie.",
+      "stem": "Analysieren Sie im dargestellten Davenport-/Van-Slyke-Diagramm den Verlauf einer akuten respiratorischen Azidose ausgehend vom Normalpunkt N (pH 7.40, [HCO3−] 24 mmol/L, PCO2 40 mmHg) bis zur Isobare PCO2 = 60 mmHg. Warum steigt [HCO3−] dabei entlang der Normalpufferlinie leicht auf ~27–28 mmol/L an?",
       "options": [
         {
           "key": "A",
-          "text": "Erst Pfeil 3 (nach links unten), gefolgt von Pfeil 4 (senkrecht nach unten)"
+          "text": "Durch die sofort einsetzende Bildung neuer HCO3−-Ionen in den Glomeruli innerhalb weniger Sekunden"
         },
         {
           "key": "B",
-          "text": "Erst Pfeil 1 (entlang der Pufferlinie nach rechts oben), gefolgt von Pfeil 2 (senkrecht nach oben zur Iso-pH-Linie 7.40)"
+          "text": "Durch chemische Pufferung der aus CO2+H2O entstandenen H+-Ionen an Nicht-Bicarbonat-Puffer wie Hämoglobin"
         },
         {
           "key": "C",
-          "text": "Erst Pfeil 4 (senkrecht nach unten), gefolgt von Pfeil 1 (nach rechts oben)"
+          "text": "Durch eine reflektorische Verdreifachung der alveolären Ventilation beim Anstieg von PCO2"
         },
         {
           "key": "D",
-          "text": "Erst Pfeil 2 (senkrecht nach oben), gefolgt von Pfeil 3 (nach links unten)"
+          "text": "Durch spontane Ausfällung von Plasma-Calcium bei gleichzeitiger Senkung des arteriellen PCO2 auf 20 mmHg"
         },
         {
           "key": "E",
-          "text": "Ausschiesslich der schwarze vertikale Pfeil nach unten bei konstantem PCO2 = 40 mmHg"
+          "text": "Durch vollständige Hemmung der Carboanhydrase in allen Erythrozyten und Nierentubuli"
         }
       ],
       "correct": "B",
-      "explanation": "Bei einer akuten respiratorischen Azidose (Hypoventilation) steigt der PCO2 und der Zustand bewegt sich entlang der normalen Nicht-Bikarbonat-Pufferlinie (48) nach rechts oben in den saureren Bereich (Pfeil 1, pH < 7.25–7.40). Bei längerem Bestehen kompensiert die Niere durch vermehrte H+-Ausscheidung und Rückresorption/Neubildung von HCO3−, was sich als vertikaler Anstieg von [HCO3−] bei konstant hohem PCO2 darstellt (Pfeil 2 zurück Richtung pH 7.40). Pfeil 3 + 4 zeigen die respiratorische Alkalose mit renaler Bikarbonatausscheidung (A falsch). Vertikale Verschiebungen bei PCO2 = 40 mmHg entsprechen metabolischen Störungen (E falsch).",
-      "source_ref": "4.05-4.06 - Système rénal 3 (David Hoogewijs).pdf, S. 19"
+      "explanation": "Bei akutem PCO2-Anstieg (40 → 60 mmHg) verschiebt sich das Massenwirkungsgesetz CO2 + H2O ⇌ H2CO3 ⇌ H+ + HCO3− nach rechts. Die entstehenden H+-Ionen werden sofort durch Nicht-Bicarbonat-Puffer (vor allem Desoxyhämoglobin und intrazelluläre Proteine) abgefangen, wodurch pro abgepuffertem H+ ein HCO3−-Ion im Plasma verbleibt und der Zustand entlang der Normalpufferlinie nach links oben wandert (B richtig).",
+      "source_ref": "4.05-4.06 - Système rénal 3 (David Hoogewijs).pdf, S. 19",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 440\" width=\"760\" height=\"440\" style=\"max-width:100%;height:auto;display:block;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;\"><defs>\n  <marker id=\"arr-ink\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1A1A19\"/>\n  </marker>\n  <marker id=\"arr-blue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2E5A88\"/>\n  </marker>\n  <marker id=\"arr-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B83B3B\"/>\n  </marker>\n  <marker id=\"arr-green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#348753\"/>\n  </marker>\n  <marker id=\"arr-amber\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B87A1E\"/>\n  </marker>\n</defs><rect x=\"1\" y=\"1\" width=\"758\" height=\"438\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CEC8BA\" stroke-width=\"1.5\"/><text x=\"38\" y=\"34\" font-size=\"16\" font-weight=\"700\" fill=\"#1A1A19\" font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif\">Van-Slyke-/Davenport-Diagramm (Säure-Basen-Gleichgewicht)</text><line x1=\"95.0\" y1=\"365\" x2=\"95.0\" y2=\"371\" stroke=\"#1A1A19\"/><line x1=\"95.0\" y1=\"80\" x2=\"95.0\" y2=\"365\" stroke=\"#ECE8DF\"/><text x=\"95.0\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">7.1</text><line x1=\"191.7\" y1=\"365\" x2=\"191.7\" y2=\"371\" stroke=\"#1A1A19\"/><line x1=\"191.7\" y1=\"80\" x2=\"191.7\" y2=\"365\" stroke=\"#ECE8DF\"/><text x=\"191.7\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">7.2</text><line x1=\"288.3\" y1=\"365\" x2=\"288.3\" y2=\"371\" stroke=\"#1A1A19\"/><line x1=\"288.3\" y1=\"80\" x2=\"288.3\" y2=\"365\" stroke=\"#ECE8DF\"/><text x=\"288.3\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">7.3</text><line x1=\"385.0\" y1=\"365\" x2=\"385.0\" y2=\"371\" stroke=\"#1A1A19\"/><line x1=\"385.0\" y1=\"80\" x2=\"385.0\" y2=\"365\" stroke=\"#ECE8DF\"/><text x=\"385.0\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">7.4</text><line x1=\"481.7\" y1=\"365\" x2=\"481.7\" y2=\"371\" stroke=\"#1A1A19\"/><line x1=\"481.7\" y1=\"80\" x2=\"481.7\" y2=\"365\" stroke=\"#ECE8DF\"/><text x=\"481.7\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">7.5</text><line x1=\"578.3\" y1=\"365\" x2=\"578.3\" y2=\"371\" stroke=\"#1A1A19\"/><line x1=\"578.3\" y1=\"80\" x2=\"578.3\" y2=\"365\" stroke=\"#ECE8DF\"/><text x=\"578.3\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">7.6</text><line x1=\"675.0\" y1=\"365\" x2=\"675.0\" y2=\"371\" stroke=\"#1A1A19\"/><line x1=\"675.0\" y1=\"80\" x2=\"675.0\" y2=\"365\" stroke=\"#ECE8DF\"/><text x=\"675.0\" y=\"388\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">7.7</text><line x1=\"89\" y1=\"348.2\" x2=\"95\" y2=\"348.2\" stroke=\"#1A1A19\"/><line x1=\"95\" y1=\"348.2\" x2=\"675\" y2=\"348.2\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"352.2\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">10</text><line x1=\"89\" y1=\"281.2\" x2=\"95\" y2=\"281.2\" stroke=\"#1A1A19\"/><line x1=\"95\" y1=\"281.2\" x2=\"675\" y2=\"281.2\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"285.2\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">18</text><line x1=\"89\" y1=\"230.9\" x2=\"95\" y2=\"230.9\" stroke=\"#1A1A19\"/><line x1=\"95\" y1=\"230.9\" x2=\"675\" y2=\"230.9\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"234.9\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">24</text><line x1=\"89\" y1=\"180.6\" x2=\"95\" y2=\"180.6\" stroke=\"#1A1A19\"/><line x1=\"95\" y1=\"180.6\" x2=\"675\" y2=\"180.6\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"184.6\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">30</text><line x1=\"89\" y1=\"113.5\" x2=\"95\" y2=\"113.5\" stroke=\"#1A1A19\"/><line x1=\"95\" y1=\"113.5\" x2=\"675\" y2=\"113.5\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"117.5\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">38</text>\n    <line x1=\"95\" y1=\"365\" x2=\"685\" y2=\"365\" stroke=\"#1A1A19\" stroke-width=\"1.8\" marker-end=\"url(#arr-ink)\"/>\n    <line x1=\"95\" y1=\"365\" x2=\"95\" y2=\"70\" stroke=\"#1A1A19\" stroke-width=\"1.8\" marker-end=\"url(#arr-ink)\"/>\n    <text x=\"385\" y=\"418\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1A1A19\">Arterieller pH</text>\n    <text x=\"26\" y=\"220\" transform=\"rotate(-90 26 220)\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1A1A19\">Plasma-[HCO₃⁻] (mmol/L)</text>\n\n    <!-- PCO2 Isobars -->\n    <polyline points=\"95.0,281.2 104.7,277.7 114.3,274.1 124.0,270.4 133.7,266.6 143.3,262.8 153.0,258.8 162.7,254.8 172.3,250.7 182.0,246.4 191.7,242.1 201.3,237.7 211.0,233.2 220.7,228.5 230.3,223.8 240.0,218.9 249.7,214.0 259.3,208.9 269.0,203.7 278.7,198.4 288.3,192.9 298.0,187.4 307.7,181.7 317.3,175.8 327.0,169.9 336.7,163.7 346.3,157.5 356.0,151.1 365.7,144.6 375.3,137.9 385.0,131.0 394.7,124.0 404.3,116.8 414.0,109.5 423.7,102.0 433.3,94.3 443.0,86.4\" fill=\"none\" stroke=\"#B83B3B\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>\n    <polyline points=\"95.0,331.5 104.7,329.1 114.3,326.7 124.0,324.3 133.7,321.8 143.3,319.2 153.0,316.6 162.7,313.9 172.3,311.1 182.0,308.3 191.7,305.4 201.3,302.5 211.0,299.5 220.7,296.4 230.3,293.2 240.0,290.0 249.7,286.7 259.3,283.3 269.0,279.8 278.7,276.3 288.3,272.6 298.0,268.9 307.7,265.1 317.3,261.2 327.0,257.3 336.7,253.2 346.3,249.0 356.0,244.8 365.7,240.4 375.3,235.9 385.0,231.4 394.7,226.7 404.3,221.9 414.0,217.0 423.7,212.0 433.3,206.9 443.0,201.6 452.7,196.3 462.3,190.8 472.0,185.1 481.7,179.4 491.3,173.5 501.0,167.5 510.7,161.3 520.3,155.0 530.0,148.6 539.7,142.0 549.3,135.2 559.0,128.3 568.7,121.2 578.3,114.0 588.0,106.6 597.7,99.0 607.3,91.2 617.0,83.3\" fill=\"none\" stroke=\"#1A1A19\" stroke-width=\"2.2\"/>\n    <polyline points=\"220.7,364.2 230.3,362.6 240.0,361.0 249.7,359.4 259.3,357.7 269.0,355.9 278.7,354.2 288.3,352.3 298.0,350.5 307.7,348.6 317.3,346.6 327.0,344.7 336.7,342.6 346.3,340.5 356.0,338.4 365.7,336.2 375.3,334.0 385.0,331.7 394.7,329.4 404.3,327.0 414.0,324.5 423.7,322.0 433.3,319.5 443.0,316.8 452.7,314.2 462.3,311.4 472.0,308.6 481.7,305.7 491.3,302.8 501.0,299.8 510.7,296.7 520.3,293.5 530.0,290.3 539.7,287.0 549.3,283.6 559.0,280.2 568.7,276.6 578.3,273.0 588.0,269.3 597.7,265.5 607.3,261.6 617.0,257.7 626.7,253.6 636.3,249.5 646.0,245.2 655.7,240.8 665.3,236.4 675.0,231.8\" fill=\"none\" stroke=\"#2E5A88\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>\n\n    <text x=\"348\" y=\"100\" font-size=\"11\" font-weight=\"700\" fill=\"#B83B3B\">PCO₂ = 60 mmHg</text>\n    <text x=\"582\" y=\"100\" font-size=\"11\" font-weight=\"700\" fill=\"#1A1A19\">PCO₂ = 40 mmHg</text>\n    <text x=\"615\" y=\"172\" font-size=\"11\" font-weight=\"700\" fill=\"#2E5A88\">PCO₂ = 20 mmHg</text>\n\n    <!-- Normal buffer line -->\n    <line x1=\"143.3\" y1=\"178.5\" x2=\"626.7\" y2=\"283.3\" stroke=\"#B87A1E\" stroke-width=\"2.2\"/>\n    <text x=\"115\" y=\"158\" font-size=\"11\" font-weight=\"700\" fill=\"#B87A1E\">Normalpufferlinie</text>\n\n    <!-- 4 Explicit arrows from N -->\n    <line x1=\"385.0\" y1=\"230.9\" x2=\"240.0\" y2=\"199.0\" stroke=\"#B83B3B\" stroke-width=\"3\" marker-end=\"url(#arr-red)\"/>\n    <line x1=\"385.0\" y1=\"230.9\" x2=\"539.7\" y2=\"264.4\" stroke=\"#2E5A88\" stroke-width=\"3\" marker-end=\"url(#arr-blue)\"/>\n    <line x1=\"385.0\" y1=\"230.9\" x2=\"230.3\" y2=\"293.8\" stroke=\"#B87A1E\" stroke-width=\"3\" marker-end=\"url(#arr-amber)\"/>\n    <line x1=\"385.0\" y1=\"230.9\" x2=\"530.0\" y2=\"147.1\" stroke=\"#348753\" stroke-width=\"3\" marker-end=\"url(#arr-green)\"/>\n\n    <circle cx=\"385.0\" cy=\"230.9\" r=\"6\" fill=\"#1A1A19\"/>\n    <rect x=\"397.0\" y=\"218.9\" width=\"142\" height=\"24\" rx=\"5\" fill=\"#FFFFFF\" stroke=\"#1A1A19\"/>\n    <text x=\"403.0\" y=\"234.9\" font-size=\"11\" font-weight=\"700\" fill=\"#1A1A19\">N (7.40 | 24 | 40)</text>\n\n    <text x=\"170\" y=\"188\" font-size=\"11\" font-weight=\"700\" fill=\"#B83B3B\">Akute resp. Azidose</text>\n    <text x=\"530\" y=\"302\" font-size=\"11\" font-weight=\"700\" fill=\"#2E5A88\">Akute resp. Alkalose</text>\n    <text x=\"150\" y=\"334\" font-size=\"11\" font-weight=\"700\" fill=\"#B87A1E\">Metab. Azidose</text>\n    <text x=\"480\" y=\"132\" font-size=\"11\" font-weight=\"700\" fill=\"#348753\">Metab. Alkalose</text></svg>"
     },
     {
       "id": 10,
@@ -380,32 +380,33 @@
       "tp_integrated": false,
       "image": null,
       "image_caption": null,
-      "stem": "Welche Aussage zur Pharmakokinetik und zum Bluttransport von Hormonen trifft am besten zu?",
+      "stem": "Welche Aussage zum Bluttransport, zur Speicherung und zu den Rezeptoren menschlicher Hormone ist FALSCH?",
       "options": [
         {
           "key": "A",
-          "text": "Hydrophile Peptidhormone zirkulieren zu über 99 % an spezifische Trägerproteine gebunden und besitzen Halbwertszeiten von mehreren Tagen."
+          "text": "Hydrophile Peptidhormone werden häufig in sekretorischen Granula gespeichert und über Exozytose freigesetzt."
         },
         {
           "key": "B",
-          "text": "Hydrophobe Hormone (Steroid- und Schilddrüsenhormone) sind im Blut überwiegend an Trägerproteine gebunden; nur der freie Anteil ist biologisch aktiv und diffundiert in Zielzellen."
+          "text": "Hydrophobe Steroid- und Schilddrüsenhormone zirkulieren überwiegend an Trägerproteine gebunden; nur der freie Anteil wirkt."
         },
         {
           "key": "C",
-          "text": "Katecholamine wie Adrenalin sind stark lipophil, durchqueren die Plasmamembran frei und binden an nukleäre Rezeptoren."
+          "text": "Katecholamine (z. B. Adrenalin) sind stark lipophil, diffundieren frei durch die Plasmamembran und wirken über Kernrezeptoren."
         },
         {
           "key": "D",
-          "text": "Schilddrüsenhormone können in den Follikelzellen praktisch nicht gespeichert werden und werden nach Synthese sofort proteolytisch abgebaut."
+          "text": "Schilddrüsenhormone bilden eine Ausnahme unter den lipophilen Hormonen, da ihre Vorstufe extrazellulär im Kolloid gespeichert wird."
         },
         {
           "key": "E",
-          "text": "Steroidhormone werden in grossen Mengen in sekretorischen Granula gespeichert und durch Ca2+-abhängige Exozytose freigesetzt."
+          "text": "Lipophile Steroidhormone werden nach Bedarf aus Cholesterin synthetisiert und nicht in Vesikeln auf Vorrat gelagert."
         }
       ],
-      "correct": "B",
-      "explanation": "Schlecht wasserlösliche (hydrophobe) Steroid- und Schilddrüsenhormone benötigen im Blut spezifische Trägerproteine (z. B. TBG, CBG, SHBG, Albumin), was ihre Halbwertszeit verlängert; biologisch wirksam ist stets die freie Fraktion. Peptidhormone und Katecholamine sind hydrophil, zirkulieren meist frei, haben kurze Halbwertszeiten von wenigen Minuten und wirken über Zelloberflächenrezeptoren (A, C falsch). Schilddrüsenhormone bilden die grosse Ausnahme bei der Speicherung (extrazelluläres Kolloid im Schilddrüsenfollikel, D falsch), während Steroidhormone nach Bedarf synthetisiert und nicht in Granula gespeichert werden (E falsch).",
-      "source_ref": "6.01-6.02 - Physiologie des endokrinen Systems (Anna Lauber-Biason).pdf, S. 31"
+      "correct": "C",
+      "explanation": "Aussage C ist falsch: Katecholamine (Adrenalin, Noradrenalin) sind hydrophile Aminosäurederivate, werden in Chromaffingranula gespeichert, zirkulieren frei mit kurzer Halbwertszeit und binden an Zelloberflächen-GPCRs (α-/β-Adrenozeptoren), NICHT an Kernrezeptoren (A, B, D, E korrekt).",
+      "source_ref": "6.01-6.02 - Physiologie des endokrinen Systems (Anna Lauber-Biason).pdf, S. 31",
+      "subtype": "A-neg"
     },
     {
       "id": 11,
@@ -419,23 +420,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Erkennung konservierter mikrobieller Strukturen (PAMPs) durch keimbahnkodierte Rezeptoren (PRRs) innerhalb von Minuten bis Stunden"
+          "text": "Rasche Erkennung konservierter PAMPs durch keimbahnkodierte Rezeptoren (PRRs) binnen Minuten"
         },
         {
           "key": "B",
-          "text": "Klonale Selektion und Expansion antigenspezifischer Lymphozyten über mehrere Tage"
+          "text": "Klonale Selektion und Proliferation antigenspezifischer Lymphozyten über mehrere Tage"
         },
         {
           "key": "C",
-          "text": "Bildung von hochspezifischen langlebigen Gedächtnis-B- und -T-Zellen mit somatischer Hypermutation"
+          "text": "Bildung hochspezifischer langlebiger Gedächtniszellen durch somatische Hypermutation"
         },
         {
           "key": "D",
-          "text": "Ausschliessliche Erkennung von Peptid-Antigenen, die auf MHC-I- oder MHC-II-Molekülen präsentiert werden"
+          "text": "Ausschliessliche Erkennung von Peptiden nach Präsentation auf MHC-I oder MHC-II"
         },
         {
           "key": "E",
-          "text": "Sekretion von hochaffinen Antikörpern durch ausdifferenzierte Plasmazellen"
+          "text": "Sekretion hochaffiner neutralisierender Antikörper durch ausdifferenzierte Plasmazellen"
         }
       ],
       "correct": "A",
@@ -448,34 +449,35 @@
       "topic": "Funktionelle Neuroanatomie: Kortexlappen",
       "type": "A",
       "tp_integrated": false,
-      "image": "./assets/images/q13_cortex_lappen.png",
-      "image_caption": "Laterale Ansicht der linken Grosshirnhemisphäre mit vier farblich markierten Kortexlappen (A–D).",
-      "stem": "Welche Kombination ordnet einem der im Bild markierten Grosshirnlappen (A–D) seine korrekte Bezeichnung und primäre funktionelle Bedeutung zu?",
+      "image": null,
+      "image_caption": "Laterale Ansicht der linken Grosshirnhemisphäre mit den vier Kortexlappen und Hauptfurchen.",
+      "stem": "Ordnen Sie anhand der abgebildeten funktionellen Gliederung der linken Grosshirnhemisphäre einer umschriebenen Schädigung (Läsion) eines Kortexlappens die typische funktionelle Ausfallssymptomatik zu:",
       "options": [
         {
           "key": "A",
-          "text": "Lappen A = Parietallappen; Verarbeitung visueller Primärreize (V1)"
+          "text": "Läsion im Parietallappen kaudal des Sulcus centralis → kontralateraler Ausfall der visuellen Primärwahrnehmung"
         },
         {
           "key": "B",
-          "text": "Lappen B = Frontallappen; exekutive Kontrolle und primär-motorischer Kortex (M1)"
+          "text": "Läsion im Frontallappen rostral des Sulcus centralis → Ausfall der primären auditorischen Hörbahn in A1"
         },
         {
           "key": "C",
-          "text": "Lappen C = Temporallappen; durch die Fissura Sylvii (Sulcus lateralis) nach dorsal begrenzt, beteiligt an auditorischer Verarbeitung und Objekterkennung"
+          "text": "Läsion im Temporallappen ventral der Fissura Sylvii → Beeinträchtigung von Hören (A1) und visueller Objekterkennung"
         },
         {
           "key": "D",
-          "text": "Lappen D = Temporallappen; Sitz des primär-somatosensorischen Kortex (S1)"
+          "text": "Läsion im Okzipitallappen am kaudalen Pol → isolierte Lähmung der kontralateralen Handmuskulatur (M1)"
         },
         {
           "key": "E",
-          "text": "Lappen A = Okzipitallappen; direkt rostral des Sulcus centralis gelegen"
+          "text": "Läsion direkt vor dem Sulcus centralis → kompletter Verlust des somatosensorischen Tastsinns (S1)"
         }
       ],
       "correct": "C",
-      "explanation": "In der lateralen Ansicht der linken Hemisphäre entsprechen: A = Frontallappen (rostral des Sulcus centralis; Motorik/Exekutivfunktionen), B = Parietallappen (kaudal des Sulcus centralis; Somatosensorik S1), C = Temporallappen (ventral des Sulcus lateralis / Fissura Sylvii; Hören, Sprache, Objekterkennung wie FFA) und D = Okzipitallappen (kaudal; primärer visueller Kortex V1). Daher trifft nur C exakt zu.",
-      "source_ref": "8.03-8.04 - Neurophysiologie_part2 (Michael Schmid).pdf, S. 23"
+      "explanation": "In der schematischen Kortexgliederung entspricht der Temporallappen ventral des Sulcus lateralis (Fissura Sylvii) dem Sitz der primären Hörregion (A1) sowie höherer Objekterkennungsareale (C richtig). Okzipitallappen = V1 Sehen (A/D falsch), Frontallappen rostral des Sulcus centralis = M1 Motorik (B/E falsch), Parietallappen kaudal des Sulcus centralis = S1 Somatosensorik.",
+      "source_ref": "8.03-8.04 - Neurophysiologie_part2 (Michael Schmid).pdf, S. 23",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 440\" width=\"760\" height=\"440\" style=\"max-width:100%;height:auto;display:block;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;\"><defs>\n  <marker id=\"arr-ink\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1A1A19\"/>\n  </marker>\n  <marker id=\"arr-blue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2E5A88\"/>\n  </marker>\n  <marker id=\"arr-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B83B3B\"/>\n  </marker>\n  <marker id=\"arr-green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#348753\"/>\n  </marker>\n  <marker id=\"arr-amber\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B87A1E\"/>\n  </marker>\n</defs><rect x=\"1\" y=\"1\" width=\"758\" height=\"438\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CEC8BA\" stroke-width=\"1.5\"/><text x=\"38\" y=\"34\" font-size=\"16\" font-weight=\"700\" fill=\"#1A1A19\" font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif\">Funktionelle Gliederung der linken Grosshirnrinde (Laterale Ansicht)</text>\n    <!-- Brain outline stylized into 4 distinct color-coded lobes -->\n    <!-- Frontallappen -->\n    <path d=\"M 155,250 C 125,210 135,120 225,88 C 285,68 345,70 375,80 L 365,205 L 250,225 C 215,232 182,250 155,250 Z\"\n          fill=\"#EDF3F9\" stroke=\"#2E5A88\" stroke-width=\"2.5\"/>\n    <!-- Parietallappen -->\n    <path d=\"M 375,80 C 445,84 510,108 552,155 L 490,225 L 365,205 Z\"\n          fill=\"#EAF3ED\" stroke=\"#348753\" stroke-width=\"2.5\"/>\n    <!-- Okzipitallappen -->\n    <path d=\"M 552,155 C 598,195 604,265 552,295 L 495,285 L 490,225 Z\"\n          fill=\"#FDF5E6\" stroke=\"#B87A1E\" stroke-width=\"2.5\"/>\n    <!-- Temporallappen -->\n    <path d=\"M 225,260 C 228,228 285,208 365,205 L 490,225 L 495,285 C 445,310 310,320 245,295 C 228,288 224,275 225,260 Z\"\n          fill=\"#FBEAEA\" stroke=\"#B83B3B\" stroke-width=\"2.5\"/>\n    <!-- Cerebellum & Brainstem hint -->\n    <path d=\"M 430,305 C 455,348 530,350 558,312 L 545,294 L 495,285 Z\" fill=\"#FAF8F4\" stroke=\"#CEC8BA\" stroke-width=\"2\"/>\n    <path d=\"M 370,305 L 395,380 L 430,378 L 415,305 Z\" fill=\"#FAF8F4\" stroke=\"#CEC8BA\" stroke-width=\"2\"/>\n    <text x=\"500\" y=\"330\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5E5D57\">Cerebellum</text>\n    <text x=\"355\" y=\"365\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">Hirnstamm</text>\n\n    <!-- Sulci highlight lines -->\n    <line x1=\"375\" y1=\"78\" x2=\"365\" y2=\"205\" stroke=\"#1A1A19\" stroke-width=\"3.2\"/>\n    <path d=\"M 235,236 Q 350,208 488,225\" fill=\"none\" stroke=\"#1A1A19\" stroke-width=\"3.2\"/>\n\n    <!-- Explicit Lobe Labels -->\n    <text x=\"255\" y=\"148\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#2E5A88\">Frontallappen</text>\n    <text x=\"255\" y=\"167\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1A1A19\">M1 (Gyrus praecentralis)</text>\n    <text x=\"255\" y=\"183\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5E5D57\">Motorik · Exekutivfunktionen</text>\n\n    <text x=\"455\" y=\"145\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#348753\">Parietallappen</text>\n    <text x=\"455\" y=\"164\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1A1A19\">S1 (Gyrus postcentralis)</text>\n    <text x=\"455\" y=\"180\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5E5D57\">Somatosensorik</text>\n\n    <text x=\"360\" y=\"255\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#B83B3B\">Temporallappen</text>\n    <text x=\"360\" y=\"274\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1A1A19\">A1 · Objekterkennung (FFA)</text>\n\n    <text x=\"545\" y=\"232\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#B87A1E\">Okzipital-</text>\n    <text x=\"545\" y=\"249\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#B87A1E\">lappen (V1)</text>\n\n    <!-- Sulcus callouts -->\n    <line x1=\"372\" y1=\"90\" x2=\"430\" y2=\"56\" stroke=\"#1A1A19\" stroke-width=\"1.4\"/>\n    <text x=\"436\" y=\"60\" font-size=\"12\" font-weight=\"700\" fill=\"#1A1A19\">Sulcus centralis</text>\n\n    <line x1=\"255\" y1=\"229\" x2=\"120\" y2=\"292\" stroke=\"#1A1A19\" stroke-width=\"1.4\"/>\n    <text x=\"42\" y=\"308\" font-size=\"12\" font-weight=\"700\" fill=\"#1A1A19\">Sulcus lateralis</text>\n    <text x=\"42\" y=\"324\" font-size=\"11\" fill=\"#5E5D57\">(Fissura Sylvii)</text></svg>"
     },
     {
       "id": 13,
@@ -489,23 +491,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Fibrozyten"
+          "text": "Ruhende Fibrozyten des Stratum fibrosum"
         },
         {
           "key": "B",
-          "text": "Mastzellen (Mastozyten)"
+          "text": "Mastzellen (Mastozyten) im Bindegewebe"
         },
         {
           "key": "C",
-          "text": "Plasmazellen"
+          "text": "Antikörper-sezernierende Plasmazellen"
         },
         {
           "key": "D",
-          "text": "Osteozyten"
+          "text": "Eingemauerte Osteozyten der Lamellen"
         },
         {
           "key": "E",
-          "text": "Chondroblasten"
+          "text": "Perichondrale Chondroblasten im Knorpel"
         }
       ],
       "correct": "B",
@@ -555,32 +557,33 @@
       "tp_integrated": false,
       "image": null,
       "image_caption": null,
-      "stem": "Welche Aussage zur extrazellulären Matrix (EZM) des Bindegewebes ist korrekt?",
+      "stem": "Welche Aussage zur extrazellulären Matrix (EZM) des Bindegewebes ist FALSCH?",
       "options": [
         {
           "key": "A",
-          "text": "Glykosaminoglykane (GAGs) sind unverzweigte, negativ geladene Polysaccharide aus sich wiederholenden Disaccharideinheiten, die stark Wasser binden."
+          "text": "Glykosaminoglykane (GAGs) sind unverzweigte, negativ geladene Polysaccharide mit hoher Wasserbindungskapazität."
         },
         {
           "key": "B",
-          "text": "Fibronektin ist ein rein intrazelluläres Strukturprotein des Zytoskeletts ohne Bindungsstellen für Integrine."
+          "text": "Fibronektin ist ein rein intrazelluläres Zytoskelett-Filament ohne Bindungsdomänen für Zell-Integrine oder Kollagen."
         },
         {
           "key": "C",
-          "text": "Retikulinfasern bestehen aus Kollagen Typ I und bilden die zugfesten Parallelbündel der Sehnen."
+          "text": "Proteoglykane bestehen aus einem zentralen Kernprotein (Core-Protein) mit kovalent gebundenen GAG-Ketten."
         },
         {
           "key": "D",
-          "text": "Straffes, geflechtartiges (bitendines) Bindegewebe bildet die feine Lamina propria unter dem Darmepithel."
+          "text": "Hyaluronsäure bildet als besonders grosses, nicht-sulfatiertes GAG riesige wasserreiche Aggregate in der Grundsubstanz."
         },
         {
           "key": "E",
-          "text": "In der Wharton-Sulze des Nabelschnur-Bindegewebes überwiegen dicht gepackte elastische Lamellen und kaum Grundsubstanz."
+          "text": "Über Integrine wird die extrazelluläre Matrix mechanisch und signaltechnisch an das intrazelluläre Aktinzytoskelett gekoppelt."
         }
       ],
-      "correct": "A",
-      "explanation": "Glykosaminoglykane (GAGs) wie Hyaluronsäure oder Chondroitinsulfat sind lange, stark polyanionische Polysaccharidketten aus Disaccharid-Wiederholungen, die Kationen und osmotisch viel Wasser binden und dadurch Druckresistenz verleihen. Fibronektin ist ein extrazelluläres Adhäsionsglykoprotein mit Bindungsstellen für Kollagen, GAGs und zelluläre Integrine (B falsch). Retikulinfasern bestehen aus Kollagen Typ III (C falsch). Die Lamina propria besteht aus lockerem Bindegewebe, während straffes geflechtartiges Bindegewebe z. B. Organkapseln und Dermis bildet (D falsch). Die Wharton-Sulze ist ein gallertiges Bindegewebe mit sehr viel Grundsubstanz (E falsch).",
-      "source_ref": "1.01-1.06 - Tissu conjonctif - Bindegewebe I (Franck Girard).pdf, S. 38"
+      "correct": "B",
+      "explanation": "Aussage B ist falsch: Fibronektin ist ein wichtiges extrazelluläres Adhäsions-Glykoprotein der EZM, das über RGD-Motive an zelluläre Integrine sowie an Kollagen und Proteoglykane bindet und so Zellen mit der Matrix verankert (A, C, D, E korrekt).",
+      "source_ref": "1.01-1.06 - Tissu conjonctif - Bindegewebe I (Franck Girard).pdf, S. 38",
+      "subtype": "A-neg"
     },
     {
       "id": 16,
@@ -594,23 +597,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Ohrmuschel (Pavillon de l’oreille)"
+          "text": "Äussere Ohrmuschel (Pavillon de l’oreille)"
         },
         {
           "key": "B",
-          "text": "Epiglottis (Kehldeckel)"
+          "text": "Kehldeckel (Epiglottis) und Stimmfaltenbasis"
         },
         {
           "key": "C",
-          "text": "Tuba auditiva (Eustachische Röhre)"
+          "text": "Eustachische Röhre (Tuba auditiva)"
         },
         {
           "key": "D",
-          "text": "Gelenkknorpel der Diarthrosen (Cartilage articulaire)"
+          "text": "Gelenkknorpel der Diarthrosen (Artikulation)"
         },
         {
           "key": "E",
-          "text": "Kleine Bronchien (Bronchioli)"
+          "text": "Kleine Knorpelringe der kleinen Bronchien"
         }
       ],
       "correct": "D",
@@ -629,23 +632,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Chondroklasten aus dem Blutstrom"
+          "text": "Chondroklasten aus dem zirkulierenden Blutstrom"
         },
         {
           "key": "B",
-          "text": "Bereits tief in der Matrix eingemauerte Chondrozyten isogener Gruppen"
+          "text": "Tiefe Chondrozyten innerhalb der isogenen Gruppen"
         },
         {
           "key": "C",
-          "text": "Osteozyten der benachbarten Kompakta"
+          "text": "Benachbarte Osteozyten der äusseren Knochenlamelle"
         },
         {
           "key": "D",
-          "text": "Chondroblasten aus dem inneren (chondrogenen) Stratum des Perichondriums"
+          "text": "Chondroblasten aus dem chondrogenen Perichondrium"
         },
         {
           "key": "E",
-          "text": "Fibrozyten des Stratum fibrosum des Periosts"
+          "text": "Fibrozyten aus dem straffen Stratum fibrosum des Periosts"
         }
       ],
       "correct": "D",
@@ -699,23 +702,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Osteoblast; mesenchymale Stammzelle; pH ~7.8"
+          "text": "Osteoblast; mesenchymale Stammzelle; lokaler pH ~7.8"
         },
         {
           "key": "B",
-          "text": "Chondroklast; mesenchymale Vorläuferzelle; pH ~8.2"
+          "text": "Chondroklast; mesenchymale Vorläuferzelle; lokaler pH ~8.2"
         },
         {
           "key": "C",
-          "text": "Osteozyt; hämatopoetische Linie; pH ~7.4"
+          "text": "Osteozyt; hämatopoetische Stammzelle; lokaler pH ~7.4"
         },
         {
           "key": "D",
-          "text": "Osteoprogenitorzelle; Neuralleiste; pH ~6.0"
+          "text": "Osteoprogenitorzelle; Neuralleiste; lokaler pH ~6.0"
         },
         {
           "key": "E",
-          "text": "Osteoklast; hämatopoetische Stammzelle (Monozyten-Makrophagen-Linie); pH ~4.5"
+          "text": "Osteoklast; Monozyten-Makrophagen-Linie; lokaler pH ~4.5"
         }
       ],
       "correct": "E",
@@ -734,23 +737,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Zentral verläuft der Volkmann-Kanal; Querverbindungen erfolgen über Sharpey-Fasern."
+          "text": "Zentral verläuft der Volkmann-Kanal; Querverbindungen bilden Sharpey-Fasern."
         },
         {
           "key": "B",
-          "text": "Zentral liegt rotes Knochenmark ohne Gefässversorgung; Nährstoffe diffundieren ausschliesslich vom Periost."
+          "text": "Zentral liegt rotes Knochenmark; Nährstoffe diffundieren allein über das Periost."
         },
         {
           "key": "C",
-          "text": "Zentral liegt ein Chondron; Querverbindungen erfolgen über Desmosomen."
+          "text": "Zentral liegt eine Knorpellakune; Querverbindungen erfolgen über Desmosomen."
         },
         {
           "key": "D",
-          "text": "Zentral verläuft die Kittlinie; Querverbindungen erfolgen ausschliesslich über die äussere Generallamelle."
+          "text": "Zentral verläuft die Kittlinie; Querverbindungen verlaufen in der Generallamelle."
         },
         {
           "key": "E",
-          "text": "Zentral verläuft der Havers-Kanal (mit Blutgefässen, Nerven und Endost); Querverbindungen zwischen Havers-Kanälen erfolgen über Volkmann-Kanäle."
+          "text": "Zentral verläuft der Havers-Kanal; Querverbindungen bilden Volkmann-Kanäle."
         }
       ],
       "correct": "E",
@@ -765,32 +768,33 @@
       "tp_integrated": false,
       "image": null,
       "image_caption": null,
-      "stem": "Was verändert sich bei der isotonischen Kontraktion eines Skelettmuskel-Sarkomers hinsichtlich der Längen bzw. Breiten der einzelnen Zonen und Filamente?",
+      "stem": "Welche Aussage zu den strukturellen Veränderungen eines Skelettmuskel-Sarkomers während der isotonischen Kontraktion trifft NICHT zu?",
       "options": [
         {
           "key": "A",
-          "text": "Sowohl das A-Band als auch das I-Band werden während der Kontraktion deutlich breiter."
+          "text": "Die Breite der hellen I-Bande nimmt durch das tiefere Einschieben der Aktinfilamente deutlich ab."
         },
         {
           "key": "B",
-          "text": "Die Aktin- und Myosinfilamente verkürzen sich jeweils um ca. 30 %, während das H-Band unverändert bleibt."
+          "text": "Die zentrale H-Zone innerhalb des A-Bandes verschmälert sich während der Verkürzung."
         },
         {
           "key": "C",
-          "text": "Die Breite des I-Bandes und der H-Zone nimmt ab, während die Breite des A-Bandes und die Eigenlänge der Aktin- und Myosinfilamente konstant bleiben."
+          "text": "Die Aktin- und Myosinfilamente verkürzen ihre eigene Moleküllänge jeweils aktiv um etwa 30 %."
         },
         {
           "key": "D",
-          "text": "Das A-Band verschwindet vollständig, weil die Z-Scheiben mit der M-Linie verschmelzen."
+          "text": "Die Breite des dunklen A-Bandes bleibt über den gesamten Kontraktionszyklus konstant."
         },
         {
           "key": "E",
-          "text": "Das H-Band verbreitert sich, weil die Aktinfilamente nach aussen aus dem A-Band geschoben werden."
+          "text": "Der Abstand zwischen zwei benachbarten Z-Scheiben verkürzt sich entsprechend der Sarkomerverkürzung."
         }
       ],
       "correct": "C",
-      "explanation": "Nach dem Gleitfilamentmodell gleiten die dünnen Aktinfilamente tiefer zwischen die dicken Myosinfilamente in Richtung M-Linie, ohne dass sich die Filamente selbst verkürzen. Folglich rücken die Z-Scheiben zusammen: Das reine Aktin-Gebiet (I-Band) und das reine Myosin-Gebiet (H-Zone) verschmälern sich, während das A-Band (entspricht der konstanten Länge der Myosinfilamente) unverändert bleibt.",
-      "source_ref": "3.01-3.05 - Muskelgewebe Teil1 (Elise Wattendorf).pdf, S. 37"
+      "explanation": "Aussage C ist falsch (Gleitfilament-Theorie): Weder die Aktin- noch die Myosinfilamente verkürzen sich selbst — sie gleiten ATP-abhängig aneinander vorbei! Dadurch bleibt die A-Banden-Breite (Länge der Myosinfilamente) konstant, während sich Z-Scheiben annähern und I-Bande sowie H-Zone schmaler werden (A, B, D, E korrekt).",
+      "source_ref": "3.01-3.05 - Muskelgewebe Teil1 (Elise Wattendorf).pdf, S. 37",
+      "subtype": "A-neg"
     },
     {
       "id": 22,
@@ -839,11 +843,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Goldner-Trichromfärbung (Hämatoxylin, Säurefuchsin, Lichtgrün)"
+          "text": "Goldner-Trichromfärbung (Kerne dunkel, Kollagen grün)"
         },
         {
           "key": "B",
-          "text": "Hämatoxylin-Eosin-Färbung (HE)"
+          "text": "Standard-HE-Färbung (Hämatoxylin und Eosin)"
         },
         {
           "key": "C",
@@ -851,11 +855,11 @@
         },
         {
           "key": "D",
-          "text": "PAS-Reaktion (Periodic Acid–Schiff)"
+          "text": "PAS-Reaktion (Periodic Acid–Schiff für Mukoide)"
         },
         {
           "key": "E",
-          "text": "Nissl-Färbung mit Kresylviolett"
+          "text": "Nissl-Basophiliefärbung mittels Kresylviolett"
         }
       ],
       "correct": "A",
@@ -874,23 +878,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Es entspricht der Gesamtvergrösserung (Okular × Objektiv) und beträgt maximal 1000-fach."
+          "text": "Es entspricht der maximalen Gesamtvergrösserung aus Okular mal Objektiv (~1000-fach)."
         },
         {
           "key": "B",
-          "text": "Es ist der Arbeitsabstand zwischen Objektivlinse und Deckglas, typischerweise 10–20 mm."
+          "text": "Es beschreibt den freien Arbeitsabstand zwischen Objektivfrontlinse und Deckglas (~10 mm)."
         },
         {
           "key": "C",
-          "text": "Es beschreibt die Dicke des Paraffinschnitts (ca. 5–10 µm), die mit dem Mikrotom erzeugt wird."
+          "text": "Es definiert die optimale Schnittdicke eines Paraffinschnitts im Mikrotom (ca. 5–10 µm)."
         },
         {
           "key": "D",
-          "text": "Es ist der minimale Abstand zwischen zwei benachbarten Strukturen, ab dem diese noch getrennt wahrgenommen werden können (ca. 0.2 µm)."
+          "text": "Es ist der kleinste Abstand zweier getrennt wahrnehmbarer Punkte (ca. 0.2 µm im Licht)."
         },
         {
           "key": "E",
-          "text": "Es liegt durch die Wellenlänge des sichtbaren Lichts bei etwa 0.2 nm, sodass einzelne Membranphospholipide direkt sichtbar sind."
+          "text": "Es beträgt dank der Lichtwellenlänge etwa 0.2 nm und macht einzelne Lipide sichtbar."
         }
       ],
       "correct": "D",
@@ -909,23 +913,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Ekkrine Schweissdrüse; merokrine Sekretion (Exozytose ohne Zellverlust)"
+          "text": "Ekkrine Schweissdrüse; merokrine Sekretion per Exozytose ohne Zellverlust"
         },
         {
           "key": "B",
-          "text": "Endokrine Schilddrüsenfollikel; Sekretion ins Blutgefässsystem ohne Ausführungsgang"
+          "text": "Endokrine Schilddrüsenfollikel; Abgabe der Vorstufen direkt ins Kapillarnetz"
         },
         {
           "key": "C",
-          "text": "Apokrine Schweissdrüse; Abschnürung des apikalen Zytoplasmas"
+          "text": "Apokrine Schweissdrüse; Abschnürung apikaler Zytoplasmabläschen ins Lumen"
         },
         {
           "key": "D",
-          "text": "Brunner-Drüse; merokrine Sekretion eines alkalischen Schleims"
+          "text": "Brunner-Drüse des Duodenums; merokrine Sekretion eines alkalischen Mukus"
         },
         {
           "key": "E",
-          "text": "Talgdrüse (Glandula sebacea); holokrine Sekretion (vollständiger Zerfall der lipidbeladenen Drüsenzelle)"
+          "text": "Talgdrüse (Glandula sebacea); holokrine Sekretion durch gesamten Zellzerfall"
         }
       ],
       "correct": "E",
@@ -973,34 +977,35 @@
       "topic": "Zellmembran: Ruhemembranpotential & Nernst (TP)",
       "type": "A",
       "tp_integrated": true,
-      "image": "./assets/images/q28_membranpotential_k.png",
-      "image_caption": "Intrazelluläre Messung des Membranpotentials (Vm) bei Änderung der extrazellulären Badkonzentration von Ion X von 4 auf 20 mmol/L.",
-      "stem": "Bei der abgebildeten intrazellulären Ableitung (Einstich bei 4 mmol/L) depolarisiert das Membranpotential rasch von ca. −75 mV auf ca. −53 mV, sobald die extrazelluläre Konzentration von Ion X von 4 auf 20 mmol/L erhöht wird. Um welches Ion handelt es sich bei Ion X?",
+      "image": null,
+      "image_caption": "Intrazelluläre Ableitung des Ruhemembranpotentials Vm bei Erhöhung von [K+]e (4 → 20 mmol/L).",
+      "stem": "Im abgebildeten Experiment steigt [K+]e von 4 auf 20 mmol/L. Warum beträgt die tatsächlich gemessene Depolarisation der Zelle nur ΔVm = +22 mV (−75 → −53 mV), obwohl die Nernst-Gleichung für reines Kalium eine Verschiebung um +43 mV vorhersagt?",
       "options": [
         {
           "key": "A",
-          "text": "K+"
+          "text": "Weil bei 20 mmol/L [K+]e eine geringe endliche Ruhepermeabilität für Na+ (gemäss GHK-Gleichung) die Depolarisation dämpft"
         },
         {
           "key": "B",
-          "text": "Na+"
+          "text": "Weil K+-Ionen beim Ruhemembranpotential positiv geladen sind und deshalb das Zellinnere hyperpolarisieren"
         },
         {
           "key": "C",
-          "text": "Ca2+"
+          "text": "Weil die Na+-K+-ATPase während des 20-mmol/L-Schritts K+ aktiv nach extrazellulär zurückpumpt"
         },
         {
           "key": "D",
-          "text": "Cl−"
+          "text": "Weil alle spannungsgesteuerten Na+-Kanäle bei −75 mV bereits maximal geöffnet bleiben"
         },
         {
           "key": "E",
-          "text": "HCO3−"
+          "text": "Weil Cl−-Ionen durch die Membran völlig impermeabel sind und daher +43 mV verhindert werden"
         }
       ],
       "correct": "A",
-      "explanation": "In Ruhe weist die Zellmembran eine sehr hohe Leitfähigkeit (Permeabilität) für K+ auf, sodass Vm nahe beim Nernst-Gleichgewichtspotential von K+ (EK = 61.5 mV · log([K+]e / [K+]i)) liegt. Eine Erhöhung von [K+]e von 4 auf 20 mmol/L verkleinert den auswärts gerichteten Konzentrationsgradienten für K+, verschiebt EK um ca. +43 mV (und Vm gemäss Goldman-Gleichung um ~+22 mV) zu weniger negativen Werten, also eine Depolarisation. Bei Na+ oder Cl− liegt die physiologische extrazelluläre Konzentration um 110–145 mmol/L (nicht 4 mmol/L).",
-      "source_ref": "3.01-3.08 - Physiologie der Zellmembran (Zhihong Yang).pdf, S. 58"
+      "explanation": "Bei einer reinen K+-Elektrode folgte Vm exakt der Nernst-Steigung (+61 mV pro 10-fachem Anstieg → +43 mV bei 5×). Eine reale Zellmembran besitzt neben einer hohen K+-Permeabilität (PK) eine kleine endliche Na+-Ruhepermeabilität (PNa), sodass Vm gemäss Goldman-Hodgkin-Katz-Gleichung zwischen EK und ENa liegt und die Steigung flacher verläuft (ΔVm = +22 mV statt +43 mV, A richtig).",
+      "source_ref": "3.01-3.08 - Physiologie der Zellmembran (Zhihong Yang).pdf, S. 58",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 440\" width=\"760\" height=\"440\" style=\"max-width:100%;height:auto;display:block;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;\"><defs>\n  <marker id=\"arr-ink\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1A1A19\"/>\n  </marker>\n  <marker id=\"arr-blue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2E5A88\"/>\n  </marker>\n  <marker id=\"arr-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B83B3B\"/>\n  </marker>\n  <marker id=\"arr-green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#348753\"/>\n  </marker>\n  <marker id=\"arr-amber\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B87A1E\"/>\n  </marker>\n</defs><rect x=\"1\" y=\"1\" width=\"758\" height=\"438\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CEC8BA\" stroke-width=\"1.5\"/><text x=\"38\" y=\"34\" font-size=\"16\" font-weight=\"700\" fill=\"#1A1A19\" font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif\">Abhängigkeit des Ruhemembranpotentials von extrazellulärem [K⁺]e</text><line x1=\"90\" y1=\"334.6\" x2=\"690\" y2=\"334.6\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"338.6\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">-90</text><line x1=\"90\" y1=\"273.5\" x2=\"690\" y2=\"273.5\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"277.5\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">-75</text><line x1=\"90\" y1=\"212.3\" x2=\"690\" y2=\"212.3\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"216.3\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">-60</text><line x1=\"90\" y1=\"183.8\" x2=\"690\" y2=\"183.8\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"187.8\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">-53</text><line x1=\"90\" y1=\"130.8\" x2=\"690\" y2=\"130.8\" stroke=\"#ECE8DF\"/><text x=\"82\" y=\"134.8\" text-anchor=\"end\" font-size=\"12\" fill=\"#5E5D57\">-40</text>\n    <line x1=\"90\" y1=\"365\" x2=\"700\" y2=\"365\" stroke=\"#1A1A19\" stroke-width=\"1.8\" marker-end=\"url(#arr-ink)\"/>\n    <line x1=\"90\" y1=\"365\" x2=\"90\" y2=\"75\" stroke=\"#1A1A19\" stroke-width=\"1.8\" marker-end=\"url(#arr-ink)\"/>\n    <text x=\"395\" y=\"418\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1A1A19\">Zeit (Minuten)</text>\n    <text x=\"26\" y=\"220\" transform=\"rotate(-90 26 220)\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1A1A19\">Membranpotential Vm (mV)</text>\n\n    <!-- Solution change bar -->\n    <rect x=\"110\" y=\"74\" width=\"140\" height=\"28\" fill=\"#EAF3ED\" stroke=\"#348753\"/>\n    <text x=\"180\" y=\"93\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#348753\">[K⁺]e = 4 mmol/L</text>\n    <rect x=\"250\" y=\"74\" width=\"225\" height=\"28\" fill=\"#FBEAEA\" stroke=\"#B83B3B\"/>\n    <text x=\"362\" y=\"93\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#B83B3B\">[K⁺]e = 20 mmol/L (5× erhöht)</text>\n    <rect x=\"475\" y=\"74\" width=\"195\" height=\"28\" fill=\"#EAF3ED\" stroke=\"#348753\"/>\n    <text x=\"572\" y=\"93\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#348753\">Washout: [K⁺]e = 4 mmol/L</text>\n\n    <!-- EK reference line at 4 mM (-90 mV) -->\n    <line x1=\"90\" y1=\"334.6\" x2=\"680\" y2=\"334.6\" stroke=\"#2E5A88\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/>\n    <text x=\"678\" y=\"327.6\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#2E5A88\">Nernst-Potential EK (bei 4 mmol/L) ≈ −90 mV</text>\n\n    <polyline points=\"110,273.5 245,273.5 258,183.8 465,183.8 482,273.5 670,273.5\" fill=\"none\" stroke=\"#1A1A19\" stroke-width=\"3.2\"/>\n    <text x=\"150\" y=\"261.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1A1A19\">Vm = −75 mV</text>\n    <text x=\"362\" y=\"171.8\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#B83B3B\">Vm = −53 mV (ΔVm = +22 mV)</text>\n    <text x=\"615\" y=\"261.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1A1A19\">Reversibel: −75 mV</text>\n\n    <rect x=\"210\" y=\"268\" width=\"345\" height=\"40\" rx=\"6\" fill=\"#FAF8F4\" stroke=\"#CEC8BA\"/>\n    <text x=\"382\" y=\"285\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1A1A19\">Nernst-Prognose für reines K⁺: +61·log₁₀(20/4) ≈ +43 mV</text>\n    <text x=\"382\" y=\"301\" text-anchor=\"middle\" font-size=\"11\" fill=\"#5E5D57\">Abweichung durch Na⁺-Restpermeabilität (GHK)</text></svg>"
     },
     {
       "id": 28,
@@ -1014,23 +1019,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Die Lösung ist isotonisch; das Zellvolumen bleibt unverändert."
+          "text": "Die Lösung ist exakt isotonisch (200 mOsm/L); das Erythrozytenvolumen bleibt konstant."
         },
         {
           "key": "B",
-          "text": "Die Lösung ist hypotonisch; Wasser strömt ein, die Zelle schwillt an und hämolysiert."
+          "text": "Die Lösung ist hypotonisch; Wasser strömt ein, die Zelle schwillt stark an und platzt."
         },
         {
           "key": "C",
-          "text": "Die Lösung ist hypertonisch (ca. 400 mOsm/L); Wasser diffundiert aus der Zelle heraus und der Erythrozyt schrumpft."
+          "text": "Die Lösung ist hypertonisch (~400 mOsm/L); Wasser strömt osmotisch aus und die Zelle schrumpft."
         },
         {
           "key": "D",
-          "text": "Na+ und Cl− diffundieren frei und ungebremst in den Erythrozyten, sodass sich die intrazelluläre Osmolalität verdoppelt."
+          "text": "Na+ und Cl− diffundieren ungebremst in die Zelle, bis sich deren Osmolalität verdoppelt."
         },
         {
           "key": "E",
-          "text": "Nur die K+-Ionen verlassen die Zelle über Aquaporine, während Wasser nicht passieren kann."
+          "text": "Nur K+-Ionen verlassen die Zelle durch Aquaporine, während Wasser die Membran nicht passiert."
         }
       ],
       "correct": "C",
@@ -1043,34 +1048,35 @@
       "topic": "Zellmembran: Voltage-Clamp & Kanalblocker (TP)",
       "type": "A",
       "tp_integrated": true,
-      "image": "./assets/images/q30_voltage_clamp_ttx_tea.png",
-      "image_caption": "Voltage-Clamp-Messung am Axon: Depolarisationssprung (1), Gesamtstrom (2) sowie isolierte Ströme unter zwei selektiven Blockern (3 und 4).",
-      "stem": "Welche Zuordnung der pharmakologischen Kanalblocker («Blocker 1» in Spur 3, «Blocker 2» in Spur 4) und der jeweils verbleibenden Ionenströme ist richtig?",
+      "image": null,
+      "image_caption": "Voltage-Clamp-Messung am Axon unter Kontrollbedingungen sowie unter TTX und TEA.",
+      "stem": "Betrachten Sie Spur 4 (+ TEA) im abgebildeten Voltage-Clamp-Protokoll. Warum fällt der isolierte Na+-Einwärtsstrom (I_Na) innerhalb von etwa 1–2 ms rasch wieder auf die Nulllinie zurück, obwohl das Haltepotential noch unverändert bei 0 mV geklemmt bleibt?",
       "options": [
         {
           "key": "A",
-          "text": "Blocker 1 = Tetraethylammonium (TEA) blockiert K+-Kanäle → nur K+-Auswärtsstrom bleibt; Blocker 2 = Tetrodotoxin (TTX) blockiert Na+-Kanäle."
+          "text": "Weil die intrazelluläre Na+-Konzentration innerhalb von 1 ms auf über 150 mmol/L ansteigt"
         },
         {
           "key": "B",
-          "text": "Spur 3 zeigt einen reinen Na+-Einwärtsstrom nach Blockade durch TTX, Spur 4 einen reinen K+-Auswärtsstrom nach TEA."
+          "text": "Weil TEA nicht nur K+-Kanäle, sondern verzögert auch alle spannungsgesteuerten Na+-Kanäle blockiert"
         },
         {
           "key": "C",
-          "text": "Blocker 1 = Ouabain blockiert die Na+-K+-ATPase; Blocker 2 = Kurare blockiert muskarinische ACh-Rezeptoren."
+          "text": "Weil die Na+-K+-ATPase den gesamten Na+-Einstrom im selben Millisekundenbereich aktiv umpumpt"
         },
         {
           "key": "D",
-          "text": "Blocker 1 = TEA blockiert Ca2+-Kanäle; Blocker 2 = Atropin blockiert spannungsabhängige Cl−-Kanäle."
+          "text": "Weil der Spannungssprung auf 0 mV bereits vor Erreichen von 1 ms auf −65 mV zurückschaltet"
         },
         {
           "key": "E",
-          "text": "Blocker 1 = Tetrodotoxin (TTX) blockiert spannungsabhängige Na+-Kanäle → nur verzögerter K+-Auswärtsstrom bleibt; Blocker 2 = Tetraethylammonium (TEA) blockiert K+-Kanäle → nur transienter Na+-Einwärtsstrom bleibt."
+          "text": "Weil spannungsgesteuerte Na+-Kanäle nach schneller Aktivierung rasch zeitabhängig inaktivieren"
         }
       ],
       "correct": "E",
-      "explanation": "Im Voltage-Clamp-Experiment zeigt Spur 2 nach Depolarisation zuerst einen raschen negativen Einwärtsstrom (Na+-Einstrom) und danach einen verzögerten positiven Auswärtsstrom (K+-Ausstrom). Appliziert man Tetrodotoxin (TTX, Kugelfischgift = Blocker 1 in Spur 3), werden die spannungsabhängigen Na+-Kanäle blockiert und es bleibt nur der K+-Auswärtsstrom übrig. Appliziert man Tetraethylammonium (TEA = Blocker 2 in Spur 4), werden die K+-Kanäle blockiert und man misst isoliert den schnellen, inaktivierenden Na+-Einwärtsstrom.",
-      "source_ref": "3.01-3.08 - Physiologie der Zellmembran (Zhihong Yang).pdf, S. 78"
+      "explanation": "Spannungsgesteuerte Na+-Kanäle öffnen bei Depolarisation rasch (Aktivierungstor), schliessen sich aber innerhalb von ~1–2 ms durch ein spannungs-/zeitabhängiges Inaktivierungstor selbst bei anhaltender Depolarisation auf 0 mV (E richtig). Deshalb zeigt Spur 4 (+ TEA, K+-Kanäle blockiert) nur einen transienten Einwärtsstrom I_Na, während Spur 3 (+ TTX, Na+-Kanäle blockiert) den anhaltenden Auswärtsstrom I_K isoliert.",
+      "source_ref": "3.01-3.08 - Physiologie der Zellmembran (Zhihong Yang).pdf, S. 78",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 440\" width=\"760\" height=\"440\" style=\"max-width:100%;height:auto;display:block;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;\"><defs>\n  <marker id=\"arr-ink\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1A1A19\"/>\n  </marker>\n  <marker id=\"arr-blue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2E5A88\"/>\n  </marker>\n  <marker id=\"arr-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B83B3B\"/>\n  </marker>\n  <marker id=\"arr-green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#348753\"/>\n  </marker>\n  <marker id=\"arr-amber\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B87A1E\"/>\n  </marker>\n</defs><rect x=\"1\" y=\"1\" width=\"758\" height=\"438\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CEC8BA\" stroke-width=\"1.5\"/><text x=\"38\" y=\"34\" font-size=\"16\" font-weight=\"700\" fill=\"#1A1A19\" font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif\">Voltage-Clamp-Trennung der Na⁺- und K⁺-Ströme mittels TTX und TEA</text>\n    <!-- Time axis bottom -->\n    <line x1=\"150\" y1=\"392\" x2=\"700\" y2=\"392\" stroke=\"#1A1A19\" stroke-width=\"1.6\" marker-end=\"url(#arr-ink)\"/>\n    <text x=\"425\" y=\"422\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1A1A19\">Zeit t (0 → 6 ms)</text>\n    <line x1=\"250\" y1=\"62\" x2=\"250\" y2=\"392\" stroke=\"#CEC8BA\" stroke-dasharray=\"4 4\"/>\n    <line x1=\"590\" y1=\"62\" x2=\"590\" y2=\"392\" stroke=\"#CEC8BA\" stroke-dasharray=\"4 4\"/>\n\n    <!-- Row 1: Voltage step -->\n    <text x=\"35\" y=\"92\" font-size=\"13\" font-weight=\"700\" fill=\"#1A1A19\">1. V_clamp</text>\n    <text x=\"35\" y=\"108\" font-size=\"11\" fill=\"#5E5D57\">(−65 → 0 mV)</text>\n    <polyline points=\"150,112 250,112 250,74 590,74 590,112 690,112\" fill=\"none\" stroke=\"#1A1A19\" stroke-width=\"2.6\"/>\n\n    <!-- Row 2: Total current -->\n    <text x=\"35\" y=\"176\" font-size=\"13\" font-weight=\"700\" fill=\"#1A1A19\">2. Gesamtstrom</text>\n    <text x=\"35\" y=\"192\" font-size=\"11\" fill=\"#5E5D57\">I_ges (Kontrolle)</text>\n    <line x1=\"150\" y1=\"184\" x2=\"690\" y2=\"184\" stroke=\"#ECE8DF\" stroke-width=\"1.2\"/>\n    <path d=\"M 150,184 L 250,184 C 258,225 270,225 292,184 C 315,150 350,144 590,144 L 590,184 L 690,184\"\n          fill=\"none\" stroke=\"#1A1A19\" stroke-width=\"2.6\"/>\n    <text x=\"285\" y=\"218\" font-size=\"11\" font-weight=\"600\" fill=\"#B83B3B\">I_Na (einwärts)</text>\n    <text x=\"455\" y=\"138\" font-size=\"11\" font-weight=\"600\" fill=\"#2E5A88\">I_K (auswärts)</text>\n\n    <!-- Row 3: + TTX -->\n    <text x=\"35\" y=\"264\" font-size=\"13\" font-weight=\"700\" fill=\"#2E5A88\">3. + TTX</text>\n    <text x=\"35\" y=\"280\" font-size=\"11\" fill=\"#5E5D57\">(Na⁺-Kanalblocker)</text>\n    <line x1=\"150\" y1=\"274\" x2=\"690\" y2=\"274\" stroke=\"#ECE8DF\" stroke-width=\"1.2\"/>\n    <path d=\"M 150,274 L 250,274 C 285,272 325,236 590,234 L 590,274 L 690,274\"\n          fill=\"none\" stroke=\"#2E5A88\" stroke-width=\"2.8\"/>\n    <text x=\"430\" y=\"228\" font-size=\"11\" font-weight=\"700\" fill=\"#2E5A88\">Verzögerter K⁺-Auswärtsstrom (I_K)</text>\n\n    <!-- Row 4: + TEA -->\n    <text x=\"35\" y=\"346\" font-size=\"13\" font-weight=\"700\" fill=\"#B83B3B\">4. + TEA</text>\n    <text x=\"35\" y=\"362\" font-size=\"11\" fill=\"#5E5D57\">(K⁺-Kanalblocker)</text>\n    <line x1=\"150\" y1=\"340\" x2=\"690\" y2=\"340\" stroke=\"#ECE8DF\" stroke-width=\"1.2\"/>\n    <path d=\"M 150,340 L 250,340 C 260,384 275,384 318,342 L 590,340 L 690,340\"\n          fill=\"none\" stroke=\"#B83B3B\" stroke-width=\"2.8\"/>\n    <text x=\"360\" y=\"374\" font-size=\"11\" font-weight=\"700\" fill=\"#B83B3B\">Transiente Na⁺-Einwärtsstrom-Inaktivierung (I_Na)</text></svg>"
     },
     {
       "id": 30,
@@ -1113,34 +1119,36 @@
       "topic": "Gliazellen: Blut-Hirn-Schranke",
       "type": "A",
       "tp_integrated": false,
-      "image": "./assets/images/q32_blut_hirn_schranke.png",
-      "image_caption": "Elektronenmikroskopische Aufnahme einer Gehirnkapillare (Blut-Hirn-Schranke, Massstabsbalken 2 µm).",
-      "stem": "Im elektronenmikroskopischen Bild einer Hirnkapillare sind vier Strukturen mit A–D markiert (und durch Pfeile Tight Junctions angedeutet). Welcher Buchstabe bezeichnet die von der Basallamina umschlossene Zelle B bzw. die Astrozyten-Endfüsschen?",
+      "image": null,
+      "image_caption": "Schematischer Querschnitt der Blut-Hirn-Schranke einer Gehirnkapillare.",
+      "stem": "Welche Aussage zu den im Querschnitt der Blut-Hirn-Schranke dargestellten Strukturen und ihrer Barrierefunktion ist FALSCH?",
       "options": [
         {
           "key": "A",
-          "text": "B ist ein Mikrogliazellkern; A ist das Endothelzellen-Lumen."
+          "text": "Tight Junctions (Claudin-5/Occludin) zwischen den Endothelzellen versiegeln den parazellulären Transportweg weitgehend."
         },
         {
           "key": "B",
-          "text": "B ist der Zellkern einer Endothelzelle (EC); A und D zeigen den Astrozyten bzw. dessen Endfüsschen (EF), die die Kapillare umhüllen."
+          "text": "Das Hirnkapillar-Endothel weist zahlreiche breite Fenestrierungen und intensive unspezifische Transzytose-Vesikel auf."
         },
         {
           "key": "C",
-          "text": "C ist eine Schwann-Zelle des peripheren Nervensystems."
+          "text": "Perizyten liegen gemeinsam mit der umgebenden Basallamina direkt der Aussenseite des Endothels an."
         },
         {
           "key": "D",
-          "text": "D ist ein Oligodendrozyt, der hier eine Myelinscheide um die Kapillare wickelt."
+          "text": "Astrozyten-Endfüsschen umscheiden die Hirnkapillare von aussen und induzieren bzw. regulieren Barriereeigenschaften."
         },
         {
           "key": "E",
-          "text": "A ist ein Ependymzell-Zilienrasen an der Ventrikelwand."
+          "text": "Lipophile kleine Gase und spezifisch transportierte Substrate (z. B. Glukose via GLUT1) passieren trotz Barriere ins ZNS."
         }
       ],
       "correct": "B",
-      "explanation": "Die Blut-Hirn-Schranke besteht aus nicht-fenestrierten Endothelzellen (B = angeschnittener länglicher Endothelzellkern EC), die durch Tight Junctions (Pfeile) abgedichtet sind, einer gemeinsamen Basallamina mit eingebetteten Perizyten (C = P) sowie den umhüllenden Endfüsschen von Astrozyten (A = Astrozyt, D = Endfüsschen EF). Schwann-Zellen kommen nur im PNS vor (C falsch), Oligodendrozyten myelinisieren ZNS-Axone und keine Kapillaren (D falsch).",
-      "source_ref": "1.02 - Gliazellen (Anne von Philipsborn).pdf, S. 13"
+      "explanation": "Aussage B ist falsch: Im Gegensatz zu peripheren fenestrierten Kapillaren (z. B. Niere/Endokrin) ist das Endothel der Blut-Hirn-Schranke unfenestriert, besitzt extrem wenige Transzytose-Vesikel und wird durch dichte Tight Junctions abgedichtet (A, C, D, E korrekt).",
+      "source_ref": "1.02 - Gliazellen (Anne von Philipsborn).pdf, S. 13",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 440\" width=\"760\" height=\"440\" style=\"max-width:100%;height:auto;display:block;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;\"><defs>\n  <marker id=\"arr-ink\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1A1A19\"/>\n  </marker>\n  <marker id=\"arr-blue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2E5A88\"/>\n  </marker>\n  <marker id=\"arr-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B83B3B\"/>\n  </marker>\n  <marker id=\"arr-green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#348753\"/>\n  </marker>\n  <marker id=\"arr-amber\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B87A1E\"/>\n  </marker>\n</defs><rect x=\"1\" y=\"1\" width=\"758\" height=\"438\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CEC8BA\" stroke-width=\"1.5\"/><text x=\"38\" y=\"34\" font-size=\"16\" font-weight=\"700\" fill=\"#1A1A19\" font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif\">Schematischer Querschnitt der Blut-Hirn-Schranke (Hirnkapillare)</text>\n    <!-- Astrozyten-Endfüsschen outer ring -->\n    <circle cx=\"380\" cy=\"240\" r=\"145\" fill=\"#EAF3ED\" stroke=\"#348753\" stroke-width=\"2.5\" stroke-dasharray=\"8 4\"/>\n    <!-- Basallamina -->\n    <circle cx=\"380\" cy=\"240\" r=\"118\" fill=\"#FDF5E6\" stroke=\"#B87A1E\" stroke-width=\"3\"/>\n    <!-- Perizyt eingebettet in Basallamina -->\n    <path d=\"M 285,175 A 115,115 0 0 1 395,126 L 390,148 A 92,92 0 0 0 302,188 Z\"\n          fill=\"#EDF3F9\" stroke=\"#2E5A88\" stroke-width=\"2\"/>\n    <!-- Endothelzelle -->\n    <circle cx=\"380\" cy=\"240\" r=\"95\" fill=\"#FBEAEA\" stroke=\"#B83B3B\" stroke-width=\"2.5\"/>\n    <!-- Kapillarlumen -->\n    <circle cx=\"380\" cy=\"240\" r=\"66\" fill=\"#FFFDF9\" stroke=\"#B83B3B\" stroke-width=\"1.8\"/>\n    <text x=\"380\" y=\"236\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#B83B3B\">Kapillarlumen</text>\n    <text x=\"380\" y=\"255\" text-anchor=\"middle\" font-size=\"12\" fill=\"#5E5D57\">(Blut · ohne Fenestrierung)</text>\n\n    <!-- Tight Junctions between endothelial cells -->\n    <line x1=\"380\" y1=\"306\" x2=\"380\" y2=\"335\" stroke=\"#1A1A19\" stroke-width=\"4\"/>\n    <circle cx=\"380\" cy=\"316\" r=\"5\" fill=\"#1A1A19\"/>\n    <circle cx=\"380\" cy=\"326\" r=\"5\" fill=\"#1A1A19\"/>\n    <line x1=\"446\" y1=\"240\" x2=\"475\" y2=\"240\" stroke=\"#1A1A19\" stroke-width=\"4\"/>\n    <circle cx=\"456\" cy=\"240\" r=\"5\" fill=\"#1A1A19\"/>\n    <circle cx=\"466\" cy=\"240\" r=\"5\" fill=\"#1A1A19\"/>\n\n    <!-- Callouts left -->\n    <line x1=\"305\" y1=\"158\" x2=\"180\" y2=\"108\" stroke=\"#2E5A88\" stroke-width=\"1.6\"/>\n    <text x=\"36\" y=\"104\" font-size=\"13\" font-weight=\"700\" fill=\"#2E5A88\">Perizyt</text>\n    <text x=\"36\" y=\"120\" font-size=\"11\" fill=\"#5E5D57\">(in Basallamina eingebettet)</text>\n\n    <line x1=\"268\" y1=\"220\" x2=\"175\" y2=\"205\" stroke=\"#B87A1E\" stroke-width=\"1.6\"/>\n    <text x=\"36\" y=\"202\" font-size=\"13\" font-weight=\"700\" fill=\"#B87A1E\">Basallamina</text>\n    <text x=\"36\" y=\"218\" font-size=\"11\" fill=\"#5E5D57\">(Kollagen IV, Laminin)</text>\n\n    <line x1=\"300\" y1=\"278\" x2=\"175\" y2=\"305\" stroke=\"#B83B3B\" stroke-width=\"1.6\"/>\n    <text x=\"36\" y=\"302\" font-size=\"13\" font-weight=\"700\" fill=\"#B83B3B\">Endothelzelle</text>\n    <text x=\"36\" y=\"318\" font-size=\"11\" fill=\"#5E5D57\">(kaum Transzytose-Vesikel)</text>\n\n    <!-- Callouts right -->\n    <line x1=\"485\" y1=\"138\" x2=\"565\" y2=\"112\" stroke=\"#348753\" stroke-width=\"1.6\"/>\n    <text x=\"572\" y=\"110\" font-size=\"13\" font-weight=\"700\" fill=\"#348753\">Astrozyten-Endfüsschen</text>\n    <text x=\"572\" y=\"126\" font-size=\"11\" fill=\"#5E5D57\">(umhüllen die Kapillare)</text>\n\n    <line x1=\"466\" y1=\"240\" x2=\"565\" y2=\"240\" stroke=\"#1A1A19\" stroke-width=\"1.6\"/>\n    <text x=\"572\" y=\"236\" font-size=\"13\" font-weight=\"700\" fill=\"#1A1A19\">Tight Junctions</text>\n    <text x=\"572\" y=\"252\" font-size=\"11\" fill=\"#5E5D57\">(Claudin-5 / Occludin)</text>\n    <text x=\"572\" y=\"268\" font-size=\"11\" fill=\"#1A1A19\">→ Hauptbarriere parazellulär</text></svg>",
+      "subtype": "A-neg"
     },
     {
       "id": 32,
@@ -1150,32 +1158,33 @@
       "tp_integrated": false,
       "image": null,
       "image_caption": null,
-      "stem": "Welcher morphologische Neuronentyp ist charakteristisch für die primär-afferenten somatosensorischen Neurone in den Spinalganglien (Hinterwurzelganglien)?",
+      "stem": "Welche Aussage über pseudounipolare Neurone der Spinalganglien und die morphologische Neuronenklassifikation ist FALSCH?",
       "options": [
         {
           "key": "A",
-          "text": "Pseudounipolare Neurone, deren einziger Fortsatz sich T-förmig in einen peripheren und einen zentralen Ast teilt"
+          "text": "Primär-afferente somatosensorische Neurone der Spinalganglien sind morphologisch überwiegend pseudounipolar."
         },
         {
           "key": "B",
-          "text": "Multipolare Neurone mit zahlreichen stark verzweigten Dendriten"
+          "text": "Vom Perikaryon eines pseudounipolaren Neurons entspringt ein Stamm, der sich T-förmig in peripheren und zentralen Ast teilt."
         },
         {
           "key": "C",
-          "text": "Bipolare Neurone, wie sie ausschliesslich im sympathischen Grenzstrang vorkommen"
+          "text": "Bipolare Neurone (mit genau einem Dendriten und einem Axon) dominieren typischerweise in Retina, Riechepithel und Innenohr."
         },
         {
           "key": "D",
-          "text": "Purkinje-Zellen mit spalierbaumartigem Dendritenbaum"
+          "text": "Multipolare Neurone besitzen mehrere Dendriten sowie ein Axon und stellen den häufigsten Bautyp im ZNS dar."
         },
         {
           "key": "E",
-          "text": "Anaxone Interneurone ohne myelinisierbaren Fortsatz"
+          "text": "In Spinalganglien liegen ausschliesslich multipolare Motoneurone, deren lange Dendriten direkt Skelettmuskeln innervieren."
         }
       ],
-      "correct": "A",
-      "explanation": "In den Spinalganglien (Hinterwurzelganglien) und sensorischen Hirnnervenganglien liegen pseudounipolare Neurone: Vom Soma entspringt ein gemeinsamer Stamm, der sich T-förmig in einen peripheren Fortsatz (von den Rezeptoren kommend) und einen zentralen Fortsatz (ins Rückenmark ziehend) aufteilt. Bipolare Neurone finden sich typischerweise in Retina, Riechschleimhaut und Innenohr (C falsch); multipolare Neurone dominieren im ZNS und in autonomen Ganglien (B falsch).",
-      "source_ref": "1.03 - Ganglien und Nerven (Anne von Philipsborn).pdf, S. 7"
+      "correct": "E",
+      "explanation": "Aussage E ist falsch: In Spinalganglien (Hinterwurzelganglien) befinden sich die Perikaryen sensorischer pseudounipolarer Neurone — multipolare α-Motoneurone sitzen hingegen im Vorderhorn des Rückenmarks und verlassen es über die Vorderwurzel (A–D sind korrekt).",
+      "source_ref": "1.03 - Ganglien und Nerven (Anne von Philipsborn).pdf, S. 7",
+      "subtype": "A-neg"
     },
     {
       "id": 33,
@@ -1189,23 +1198,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Spinalganglion mit grossen runden Perikaryen pseudounipolarer Neurone, jeweils umgeben von einer Schicht aus Mantelzellen (Satellitenzellen)"
+          "text": "Spinalganglion mit pseudounipolaren Perikaryen und Mantelzellen (Satellitenzellen)"
         },
         {
           "key": "B",
-          "text": "Kleinhirnrinde (Cerebellum) mit Purkinje-Zellen und Bergmann-Glia"
+          "text": "Kleinhirnrinde (Cerebellum) mit grossen Purkinje-Zellen und Bergmann-Gliazellen"
         },
         {
           "key": "C",
-          "text": "Myokard mit Kardiomyozyten und Glanzstreifen"
+          "text": "Arbeitsmyokard mit verzweigten Kardiomyozyten und dichten Glanzstreifen"
         },
         {
           "key": "D",
-          "text": "Rückenmark-Vorderhorn mit Oligodendrozyten und Ependymzellen des Zentralkanals"
+          "text": "Rückenmark-Vorderhorn mit Oligodendrozyten und Ependymzellen des Kanals"
         },
         {
           "key": "E",
-          "text": "Hyaliner Knorpel mit Chondronen in isogenen Gruppen"
+          "text": "Hyaliner Knorpel der Trachea mit Chondronen in kleinen isogenen Zellgruppen"
         }
       ],
       "correct": "A",
@@ -1224,23 +1233,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Atropin (Antagonist an muskarinischen ACh-Rezeptoren)"
+          "text": "Atropin als kompetitiver Antagonist an muskarinischen ACh-Rezeptoren"
         },
         {
           "key": "B",
-          "text": "Benzodiazepine (positive allosterische Modulatoren am GABAA-Rezeptor)"
+          "text": "Benzodiazepine als positive allosterische Modulatoren am GABAA-Rezeptor"
         },
         {
           "key": "C",
-          "text": "Tetrodotoxin (Blocker spannungsabhängiger Na+-Kanäle)"
+          "text": "Tetrodotoxin als hochselektiver Blocker spannungsgesteuerter Na+-Kanäle"
         },
         {
           "key": "D",
-          "text": "Curare / D-Tubocurarin (kompetitiver Antagonist am nikotinischen ACh-Rezeptor)"
+          "text": "Curare (D-Tubocurarin) als Antagonist an nikotinischen ACh-Rezeptoren"
         },
         {
           "key": "E",
-          "text": "APV (selektiver Antagonist am NMDA-Glutamatrezeptor)"
+          "text": "APV als selektiver kompetitiver Antagonist am NMDA-Glutamatrezeptor"
         }
       ],
       "correct": "D",
@@ -1259,23 +1268,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Die funktionelle Magnetresonanztomographie (fMRT / fMRI) misst elektrische Aktionspotentiale einzelner Synapsen direkt mit einer zeitlichen Auflösung im Sub-Millisekundenbereich."
+          "text": "Die fMRT misst Aktionspotentiale einzelner Synapsen direkt mit einer zeitlichen Auflösung unter 1 ms."
         },
         {
           "key": "B",
-          "text": "In der Optogenetik werden alle Neurone eines Hirnareals unspezifisch durch elektrische Mikroelektroden depolarisiert."
+          "text": "In der Optogenetik werden alle Neurone eines Areals unspezifisch durch Mikroelektroden depolarisiert."
         },
         {
           "key": "C",
-          "text": "Die Elektroenzephalographie (EEG) besitzt eine räumliche Auflösung im Mikrometerbereich, kann aber zeitliche Rhythmen nicht erfassen."
+          "text": "Das EEG liefert zwar eine mikrometergenaue räumliche Ortung, erfasst aber keine zeitlichen Rhythmen."
         },
         {
           "key": "D",
-          "text": "Die fMRT misst neuronale Aktivität indirekt über lokale Änderungen des Blutflusses und der Oxygenierung (BOLD-Signal) mit guter räumlicher, aber vergleichsweise langsamer zeitlicher Auflösung."
+          "text": "Die fMRT erfasst neuronale Aktivität indirekt über das BOLD-Signal mit guter räumlicher, langsamer zeitlicher Auflösung."
         },
         {
           "key": "E",
-          "text": "Bei der Einzelzell-Patch-Clamp-Ableitung wird ausschliesslich der zerebrale Blutfluss im gesamten Kortex erfasst."
+          "text": "Bei der Einzelzell-Patch-Clamp-Ableitung wird ausschliesslich der zerebrale Blutfluss im Gesamtkortex gemessen."
         }
       ],
       "correct": "D",
@@ -1294,23 +1303,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Die Transmitterfreisetzung durch Exozytose wird in der Präsynapse primär durch einen Cl−-Einstrom über ligandengesteuerte Kanäle ausgelöst."
+          "text": "Präsynaptisch löst ein Cl−-Einstrom über ligandengesteuerte Kanäle die Vesikelexozytose von Glutamat aus."
         },
         {
           "key": "B",
-          "text": "An einer chemischen Synapse erfolgt die Erregungsweiterleitung über Gap Junctions ohne messbare synaptische Verzögerung (< 0.1 ms) bidirektional."
+          "text": "Chemische Synapsen übertragen Signale über Gap Junctions ohne Verzögerung (< 0.1 ms) bidirektional."
         },
         {
           "key": "C",
-          "text": "Der präsynaptische Ca2+-Einstrom löst die Vesikelfusion aus; postsynaptisch öffnen ionotrope Glutamatrezeptoren Kationenkanäle, deren Na+-Einstrom zu einer Depolarisation (EPSP) führt."
+          "text": "Präsynaptischer Ca2+-Einstrom triggert die Exozytose; postsynaptische Glutamat-Kationenkanäle erzeugen ein EPSP."
         },
         {
           "key": "D",
-          "text": "Ein einzelnes EPSP an einer dendritischen ZNS-Synapse reicht im Regelfall bereits aus, um am Axonhügel unmittelbar ein Aktionspotential auszulösen."
+          "text": "Bereits ein einzelnes dendritisches EPSP löst an einer zentralen ZNS-Synapse regelmässig direkt ein Aktionspotential aus."
         },
         {
           "key": "E",
-          "text": "Metabotrope Rezeptoren bewirken durch direkte Ionenkanal-Porenbildung stets eine schnellere postsynaptische Antwort als ionotrope Rezeptoren."
+          "text": "Metabotrope Rezeptoren erzeugen über G-Proteine grundsätzlich schnellere Potentialänderungen als ionotrope Kanäle."
         }
       ],
       "correct": "C",
@@ -1329,23 +1338,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Dünne Felderhaut (behaart); besitzt zahlreiche Haarfollikel, Talgdrüsen und ein dünnes Stratum corneum."
+          "text": "Dünne Felderhaut; trägt zahlreiche Haarfollikel, Talgdrüsen und ein schmales Stratum corneum."
         },
         {
           "key": "B",
-          "text": "Übergangsepithel (Urothel) mit apikaler Crusta zum Schutz vor mechanischem Abrieb."
+          "text": "Übergangsepithel (Urothel); besitzt apikale Deckzellen mit Crusta ohne Verhornung."
         },
         {
           "key": "C",
-          "text": "Unverhorntes mehrschichtiges Plattenepithel einer Schleimhaut (z. B. Ösophagus), erkennbar an den fehlenden Papillen."
+          "text": "Unverhorntes mehrschichtiges Plattenepithel einer Schleimhaut (z. B. Ösophagus) ohne Papillen."
         },
         {
           "key": "D",
-          "text": "Dicke Leistenhaut; gekennzeichnet durch eine besonders hohe Dichte an apokrinen Schweissdrüsen und Talgdrüsen."
+          "text": "Dicke Leistenhaut; besitzt eine besonders hohe Dichte an Haarfollikeln und Talgdrüsen."
         },
         {
           "key": "E",
-          "text": "Dicke Leistenhaut (unbehaart, z. B. Palma manus / Planta pedis); extrem dickes Stratum corneum, zusätzliches Stratum lucidum, keine Haarfollikel und keine Talgdrüsen."
+          "text": "Dicke Leistenhaut (Palma/Planta); dickes Stratum corneum, Stratum lucidum, haar- und talgdrüsenlos."
         }
       ],
       "correct": "E",
@@ -1364,23 +1373,23 @@
       "options": [
         {
           "key": "A",
-          "text": "Langerhans-Zellen (epidermale dendritische Zellen)"
+          "text": "Langerhans-Zellen (epidermale dendritische Immunzellen)"
         },
         {
           "key": "B",
-          "text": "Merkel-Zellen des Stratum basale"
+          "text": "Merkel-Zellen als mechanorezeptive Zellen des Stratum basale"
         },
         {
           "key": "C",
-          "text": "Melanozyten (aus der Neuralleiste)"
+          "text": "Melanozyten der Neuralleiste zur UV-Schutzpigmentierung"
         },
         {
           "key": "D",
-          "text": "Kornozyten des Stratum corneum"
+          "text": "Abgeflachte, kernlose Korneozyten des Stratum corneum"
         },
         {
           "key": "E",
-          "text": "Vater-Pacini-Körperchen der Subkutis"
+          "text": "Vater-Pacini-Lamellenkörperchen tief in der Subkutis"
         }
       ],
       "correct": "A",
@@ -1393,34 +1402,36 @@
       "topic": "Epidermis: Schichten & Verhornung (EM)",
       "type": "A",
       "tp_integrated": false,
-      "image": "./assets/images/q39_epidermis_em.png",
-      "image_caption": "Elektronenmikroskopischer Vertikalschnitt durch die gesamte Epidermis (A–D von apikal nach basal, Massstabsbalken 5 µm).",
-      "stem": "In welcher der mit A–D markierten Epidermisschichten werden Profilaggrin/Filaggrin (als elektronendichte Keratohyalingranula sichtbar) sowie Loricrin und Involucrin für den Aufbau der verhornten Zellhülle («cornified envelope») exprimiert?",
+      "image": null,
+      "image_caption": "Vertikale Schichtung der Epidermis vom Stratum basale bis zum Stratum corneum.",
+      "stem": "Welche Aussage zur Differenzierung der Keratinozyten entlang der abgebildeten Epidermisschichten (Stratum basale bis Stratum corneum) trifft NICHT zu?",
       "options": [
         {
           "key": "A",
-          "text": "Schicht A (Stratum corneum)"
+          "text": "Im Stratum basale sitzen mitotisch aktive Stamm- und Basalzellen über Hemidesmosomen der Basallamina auf."
         },
         {
           "key": "B",
-          "text": "Schicht B (Stratum granulosum)"
+          "text": "Im Stratum spinosum sind die Zellen durch zahlreiche Desmosomen und intrazelluläre Keratinfilamentbündel mechanisch verankert."
         },
         {
           "key": "C",
-          "text": "Schicht C (Stratum spinosum)"
+          "text": "Im Stratum granulosum liegen Keratohyalingranula (Profilaggrin/Filaggrin) sowie Loricrin/Involucrin für die Zellhülle vor."
         },
         {
           "key": "D",
-          "text": "Schicht D (Stratum basale)"
+          "text": "Die lipidhaltigen Odland-Körperchen und Keratohyalingranula werden erst ganz apikal von kernlosen Zellen des Stratum corneum neu synthetisiert."
         },
         {
           "key": "E",
-          "text": "Unterhalb von Schicht D in der Lamina reticularis der Dermis"
+          "text": "Im Stratum corneum bilden abgeflachte, kernlose Korneozyten zusammen mit interzellulären Lipiden die äussere Schutzbarriere."
         }
       ],
-      "correct": "B",
-      "explanation": "Schicht B ist das Stratum granulosum, deutlich erkennbar an den dunklen, elektronendichten, nicht-membranumhüllten Keratohyalingranula (Profilaggrin/Filaggrin zur Bündelung der Keratinfilamente). Hier werden zudem Loricrin und Involucrin exprimiert sowie Lamellarkörperchen (Glykolipide) zwischen die Zellen sezerniert, um die wasserdichte Hautbarriere zu bilden. A = Stratum corneum (abgeflachte, kernlose Korneozyten), C = Stratum spinosum, D = Stratum basale auf der Basalmembran.",
-      "source_ref": "1.01-1.06 - Peau-Haut I.pdf, S. 20"
+      "correct": "D",
+      "explanation": "Aussage D ist falsch: Profilaggrin/Filaggrin (Keratohyalingranula), Loricrin/Involucrin und Odland-Körperchen (Lamellar Bodies) werden bereits im Stratum granulosum synthetisiert und exozytiert — Korneozyten im Stratum corneum besitzen keinen Zellkern und keine Organellen zur Neusynthese mehr (A, B, C, E sind korrekt).",
+      "source_ref": "1.01-1.06 - Peau-Haut I.pdf, S. 20",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 440\" width=\"760\" height=\"440\" style=\"max-width:100%;height:auto;display:block;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;\"><defs>\n  <marker id=\"arr-ink\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1A1A19\"/>\n  </marker>\n  <marker id=\"arr-blue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2E5A88\"/>\n  </marker>\n  <marker id=\"arr-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B83B3B\"/>\n  </marker>\n  <marker id=\"arr-green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#348753\"/>\n  </marker>\n  <marker id=\"arr-amber\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B87A1E\"/>\n  </marker>\n</defs><rect x=\"1\" y=\"1\" width=\"758\" height=\"438\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CEC8BA\" stroke-width=\"1.5\"/><text x=\"38\" y=\"34\" font-size=\"16\" font-weight=\"700\" fill=\"#1A1A19\" font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif\">Schichten der Epidermis und Differenzierung der Keratinozyten</text><rect x=\"44\" y=\"64\" width=\"672\" height=\"60\" rx=\"6\" fill=\"#EFECE4\" stroke=\"#1A1A19\" stroke-width=\"1.8\"/><text x=\"62\" y=\"88\" font-size=\"14\" font-weight=\"700\" fill=\"#1A1A19\">Stratum corneum</text><text x=\"62\" y=\"108\" font-size=\"12\" fill=\"#1A1A19\">Kernlose Korneozyten + extrazelluläre Lipidmatrix (Barriere)</text><rect x=\"44\" y=\"124\" width=\"672\" height=\"62\" rx=\"6\" fill=\"#FDF5E6\" stroke=\"#B87A1E\" stroke-width=\"1.8\"/><text x=\"62\" y=\"148\" font-size=\"14\" font-weight=\"700\" fill=\"#B87A1E\">Stratum granulosum</text><text x=\"62\" y=\"168\" font-size=\"12\" fill=\"#1A1A19\">Basophile Keratohyalingranula (Profilaggrin/Filaggrin) · Loricrin/Involucrin · Odland-Körperchen</text><rect x=\"44\" y=\"186\" width=\"672\" height=\"98\" rx=\"6\" fill=\"#EDF3F9\" stroke=\"#2E5A88\" stroke-width=\"1.8\"/><text x=\"62\" y=\"210\" font-size=\"14\" font-weight=\"700\" fill=\"#2E5A88\">Stratum spinosum</text><text x=\"62\" y=\"230\" font-size=\"12\" fill=\"#1A1A19\">Zahlreiche Desmosomen (Stachelzellen) · Tonofilamentbündel · Langerhans-Zellen</text><rect x=\"44\" y=\"284\" width=\"672\" height=\"68\" rx=\"6\" fill=\"#EAF3ED\" stroke=\"#348753\" stroke-width=\"1.8\"/><text x=\"62\" y=\"308\" font-size=\"14\" font-weight=\"700\" fill=\"#348753\">Stratum basale</text><text x=\"62\" y=\"328\" font-size=\"12\" fill=\"#1A1A19\">Mitotisch aktive Stamm-/Basalzellen · Hemidesmosomen · Melanozyten · Merkel-Zellen</text><rect x=\"44\" y=\"352\" width=\"672\" height=\"54\" rx=\"6\" fill=\"#FBEAEA\" stroke=\"#B83B3B\" stroke-width=\"1.8\"/><text x=\"62\" y=\"376\" font-size=\"14\" font-weight=\"700\" fill=\"#B83B3B\">Basallamina &amp; Dermis</text><text x=\"62\" y=\"396\" font-size=\"12\" fill=\"#1A1A19\">Dermo-epidermale Junktionszone · Bindegewebspapillen mit Kapillaren</text><text x=\"700\" y=\"54\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#5E5D57\">▲ Apikal (Hautoberfläche)</text><text x=\"700\" y=\"424\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#5E5D57\">▼ Basal (Lederhaut / Versorgung)</text></svg>",
+      "subtype": "A-neg"
     },
     {
       "id": 40,
@@ -1468,17 +1479,17 @@
       "statements": [
         {
           "key": "A",
-          "text": "Eine Erhöhung des hydrostatischen Kapillardrucks (z. B. durch venöse Stauung).",
-          "correct": true
+          "text": "Ein Abfall des hydrostatischen Kapillardrucks bei gleichzeitiger arteriolarer Konstriktion.",
+          "correct": false
         },
         {
           "key": "B",
-          "text": "Eine Abnahme des kolloidosmotischen (onkotischen) Drucks des Blutplasmas (Hypoproteinämie).",
-          "correct": true
+          "text": "Ein deutlicher Anstieg des kolloidosmotischen (onkotischen) Drucks im Blutplasma (Hyperalbuminämie).",
+          "correct": false
         },
         {
           "key": "C",
-          "text": "Eine Behinderung bzw. Abnahme des Lymphabflusses.",
+          "text": "Eine Behinderung bzw. ein verminderter Abfluss über das Lymphgefässsystem.",
           "correct": true
         },
         {
@@ -1487,7 +1498,7 @@
           "correct": false
         }
       ],
-      "explanation": "Nach der Starling-Gleichung treibt der hydrostatische Kapillardruck Flüssigkeit ins Interstitium (A wahr), während der onkotische Druck der Plasmaproteine Wasser in der Kapillare zurückhält — sinkt er, verstärkt sich die Filtration (B wahr). Da täglich ca. 2–4 L überschüssiges Filtrat über die Lymphgefässe abtransportiert werden, führt ein verminderter Lymphfluss ebenfalls zum Ödem (C wahr). Eine Abnahme der Kapillarpermeabilität wirkt hingegen ödemverhindernd (erhöhte Permeabilität bei Entzündungen verursacht Ödeme; D falsch).",
+      "explanation": "Nur C ist richtig (1/4): Verminderte Lymphdrainage staut interstitielle Flüssigkeit und Proteine im Interstitium → Ödem (C). Ein erniedrigter Kapillardruck (A), erhöhter Plasma-onkotischer Druck (B) und geringere Permeabilität (D) wirken der Netto-Filtration bzw. Ödembildung hingegen entgegen.",
       "source_ref": "2.01-2.04 - Einführung des Herz-Kreislauf-Systems (Zhihong Yang).pdf, S. 21"
     },
     {
@@ -1609,8 +1620,8 @@
         },
         {
           "key": "B",
-          "text": "Der Cortisolmangel beim Morbus Addison bewirkt eher Hypoglykämie und Hypotonie statt Hyperglykämie und Hypertonie.",
-          "correct": true
+          "text": "Der Cortisolmangel beim Morbus Addison führt durch fehlende Glukoneogenese typischerweise zu ausgeprägter Hyperglykämie und Hypertonie.",
+          "correct": false
         },
         {
           "key": "C",
@@ -1623,7 +1634,7 @@
           "correct": false
         }
       ],
-      "explanation": "Bei primärer NNR-Insuffizienz (Morbus Addison) fehlen Aldosteron und Cortisol: Aldosteronmangel vermindert die renale Na+-Rückresorption und K+-Ausscheidung → Hyponatriämie, Hypovolämie/Hypotonie und Hyperkaliämie (A wahr); Cortisolmangel führt zu Hypoglykämie und verstärkter Hypotonie (B wahr). Steroidrezeptoren sind intrazelluläre/nukleäre Rezeptoren (C wahr). Bei einer Hypophyseninsuffizienz ist das ACTH selbst vermindert (erhöht ist ACTH nur bei primärer NNR-Insuffizienz infolge fehlenden negativen Feedbacks; D falsch).",
+      "explanation": "A und C sind richtig (2/4): Bei primärer NNR-Insuffizienz (M. Addison) verursacht Aldosteronmangel Na+-Verlust und Hyperkaliämie (A), während Cortisolmangel zu Hypoglykämie und Hypotonie führt (B falsch). Steroide wirken über nukleäre Rezeptoren (C). Bei sekundärer Insuffizienz (Hypophyse) ist ACTH erniedrigt, nicht erhöht (D falsch).",
       "source_ref": "6.01-6.02 - Physiologie des endokrinen Systems (Anna Lauber-Biason).pdf, S. 41"
     },
     {
@@ -1638,8 +1649,8 @@
       "statements": [
         {
           "key": "A",
-          "text": "Die Adipozyten sind multilokulär (zahlreiche kleine Lipidtropfen) und sehr reich an Mitochondrien.",
-          "correct": true
+          "text": "Die Adipozyten sind streng univakuolär (ein einziger riesiger Fettropfen) und enthalten kaum Mitochondrien.",
+          "correct": false
         },
         {
           "key": "B",
@@ -1648,8 +1659,8 @@
         },
         {
           "key": "C",
-          "text": "Es macht beim Neugeborenen etwa 5 % des Körpergewichts aus und dient der zitterfreien Thermogenese.",
-          "correct": true
+          "text": "Es kommt ausschliesslich im Erwachsenenalter jenseits des 60. Lebensjahrs vor und fehlt bei Neugeborenen komplett.",
+          "correct": false
         },
         {
           "key": "D",
@@ -1657,7 +1668,7 @@
           "correct": false
         }
       ],
-      "explanation": "Braunes Fettgewebe besteht aus multilokulären Adipozyten mit zentralem Kern und sehr vielen Mitochondrien, deren Cytochrome und starke Vaskularisierung die braune Farbe bedingen (A wahr). Über UCP1 wird der Protonengradient zur Wärmeproduktion genutzt (zitterfreie Thermogenese, beim Neugeborenen ca. 5 % des Körpergewichts; B, C wahr). Es ist stark vaskularisiert und wird durch Kälte über das sympathische Nervensystem (Noradrenalin) stimuliert (D falsch).",
+      "explanation": "Nur B ist richtig (1/4): Das Entkopplerprotein UCP1 (Thermogenin) ermöglicht zitterfreie Thermogenese in braunem Fettgewebe (B). Braune Adipozyten sind multilokulär und mitochondrienreich (A falsch), beim Neugeborenen reichlich (~5 % KG, C falsch) sowie stark vaskularisiert und sympathisch innerviert (D falsch).",
       "source_ref": "1.01-1.06 - Tissu conjonctif - Bindegewebe II (Franck Girard).pdf, S. 13"
     },
     {
@@ -1818,8 +1829,8 @@
         },
         {
           "key": "C",
-          "text": "Durch die nicht-diffusiblen negativ geladenen intrazellulären Proteine (Gibbs-Donnan-Effekt) strömt vermehrt Wasser in die Zelle ein und sie schwillt an.",
-          "correct": true
+          "text": "Durch den Ausfall der Pumpe schrumpft die Zelle stark, weil impermeable intrazelluläre Proteine Wasser aus dem Zytoplasma nach aussen pressen.",
+          "correct": false
         },
         {
           "key": "D",
@@ -1827,7 +1838,7 @@
           "correct": false
         }
       ],
-      "explanation": "Die Na+-K+-ATPase hält den steilen Na+- (aussen hoch) und K+-Gradienten (innen hoch) aufrecht und wirkt dadurch dem osmotischen Einwärtszug der intrazellulären Proteine (Donnan-Effekt, Prinzip der doppelten Donnan-Balance) entgegen. Bei Blockade durch Ouabain gleichen sich die Na+/K+-Gradienten aus (A wahr), Vm depolarisiert (B wahr), die Zelle schwillt osmotisch an bis zur Lyse (C wahr) und der sekundär aktive Na+-getriebene Transport bricht zusammen (D falsch).",
+      "explanation": "A und B sind richtig (2/4): Ouabain hemmt die Na+-K+-ATPase, sodass die Ionengradienten zusammenbrechen (A) und Vm depolarisiert (B). Impermeable negativ geladene Proteine erzeugen durch den Gibbs-Donnan-Effekt einen osmotischen Wassereinstrom → Zellschwellung, keine Schrumpfung (C falsch). Ohne Na+-Gradient versagt auch SGLT1 (D falsch).",
       "source_ref": "3.01-3.08 - Physiologie der Zellmembran (Zhihong Yang).pdf, S. 29"
     },
     {
@@ -1876,18 +1887,18 @@
       "statements": [
         {
           "key": "A",
-          "text": "Tight Junctions (Zonula occludens) liegen ganz apikal, enthalten Claudine/Occludine und verhindern als Diffusionsbarriere den freien parazellulären Durchtritt sowie die Vermischung apikaler und basolateraler Membranproteine.",
+          "text": "Tight Junctions (Zonula occludens) liegen apikal, enthalten Claudine/Occludine und begrenzen als Zaun- und Barrierefunktion den parazellulären Raum.",
           "correct": true
         },
         {
           "key": "B",
-          "text": "Desmosomen (Macula adhaerens) verankern Intermediärfilamente aus Zytokeratin über Desmoplakin/Cadherine (Desmoglein, Desmocollin) und verleihen mechanische Zugfestigkeit.",
-          "correct": true
+          "text": "Desmosomen (Macula adhaerens) verankern direkt dicke Myosinfilamente über gap-junction-Connexone ohne Beteiligung von Cadherinen.",
+          "correct": false
         },
         {
           "key": "C",
-          "text": "Hemidesmosomen verankern die Epithelzelle über Integrine an der Basalmembran.",
-          "correct": true
+          "text": "Hemidesmosomen verbinden ausschliesslich zwei benachbarte Epithelzellen an der apikalen Zellmembran ohne Kontakt zur Basallamina.",
+          "correct": false
         },
         {
           "key": "D",
@@ -1895,7 +1906,7 @@
           "correct": false
         }
       ],
-      "explanation": "Tight Junctions dichten den Interzellularspalt apikal ab und erhalten die apiko-basale Polarität («Fence»-Funktion, A wahr). Desmosomen koppeln Zytokeratinfilamente benachbarter Zellen für mechanische Stabilität (B wahr), während Hemidesmosomen die Verankerung auf der Basalmembran leisten (C wahr). Plasmodesmata kommen nur in Pflanzenzellen vor — tierische Epithelzellen nutzen Gap Junctions (D falsch).",
+      "explanation": "Nur A ist richtig (1/4): Tight Junctions versiegeln den parazellulären Spalt apikal und erhalten die apikal-basolaterale Polarität (A). Desmosomen verankern Zytokeratine über desmosomale Cadherine/Desmoplakin (B falsch); Hemidesmosomen verankern Zellen via Integrine an der Basallamina (C falsch); Plasmodesmata gehören zu Pflanzenzellen (D falsch).",
       "source_ref": "4.01-4.05 - Tissu épithélial - Epithelgewebe I (Franck Girard).pdf, S. 14"
     },
     {
@@ -1920,8 +1931,8 @@
         },
         {
           "key": "C",
-          "text": "Bei der Metaplasie wandelt sich ein differenzierter Epitheltyp reversibel in einen anderen Epitheltyp um (z. B. respiratorisches Epithel zu Plattenepithel bei Rauchern).",
-          "correct": true
+          "text": "Bei der Metaplasie teilen sich Korneozyten im Stratum corneum unkontrolliert zu mehrreihigem Übergangsepithel des Nierenbeckens.",
+          "correct": false
         },
         {
           "key": "D",
@@ -1929,7 +1940,7 @@
           "correct": false
         }
       ],
-      "explanation": "Becherzellen sezernieren glykosylierte Muzine merokrin per Exozytose zum Schutz und zur Schmierung der Schleimhäute (A wahr) und färben sich wegen der Kohlenhydratanteile stark PAS-positiv (B wahr). Metaplasie ist die Anpassung/Umwandlung eines Epitheltyps in einen anderen bei chronischer Reizung (C wahr). Myoepithelzellen sind hingegen kontraktile Epithelzellen (ektodermal, Zytokeratin-positiv) unter vegetativer, nicht willkürlicher Kontrolle (D falsch).",
+      "explanation": "A und B sind richtig (2/4): Becherzellen sind einzellige merokrine Schleimdrüsen (A), deren neutrale/saure Glykoproteine stark PAS-positiv reagieren (B). Metaplasie bezeichnet eine reversible Gewebsumwandlung z. B. von respiratorischem Flimmerepithel zu mehrschichtigem Plattenepithel bei Rauchern (C falsch); Myoepithelzellen sind kontraktile Epithelzellen ohne Skelettmuskel-Endplatten (D falsch).",
       "source_ref": "4.01-4.05 - Tissu épithélial - Epithelgewebe II (Franck Girard).pdf, S. 32"
     },
     {
@@ -1938,33 +1949,34 @@
       "topic": "Neurophysiologie: Aktionspotential & Leitfähigkeiten",
       "type": "K'",
       "tp_integrated": false,
-      "image": "./assets/images/q55_aktionspotenzial_kanaele.png",
-      "image_caption": "Zeitlicher Verlauf von Membranpotential, Leitfähigkeiten (X, Y), Strömen und Kanalzuständen (Kanal 1, Kanal 2) während eines Aktionspotentials.",
-      "stem": "Welche Aussagen über die im Schema dargestellten Abläufe des Aktionspotentials treffen zu?",
+      "image": null,
+      "image_caption": "Aktionspotential (Vm) sowie zugehörige Membranleitfähigkeiten g_Na+ und g_K+.",
+      "stem": "Welche Aussagen über das abgebildete Aktionspotential (Vm) und die Leitfähigkeiten g_Na+ und g_K+ treffen zu?",
       "statements": [
         {
           "key": "A",
-          "text": "Kurve X zeigt die schnelle, vorübergehende Erhöhung der Na+-Leitfähigkeit (gNa), während Kurve Y die verzögerte K+-Leitfähigkeit (gK) darstellt.",
+          "text": "Das Maximum der Na+-Leitfähigkeit (g_Na+) wird zeitlich kurz vor oder während des Aufstrichs zum Overshoot (+30 mV) erreicht.",
           "correct": true
         },
         {
           "key": "B",
-          "text": "Kanal 1 repräsentiert spannungsgesteuerte Na+-Kanäle, die nach der Depolarisation durch ein Inaktivierungstor (Kugel-Kette) vorübergehend blockiert werden.",
+          "text": "Die verzögerte Öffnung und langsamere Schliessung der K+-Kanäle (g_K+) überdauert die Repolarisation und erklärt die Nachhyperpolarisation (−80 mV).",
           "correct": true
         },
         {
           "key": "C",
-          "text": "Die Nachhyperpolarisation zwischen ca. 1.5 und 4 ms entsteht, weil Kanal 2 (K+-Kanäle) noch verzögert geöffnet bleibt.",
+          "text": "Beim Überschreiten des Schwellenpotentials (−55 mV) öffnet der initiale Na+-Einstrom weitere spannungsgesteuerte Na+-Kanäle (positive Rückkopplung).",
           "correct": true
         },
         {
           "key": "D",
-          "text": "Während der absoluten Refraktärzeit genügt bereits ein leicht überschwelliger Zweitreiz, um sofort ein zweites Aktionspotential gleicher Amplitude auszulösen.",
+          "text": "Während des gesamten Verlaufs (0–5 ms) bleibt g_K+ stets grösser als g_Na+ und verhindert so ein positives Membranpotential.",
           "correct": false
         }
       ],
-      "explanation": "Beim Aktionspotential steigt zunächst die Na+-Leitfähigkeit (X = gNa) steil an (positiver Rückkopplungskreis), gefolgt von einer raschen Inaktivierung der Na+-Kanäle (Kanal 1). Zeitlich verzögert steigt die K+-Leitfähigkeit (Y = gK, Kanal 2) und repolarisiert die Membran bis zur vorübergehenden Nachhyperpolarisation (A, B, C wahr). Während der absoluten Refraktärzeit sind die Na+-Kanäle inaktiviert, sodass selbst stärkste Reize kein neues Aktionspotential auslösen können (D falsch).",
-      "source_ref": "2.03-2.04 - Aktionspotenzial (Michael Schmid).pdf, S. 32"
+      "explanation": "A, B und C sind richtig (3/4): Im schnellen Aufstrich dominiert g_Na+ (A, C), sodass Vm in Richtung ENa (+30 mV Overshoot) steigt. Danach inaktivieren Na+-Kanäle, während verzögert aktivierte K+-Kanäle (g_K+) über −70 mV hinaus bis −80 mV repolarisieren (B). D ist falsch, da g_Na+ während des Aufstrichs g_K+ bei Weitem übertrifft.",
+      "source_ref": "2.03-2.04 - Aktionspotenzial (Michael Schmid).pdf, S. 32",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 440\" width=\"760\" height=\"440\" style=\"max-width:100%;height:auto;display:block;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;\"><defs>\n  <marker id=\"arr-ink\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1A1A19\"/>\n  </marker>\n  <marker id=\"arr-blue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2E5A88\"/>\n  </marker>\n  <marker id=\"arr-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B83B3B\"/>\n  </marker>\n  <marker id=\"arr-green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#348753\"/>\n  </marker>\n  <marker id=\"arr-amber\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#B87A1E\"/>\n  </marker>\n</defs><rect x=\"1\" y=\"1\" width=\"758\" height=\"438\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CEC8BA\" stroke-width=\"1.5\"/><text x=\"38\" y=\"34\" font-size=\"16\" font-weight=\"700\" fill=\"#1A1A19\" font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif\">Aktionspotential (Vm) und zeitlicher Verlauf der Leitfähigkeiten g_Na⁺ und g_K⁺</text>\n    <!-- Top panel: Vm (-90 to +40 mV) -->\n    <rect x=\"95\" y=\"56\" width=\"600\" height=\"162\" fill=\"none\" stroke=\"#CEC8BA\"/>\n    <text x=\"86\" y=\"76\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">+30</text>\n    <text x=\"86\" y=\"114\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">0</text>\n    <text x=\"86\" y=\"168\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">−55</text>\n    <text x=\"86\" y=\"185\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">−70</text>\n    <text x=\"86\" y=\"206\" text-anchor=\"end\" font-size=\"11\" fill=\"#5E5D57\">−80</text>\n    <text x=\"22\" y=\"138\" font-size=\"12\" font-weight=\"700\" fill=\"#1A1A19\">Vm (mV)</text>\n\n    <line x1=\"95\" y1=\"164\" x2=\"695\" y2=\"164\" stroke=\"#B87A1E\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/>\n    <text x=\"530\" y=\"158\" font-size=\"11\" font-weight=\"600\" fill=\"#B87A1E\">Schwellenpotential (−55 mV)</text>\n    <line x1=\"95\" y1=\"181\" x2=\"695\" y2=\"181\" stroke=\"#ECE8DF\" stroke-dasharray=\"3 3\"/>\n\n    <path d=\"M 105,181 L 195,181 Q 225,176 238,164 L 270,74 Q 282,66 294,85 L 348,195 Q 375,205 425,192 L 540,181 L 680,181\"\n          fill=\"none\" stroke=\"#1A1A19\" stroke-width=\"3.2\"/>\n    <text x=\"150\" y=\"175\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#5E5D57\">Ruhe (−70 mV)</text>\n    <text x=\"290\" y=\"69\" font-size=\"11\" font-weight=\"700\" fill=\"#1A1A19\">Overshoot (+30 mV)</text>\n    <text x=\"415\" y=\"212\" font-size=\"11\" font-weight=\"600\" fill=\"#2E5A88\">Nachhyperpolarisation (−80 mV)</text>\n\n    <!-- Bottom panel: Conductances gNa and gK -->\n    <rect x=\"95\" y=\"236\" width=\"600\" height=\"142\" fill=\"none\" stroke=\"#CEC8BA\"/>\n    <text x=\"22\" y=\"302\" font-size=\"12\" font-weight=\"700\" fill=\"#1A1A19\">Leitfähigkeit</text>\n    <text x=\"22\" y=\"318\" font-size=\"11\" fill=\"#5E5D57\">g (mS/cm²)</text>\n\n    <path d=\"M 105,372 L 228,372 Q 252,360 266,256 Q 278,256 312,368 L 680,372\"\n          fill=\"none\" stroke=\"#B83B3B\" stroke-width=\"3\"/>\n    <path d=\"M 105,372 L 245,372 Q 290,365 322,300 Q 345,294 400,342 Q 460,368 680,372\"\n          fill=\"none\" stroke=\"#2E5A88\" stroke-width=\"3\" stroke-dasharray=\"6 3\"/>\n\n    <text x=\"288\" y=\"266\" font-size=\"12\" font-weight=\"700\" fill=\"#B83B3B\">g_Na⁺ (schnell öffnend &amp; rasch inaktivierend)</text>\n    <text x=\"368\" y=\"314\" font-size=\"12\" font-weight=\"700\" fill=\"#2E5A88\">g_K⁺ (verzögert öffnend, länger anhaltend)</text>\n\n    <text x=\"395\" y=\"412\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1A1A19\">Zeit (0 → 5 ms)</text></svg>"
     },
     {
       "id": 56,
@@ -2027,11 +2039,11 @@
         },
         {
           "key": "D",
-          "text": "Die synaptische Verzögerung einer chemischen Synapse beträgt typischerweise weniger als 0.05 ms und benötigt keinen Ca2+-Einstrom in die Präsynapse.",
-          "correct": false
+          "text": "Die synaptische Verzögerung einer chemischen Synapse beträgt typischerweise ca. 1–5 ms und hängt vom präsynaptischen Ca2+-Einstrom für die Exozytose ab.",
+          "correct": true
         }
       ],
-      "explanation": "Elektrische Synapsen verbinden Zytoplasma direkt über Gap Junctions (< 1 ms, meist bidirektional, A wahr). NMDA-Rezeptoren benötigen sowohl Glutamatbindung als auch gleichzeitige postsynaptische Depolarisation zur Aufhebung des Mg2+-Blocks (B wahr). GABA hemmt im ZNS über Cl−-Einstrom durch GABAA-Rezeptoren (C wahr). Chemische Synapsen weisen dagegen eine Verzögerung von ca. 1–5 ms auf und hängen essenziell vom präsynaptischen Ca2+-Einstrom zur Vesikelfusion ab (D falsch).",
+      "explanation": "Alle vier Aussagen (A, B, C, D) sind richtig (4/4): Elektrische Synapsen über Gap Junctions sind nahezu verzögerungsfrei (A), während chemische Synapsen durch Ca2+-abhängige Exozytose und Diffusion ca. 1–5 ms Verzögerung zeigen (D). NMDA (B) und GABAA (C) sind ebenfalls exakt beschrieben.",
       "source_ref": "2.09-2.10 - Neurotransmittersysteme (Michael Schmid).pdf, S. 9"
     },
     {
@@ -2046,13 +2058,13 @@
       "statements": [
         {
           "key": "A",
-          "text": "Mikrogliazellen wandern während der Entwicklung aus dem Mesoderm/Dottersack ein und dienen als spezialisierte Makrophagen der Immunüberwachung im ZNS.",
-          "correct": true
+          "text": "Mikrogliazellen entstehen wie Oligodendrozyten rein neuroektodermal aus dem Neuralrohr und bilden kompaktes Myelin.",
+          "correct": false
         },
         {
           "key": "B",
-          "text": "Ein einzelner Oligodendrozyt myelinisiert im ZNS mehrere Axone (bis ca. 30 Internodien), während eine Schwann-Zelle im PNS stets nur ein einziges myelinisiertes Internodium bildet.",
-          "correct": true
+          "text": "Eine myelinisierende Schwann-Zelle im PNS umhüllt mit bis zu dreissig Fortsätzen gleichzeitig dreissig verschiedene Axone.",
+          "correct": false
         },
         {
           "key": "C",
@@ -2065,7 +2077,7 @@
           "correct": false
         }
       ],
-      "explanation": "Mikroglia entstammen als einzige ZNS-Gliazellen nicht dem Neuroektoderm, sondern hämatopoetischen Vorläufern (Makrophagenfunktion, A wahr). Oligodendrozyten (ZNS) bilden Myelin um mehrere Axone, Schwann-Zellen (PNS) nur um ein einzelnes myelinisiertes Axonsegment (B wahr). Kinesine laufen anterograd zum +-Ende der Mikrotubuli (Dyneine retrograd zum −-Ende; C wahr). Ependymzellen kleiden als einschichtiges Epithel die Hirnventrikel und den Zentralkanal des ZNS aus (D falsch).",
+      "explanation": "Nur C ist richtig (1/4): Kinesin transportiert Vesikel und Organellen anterograd entlang der Mikrotubuli zur Synapse (C; retrograd übernimmt Dynein). Mikroglia stammen mesodermal ab (A falsch); jede myelinisierende Schwann-Zelle wickelt im PNS nur EIN Axon-Internodium (B falsch); Ependymzellen kleiden die ZNS-Ventrikel/Zentralkanal aus (D falsch).",
       "source_ref": "1.04 - Synapsen und Axonaler Transport (Anne von Philipsborn).pdf, S. 19"
     },
     {
@@ -2095,11 +2107,11 @@
         },
         {
           "key": "D",
-          "text": "Apokrine Schweissdrüsen dienen beim Menschen primär der quantitativen Thermoregulation über Verdunstungskälte auf dem gesamten Rücken.",
-          "correct": false
+          "text": "Die ekkrinen Schweissdrüsen bilden den weitaus grösseren Anteil bei der menschlichen Thermoregulation über Verdunstungskälte als apokrine Drüsen.",
+          "correct": true
         }
       ],
-      "explanation": "Das Präparat zeigt typische weitlumige apokrine Schweissdrüsenendstücke mit einschichtigem Epithel und apikalen Sekretionskuppen (A wahr). Sie gehören zu den haarfollikelassoziierten Drüsen und sind beim Menschen auf spezifische Felderhaut-Areale (Axilla, Genital-/Perianalregion, Brustwarze, Moll-Drüsen) beschränkt (B wahr). Die Thermoregulation durch Schweissverdunstung am ganzen Körper übernehmen dagegen die ekkrinen (merokrinen) Schweissdrüsen, die auch in der Leistenhaut zahlreich sind (C wahr, D falsch).",
+      "explanation": "Alle vier Aussagen (A, B, C, D) sind richtig (4/4): Apokrine Drüsen (Duftdrüsen) haben ein weites Lumen mit Myoepithel (A) und münden lokal begrenzt in Haarfollikel (B). Dagegen münden die zahlreichen ekkrinen Drüsen direkt auf der Epidermis (C) und leisten den Hauptteil der Thermoregulation (D).",
       "source_ref": "1.01-1.06 - Peau-Haut II.pdf, S. 13"
     },
     {
@@ -2119,8 +2131,8 @@
         },
         {
           "key": "B",
-          "text": "Meissner-Tastkörperchen liegen in den dermalen Papillen der Leistenhaut (z. B. Fingerbeeren) und vermitteln die feine Berührungsempfindlichkeit.",
-          "correct": true
+          "text": "Meissner-Tastkörperchen sitzen tief in der Subkutis und bestehen ausschliesslich aus mehrkernigen quergestreiften Muskelspindeln.",
+          "correct": false
         },
         {
           "key": "C",
@@ -2133,7 +2145,7 @@
           "correct": false
         }
       ],
-      "explanation": "Die Dermis gliedert sich in das gefässreiche, lockere Stratum papillare und das zugfeste, geflechtartige Stratum reticulare (A wahr). In den Papillen der unbehaarten Leistenhaut sitzen Meissner-Körperchen für feine Druck-/Berührungsreize (B wahr), während freie Nervenendigungen bis in die Epidermis vordringen und Nozizeption (Schmerz) sowie Thermozeption vermitteln (C wahr). Melanozyten liegen hingegen im Stratum basale der Epidermis (Verhältnis ca. 1:10 zu basalen Keratinozyten), während die Hypodermis aus weissem unilokulärem Fettgewebe besteht (D falsch).",
+      "explanation": "A und C sind richtig (2/4): Die Dermis gliedert sich in ein lockeres Stratum papillare und ein straff-geflechtartiges Stratum reticulare (A). Schmerz/Temperatur laufen über freie Nervenendigungen (C). Meissner-Tastkörperchen liegen als spezialisierte Mechanorezeptoren in den dermalen Papillen der Leistenhaut (B falsch); Melanozyten sitzen im Stratum basale der Epidermis (D falsch).",
       "source_ref": "1.01-1.06 - Peau-Haut I.pdf, S. 40"
     }
   ]

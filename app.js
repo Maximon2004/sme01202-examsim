@@ -198,6 +198,91 @@
       .replace(/'/g, "&#39;");
   }
 
+  function svgToDataUri(svgStr) {
+    if (!svgStr) return "";
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(String(svgStr));
+  }
+
+  function buildExamPaperMarkdown(examData) {
+    var title = (examData && examData.meta && examData.meta.title) || "Probeklausur 1 — SME.01202";
+    var lines = [
+      "# " + title + " — Prüfungsbogen (ohne Lösungen)",
+      "",
+      "> Modul: SME.01202 (UNIFR BMS 1) · " + examData.questions.length + " Fragen · Typ A (1 aus 5) & Typ K' (4× Wahr/Falsch)",
+      ""
+    ];
+    examData.questions.forEach(function (q, idx) {
+      var typ = q.type === "A" ? "Typ A (1 aus 5)" : "Typ K' (4× Wahr/Falsch)";
+      var tpTag = q.tp_integrated ? " · TP-Relevant" : "";
+      lines.push("## Frage " + (idx + 1) + " [" + q.module + " · " + typ + tpTag + "]");
+      lines.push("");
+      lines.push(q.stem);
+      lines.push("");
+      if (q.image || q.svg) {
+        lines.push("_[Abbildung / Diagramm: " + (q.image_caption || "Prüfungsabbildung") + "]_");
+        lines.push("");
+      }
+      if (q.type === "A" && Array.isArray(q.options)) {
+        q.options.forEach(function (opt) {
+          lines.push("- **" + opt.key + ".** " + opt.text);
+        });
+      } else if (Array.isArray(q.statements)) {
+        q.statements.forEach(function (st) {
+          lines.push("- **" + st.key + ".** " + st.text + " — `[ ] Wahr  [ ] Falsch`");
+        });
+      }
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+
+  function buildAnswerKeyMarkdown(examData) {
+    var title = (examData && examData.meta && examData.meta.title) || "Probeklausur 1 — SME.01202";
+    var lines = [
+      "# " + title + " — Lösungsschlüssel & Erklärungen",
+      "",
+      "> Offizielle Antworten, Mechanismen, Distraktoren-Analyse & Quellenverweise (" + examData.questions.length + " Fragen)",
+      ""
+    ];
+    examData.questions.forEach(function (q, idx) {
+      var ansStr = "";
+      if (q.type === "A") {
+        var rightOpt = (q.options || []).filter(function (o) {
+          return o.key === q.correct;
+        })[0];
+        ansStr = "**" + q.correct + "**" + (rightOpt ? " — " + rightOpt.text : "");
+      } else if (Array.isArray(q.statements)) {
+        ansStr = q.statements
+          .map(function (st) {
+            return "**" + st.key + ":** " + (st.correct ? "Wahr" : "Falsch");
+          })
+          .join(" · ");
+      }
+      lines.push("## Frage " + (idx + 1) + " (" + q.module + ", " + q.type + ")");
+      lines.push("");
+      lines.push("- **Lösung:** " + ansStr);
+      lines.push("- **Erklärung:** " + q.explanation);
+      lines.push("- **Quelle:** " + q.source_ref);
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+
+  function triggerDownload(filename, content, mimeType) {
+    if (typeof document === "undefined" || typeof Blob === "undefined") return;
+    var blob = new Blob([content], { type: mimeType || "text/markdown;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+
   // Pure timing accumulator helper (testable in Node.js)
   function verifyPin(input) {
     return String(input == null ? "" : input).trim() === "2027";
@@ -230,7 +315,10 @@
         isQuestionPartiallyAnswered: isQuestionPartiallyAnswered,
         computeExamStats: computeExamStats,
         commitElapsedToQuestion: commitElapsedToQuestion,
-        formatCountdown: formatCountdown
+        formatCountdown: formatCountdown,
+        svgToDataUri: svgToDataUri,
+        buildExamPaperMarkdown: buildExamPaperMarkdown,
+        buildAnswerKeyMarkdown: buildAnswerKeyMarkdown
       };
     }
     return;
@@ -281,6 +369,7 @@
     btnResume: document.getElementById("btn-resume"),
     btnDiscardSaved: document.getElementById("btn-discard-saved"),
     btnStartExam: document.getElementById("btn-start-exam"),
+    btnStartExportPaper: document.getElementById("btn-start-export-paper"),
     durationCards: document.querySelectorAll(".duration-card"),
 
     examProgressText: document.getElementById("exam-progress-text"),
@@ -303,6 +392,7 @@
     qStem: document.getElementById("q-stem"),
     qFigure: document.getElementById("q-figure"),
     qImage: document.getElementById("q-image"),
+    qSvgWrap: document.getElementById("q-svg-wrap"),
     qImageCaption: document.getElementById("q-image-caption"),
     btnOpenLightbox: document.getElementById("btn-open-lightbox"),
     qInteractionArea: document.getElementById("q-interaction-area"),
@@ -331,6 +421,8 @@
     revFilterPills: document.querySelectorAll(".filter-pill"),
     revModuleFilter: document.getElementById("rev-module-filter"),
     reviewList: document.getElementById("review-list"),
+    btnExportPaper: document.getElementById("btn-export-paper"),
+    btnExportKey: document.getElementById("btn-export-key"),
     btnNewAttempt: document.getElementById("btn-new-attempt"),
 
     modalLightbox: document.getElementById("modal-lightbox"),
@@ -404,7 +496,7 @@
     var visualCount = 0;
     EXAM_DATA.questions.forEach(function (q) {
       modCounts[q.module] = (modCounts[q.module] || 0) + 1;
-      if (q.image) visualCount++;
+      if (q.image || q.svg) visualCount++;
     });
 
     els.startBlueprintBody.innerHTML = EXAM_DATA.meta.modules
@@ -591,7 +683,7 @@
     var isFlagged = Boolean(state.flagged[q.id]);
     var conf = state.confidence[q.id] || null;
 
-    els.qNumBadge.textContent = "Frage " + (state.currentIndex + 1);
+    els.qNumBadge.textContent = "PK 1 · Frage " + (state.currentIndex + 1);
     els.qTypeBadge.textContent = q.type === "A" ? "Typ A (1 aus 5)" : "Typ K' (4× Wahr/Falsch)";
     els.qModuleBadge.textContent = q.module;
     els.qTpBadge.classList.toggle("hidden", !q.tp_integrated);
@@ -609,11 +701,28 @@
 
     if (q.image) {
       els.qImage.src = q.image;
+      els.qImage.classList.remove("hidden");
+      if (els.qSvgWrap) {
+        els.qSvgWrap.innerHTML = "";
+        els.qSvgWrap.classList.add("hidden");
+      }
       els.qImageCaption.textContent = q.image_caption || "Prüfungsabbildung";
+      els.qFigure.classList.remove("hidden");
+    } else if (q.svg && els.qSvgWrap) {
+      els.qImage.removeAttribute("src");
+      els.qImage.classList.add("hidden");
+      els.qSvgWrap.innerHTML = q.svg;
+      els.qSvgWrap.classList.remove("hidden");
+      els.qImageCaption.textContent = q.image_caption || "Diagramm";
       els.qFigure.classList.remove("hidden");
     } else {
       els.qFigure.classList.add("hidden");
       els.qImage.removeAttribute("src");
+      els.qImage.classList.remove("hidden");
+      if (els.qSvgWrap) {
+        els.qSvgWrap.innerHTML = "";
+        els.qSvgWrap.classList.add("hidden");
+      }
     }
 
     if (q.type === "A") {
@@ -1002,6 +1111,20 @@
           '<figcaption class="figure-caption-bar"><span>' +
           escapeHtml(q.image_caption || "") +
           '</span><span class="zoom-hint">Tippen zum Vergrössern</span></figcaption></figure>';
+      } else if (q.svg) {
+        bodyHtml +=
+          '<figure class="question-figure" style="margin-bottom:14px;">' +
+          '<button type="button" class="figure-btn rev-zoom-btn" data-qid="' +
+          q.id +
+          '" data-cap="' +
+          escapeHtml(q.image_caption || "Diagramm Frage " + q.id) +
+          '">' +
+          '<div class="svg-wrap">' +
+          q.svg +
+          "</div></button>" +
+          '<figcaption class="figure-caption-bar"><span>' +
+          escapeHtml(q.image_caption || "") +
+          '</span><span class="zoom-hint">Tippen zum Vergrössern</span></figcaption></figure>';
       }
 
       if (q.type === "A") {
@@ -1084,7 +1207,19 @@
 
     els.reviewList.querySelectorAll(".rev-zoom-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        openLightbox(btn.getAttribute("data-src"), btn.getAttribute("data-cap"));
+        var directSrc = btn.getAttribute("data-src");
+        var cap = btn.getAttribute("data-cap");
+        if (directSrc) {
+          openLightbox(directSrc, cap);
+          return;
+        }
+        var qid = Number(btn.getAttribute("data-qid"));
+        var found = EXAM_DATA.questions.filter(function (qq) {
+          return qq.id === qid;
+        })[0];
+        if (found && found.svg) {
+          openLightbox(svgToDataUri(found.svg), cap || found.image_caption || "Diagramm");
+        }
       });
     });
   }
@@ -1284,7 +1419,8 @@
 
   els.btnOpenLightbox.addEventListener("click", function () {
     var q = EXAM_DATA.questions[state.currentIndex];
-    openLightbox(q.image, q.image_caption || "Abbildung Frage " + q.id);
+    var src = q.image ? q.image : q.svg ? svgToDataUri(q.svg) : "";
+    openLightbox(src, q.image_caption || "Abbildung Frage " + q.id);
   });
   els.lbZoomIn.addEventListener("click", function () {
     setLightboxScale(lb.scale + 0.5);
@@ -1317,6 +1453,24 @@
     state.reviewModule = els.revModuleFilter.value;
     renderReviewList(computeExamStats(EXAM_DATA, state));
   });
+
+  if (els.btnStartExportPaper) {
+    els.btnStartExportPaper.addEventListener("click", function () {
+      triggerDownload("SME01202_Probeklausur1_Pruefungsbogen.md", buildExamPaperMarkdown(EXAM_DATA));
+    });
+  }
+
+  if (els.btnExportPaper) {
+    els.btnExportPaper.addEventListener("click", function () {
+      triggerDownload("SME01202_Probeklausur1_Pruefungsbogen.md", buildExamPaperMarkdown(EXAM_DATA));
+    });
+  }
+
+  if (els.btnExportKey) {
+    els.btnExportKey.addEventListener("click", function () {
+      triggerDownload("SME01202_Probeklausur1_Loesungsschluessel.md", buildAnswerKeyMarkdown(EXAM_DATA));
+    });
+  }
 
   els.btnNewAttempt.addEventListener("click", function () {
     if (confirm("Möchten Sie das aktuelle Ergebnis zurücksetzen und eine neue Prüfung starten?")) {
