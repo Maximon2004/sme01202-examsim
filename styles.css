@@ -1467,3 +1467,101 @@ button {
   font-size: 0.78rem;
   color: rgba(255, 255, 255, 0.65);
 }
+
+/* ==========================================================================
+   PIN-Zugangsschutz (Swiss-Editorial)
+   ========================================================================== */
+
+.pin-view {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.pin-view.hidden {
+  display: none;
+}
+
+.pin-card {
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+  padding: 34px 28px 30px;
+}
+
+.pin-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.pin-subtitle {
+  margin: 0 0 22px;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.pin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pin-input {
+  width: 100%;
+  padding: 14px 14px 14px 22px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.45em;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.pin-input::placeholder {
+  color: var(--ink-subtle);
+  letter-spacing: 0.35em;
+}
+
+.pin-input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.pin-input.is-error {
+  border-color: var(--crimson);
+  background: var(--crimson-soft);
+  box-shadow: none;
+}
+
+.pin-shake {
+  animation: pin-shake 0.36s ease;
+}
+
+@keyframes pin-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.pin-error {
+  min-height: 22px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--crimson);
+  line-height: 1.3;
+}

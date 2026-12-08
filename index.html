@@ -10,9 +10,44 @@
 </head>
 <body>
   <!-- ===================================================================
+       0. PIN-ZUGANGSSCHUTZ
+       =================================================================== -->
+  <section id="view-pin" class="view pin-view" aria-label="PIN-Zugang">
+    <main class="card pin-card">
+      <div class="editorial-kicker" style="justify-content:center;">
+        <span>SME.01202</span>
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>UNIFR BMS 1</span>
+      </div>
+      <h1 class="pin-title">Prüfungszugang</h1>
+      <p class="pin-subtitle">
+        Bitte geben Sie den 4-stelligen PIN ein, um die Prüfungssimulation zu öffnen.
+      </p>
+      <form id="pin-form" class="pin-form" autocomplete="off" novalidate>
+        <input
+          id="pin-input"
+          class="pin-input tabular"
+          type="password"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="4"
+          placeholder="••••"
+          autocomplete="one-time-code"
+          aria-label="4-stelliger PIN"
+          autofocus
+        >
+        <div id="pin-error" class="pin-error" role="alert" aria-live="assertive"></div>
+        <button id="btn-pin-unlock" type="submit" class="btn btn-primary btn-full">
+          Entsperren
+        </button>
+      </form>
+    </main>
+  </section>
+
+  <!-- ===================================================================
        1. STARTBILDSCHIRM
        =================================================================== -->
-  <section id="view-start" class="view">
+  <section id="view-start" class="view hidden">
     <main class="start-shell">
       <div class="editorial-kicker">
         <span>Universität Freiburg (UNIFR)</span>

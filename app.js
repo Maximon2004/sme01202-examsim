@@ -6,6 +6,8 @@
   "use strict";
 
   var STORAGE_KEY = "sme01202_exam1_v1";
+  var PIN_CODE = "2027";
+  var PIN_SESSION_KEY = "sme01202_pin_unlocked_v1";
   var DURATION_PRESETS = {
     defaultMinutes: 120,
     officialMinutes: 150,
@@ -197,6 +199,10 @@
   }
 
   // Pure timing accumulator helper (testable in Node.js)
+  function verifyPin(input) {
+    return String(input == null ? "" : input).trim() === PIN_CODE;
+  }
+
   function commitElapsedToQuestion(state, nowMs) {
     if (state.phase !== "exam" || !state.activeQuestionEnteredAtMs) return 0;
     var deltaSec = Math.max(0, (nowMs - state.activeQuestionEnteredAtMs) / 1000);
@@ -214,6 +220,8 @@
     if (typeof module !== "undefined" && module.exports) {
       module.exports = {
         STORAGE_KEY: STORAGE_KEY,
+        PIN_SESSION_KEY: PIN_SESSION_KEY,
+        verifyPin: verifyPin,
         DURATION_PRESETS: DURATION_PRESETS,
         SME_GRADE_SCALE: SME_GRADE_SCALE,
         scoreQuestion: scoreQuestion,
@@ -235,7 +243,7 @@
   }
 
   var state = {
-    phase: "start", // "start" | "exam" | "review"
+    phase: "pin", // "pin" | "start" | "exam" | "review"
     durationMinutes: DURATION_PRESETS.defaultMinutes,
     remainingSeconds: DURATION_PRESETS.defaultMinutes * 60,
     lastTickMs: null,
@@ -255,6 +263,12 @@
 
   // DOM Elements
   var els = {
+    viewPin: document.getElementById("view-pin"),
+    pinForm: document.getElementById("pin-form"),
+    pinInput: document.getElementById("pin-input"),
+    pinError: document.getElementById("pin-error"),
+    btnPinUnlock: document.getElementById("btn-pin-unlock"),
+
     viewStart: document.getElementById("view-start"),
     viewExam: document.getElementById("view-exam"),
     viewReview: document.getElementById("view-review"),
@@ -367,6 +381,22 @@
     } catch (e) {}
   }
 
+  function isPinUnlocked() {
+    try {
+      return sessionStorage.getItem(PIN_SESSION_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function markPinUnlocked() {
+    try {
+      sessionStorage.setItem(PIN_SESSION_KEY, "1");
+    } catch (e) {
+      // Ignore storage restrictions
+    }
+  }
+
   // -------------------- Start Screen --------------------
 
   function renderStartScreen() {
@@ -428,6 +458,7 @@
 
   function showView(phase) {
     state.phase = phase;
+    if (els.viewPin) els.viewPin.classList.toggle("hidden", phase !== "pin");
     els.viewStart.classList.toggle("hidden", phase !== "start");
     els.viewExam.classList.toggle("hidden", phase !== "exam");
     els.viewReview.classList.toggle("hidden", phase !== "review");
@@ -1311,6 +1342,52 @@
     }
   });
 
+  // PIN Gate Events
+  if (els.pinInput) {
+    els.pinInput.addEventListener("input", function () {
+      var clean = els.pinInput.value.replace(/\D/g, "").slice(0, 4);
+      if (els.pinInput.value !== clean) {
+        els.pinInput.value = clean;
+      }
+      els.pinInput.classList.remove("is-error", "pin-shake");
+      if (els.pinError && els.pinError.textContent) {
+        els.pinError.textContent = "";
+      }
+    });
+  }
+
+  if (els.pinForm) {
+    els.pinForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var val = els.pinInput ? els.pinInput.value : "";
+      if (verifyPin(val)) {
+        markPinUnlocked();
+        if (els.pinInput) {
+          els.pinInput.value = "";
+          els.pinInput.classList.remove("is-error", "pin-shake");
+        }
+        if (els.pinError) els.pinError.textContent = "";
+        showView("start");
+        renderStartScreen();
+      } else {
+        if (els.pinError) els.pinError.textContent = "Falscher PIN";
+        if (els.pinInput) {
+          els.pinInput.value = "";
+          els.pinInput.classList.remove("pin-shake");
+          void els.pinInput.offsetWidth;
+          els.pinInput.classList.add("is-error", "pin-shake");
+          els.pinInput.focus();
+        }
+      }
+    });
+  }
+
   // Boot
-  renderStartScreen();
+  if (isPinUnlocked()) {
+    showView("start");
+    renderStartScreen();
+  } else {
+    showView("pin");
+    if (els.pinInput) els.pinInput.focus();
+  }
 })(typeof window !== "undefined" ? window : globalThis);
