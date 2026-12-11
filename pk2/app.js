@@ -8,7 +8,319 @@
   var STORAGE_KEY = "sme01202_probeklausur2_v1";
   var LAST_RESULT_KEY = "sme01202_probeklausur2_last_result_v1";
   var HISTORY_KEY = "sme01202_probeklausur2_history_v1";
+  var LANG_STORAGE_KEY = "sme01202_lang_v1";
   var PIN_SESSION_KEY = "sme01202_pin_unlocked_v1";
+
+  var I18N = {
+    de: {
+      pageTitle: "Probeklausur 2 — SME.01202 (50 Fragen)",
+      badgeActive: "Aktiv",
+      badgeSwitch: "Wechseln",
+      pk1Meta: "60 Fragen · 120/150 Min",
+      pk1Title: "Probeklausur 1",
+      pk1Sub: "Systeme Ia · Histologie/EM-Bilder & SVG-Diagramme",
+      pk2Meta: "50 Fragen · 0 Überschneidungen",
+      pk2Title: "Probeklausur 2",
+      pk2Sub: "Altklausur-Kalibrierung · Sofort-Stopp, Pause & Fehlerarten",
+      kickerNoOverlap: "50 Fragen · 0 Überschneidungen mit PK 1",
+      startTitle: "Probeklausur 2 — Morphologie, Zellbiologie, Neuro & Systemphysiologie",
+      startSubtitle: "50 brandneue Multiple-Choice-Fragen (32 Typ A, 18 Typ K\u2019) kalibriert auf echte UNIFR-Altklausuren — mit erhöhtem Transfer-, Rechen- und Ausschlussanteil, pausierbarem Timer, Sofort-Stopp-Auswertung und Fehlerexport.",
+      resumeTitle: "Aktiver Stand in Probeklausur 2 gespeichert",
+      btnResume: "Fortsetzen",
+      btnDiscard: "Verwerfen",
+      lastResultTitle: "Letztes Ergebnis gespeichert",
+      btnOpenLastResult: "Letztes Ergebnis öffnen",
+      historyHeading: "Verlauf & Fortschritt (Probeklausur 2)",
+      thAttempt: "Versuch",
+      thDate: "Datum",
+      thPoints: "Punkte",
+      thPercent: "Prozent",
+      thGrade: "Note",
+      thMistakes: "Fehler",
+      thTrend: "Trend",
+      blueprintHeading: "Blueprint Probeklausur 2 (50 Fragen)",
+      thModule: "Modul",
+      thQuestionsPoints: "Fragen / Punkte",
+      totalLabel: "Total (32 Typ A inkl. 11 Ausschluss · 18 Typ K\u2019)",
+      ruleTypeA: "<strong>Typ A (#01–#32):</strong> 5 Optionen (A–E), längenbalanciert ohne „längste Antwort = richtig“-Muster (1.0 Pkt.).",
+      ruleTypeK: "<strong>Typ K\u2019 (#33–#50):</strong> 4 Aussagen (Wahr/Falsch), gleichmässig 1/4 bis 4/4 wahr (4/4 = 1.0, 3/4 = 0.5, &le; 2/4 = 0 Pkt.).",
+      ruleStop: "<strong>Sofort-Stopp:</strong> Über den roten <strong>Stop</strong>-Button oben jederzeit abbrechen und sofort die Auswertung der bisher beantworteten Fragen samt Fehlerliste exportieren.",
+      rulePass: "<strong>SME-Bestehensgrenze:</strong> 60.0 % = Note 4.0 (ohne Rundung).",
+      timerHeading: "Timer-Modus wählen",
+      dur100Title: "100 Minuten",
+      dur100Desc: "Straffes Tempo (2.0 Min./Frage)",
+      dur100Badge: "Standard",
+      dur125Title: "125 Minuten",
+      dur125Desc: "Offizielles SME-Tempo (2.5 Min./Frage)",
+      dur125Badge: "Offiziell",
+      dur0Title: "Kein Timer",
+      dur0Desc: "Fokus-Übungsmodus mit verstrichener Zeit",
+      dur0Badge: "Flexibel",
+      btnStartExam: "Probeklausur 2 starten",
+      btnExportPaperNoSol: "Prüfungsbogen ohne Lösungen (.md)",
+      calibHeading: "Schwierigkeits-Kalibrierung vs. UNIFR-Altklausuren & Probeklausur 1",
+      calibBadge: "Top-Notenschnitt-Niveau",
+      btnFinishExam: "Abgeben",
+      pauseBadge: "Timer pausiert",
+      pauseTitle: "Kurze Lernpause",
+      pauseDesc: "Die Zeitmessung ist angehalten. Klicken Sie auf „Weiter“, um genau an dieser Frage fortzufahren.",
+      btnResumeOverlay: "Klausur fortsetzen",
+      btnFlag: "Markiert",
+      btnConfSicher: "Sicher",
+      btnConfGeraten: "Geraten",
+      zoomHint: "Tippen zum Vergrössern",
+      btnPrev: "\u2190 Zurück",
+      btnNext: "Weiter \u2192",
+      btnNextFinish: "Prüfung beenden \u2192",
+      navTitle: "PK 2 · Fragen 1–50",
+      legAnswered: "Beantwortet",
+      legOpen: "Offen",
+      legPartial: "Teilweise (K\u2019)",
+      legFlagged: "Markiert",
+      revTitle: "Auswertung & Fehleranalyse",
+      btnExportPaper: "Prüfungsbogen (.md)",
+      btnExportKey: "Lösungsschlüssel (.md)",
+      btnContinueExam: "Klausur fortsetzen",
+      btnNewAttempt: "Neue Runde starten",
+      kpiHeading: "Kennzahlen",
+      kpiHitrate: "Trefferquote (bearbeitet)",
+      kpiPointsAttempted: "Punkte / Bearbeitet",
+      kpiTotalProgress: "Gesamtfortschritt",
+      kpiTimeAvg: "Zeit (\u00d8 / Frage)",
+      kpiSicherFalsch: "Sicher aber Falsch",
+      kpiTypeSplit: "Typ A / Typ K\u2019",
+      revByModule: "Trefferquote & Fehler nach Modul",
+      revByErrorType: "Fehlerliste nach Fehlerart",
+      exportHeading: "Fehlerexport für dein Lernjournal",
+      btnCopyErrors: "Fehler kopieren",
+      incSkipped: "inkl. Übersprungene",
+      btnDownloadMd: "Als .md laden",
+      btnDownloadCsv: "Als .csv laden",
+      calibSummary: "Schwierigkeits-Kalibrierung vs. UNIFR-Altklausuren anzeigen",
+      filterAttempted: "Bearbeitete",
+      filterAll: "Alle (50)",
+      filterWrong: "Fehler & Teilpunkte",
+      filterFlagged: "Markiert",
+      filterSicherFalsch: "Sicher aber Falsch",
+      filterSlowest: "Langsamste",
+      submitModalTitle: "Probeklausur 2 jetzt regulär abgeben?",
+      submitModalDesc: "Alle 50 Fragen werden gewertet und Erklärungen sowie Fehlerexport freigeschaltet.",
+      statAnswered: "Beantwortet",
+      statUnanswered: "Offen / Teilw.",
+      statFlagged: "Markiert",
+      statTime: "Zeit",
+      btnCancelSubmit: "Weiter prüfen",
+      btnConfirmSubmit: "Definitiv abgeben",
+      lbHint: "Zoom per Mausrad oder + / \u2212 \u00b7 Ziehen zum Verschieben \u00b7 Esc zum Schliessen",
+      qWord: "Frage",
+      answeredWord: "beantwortet",
+      runningExamPrefix: "Laufende Klausur: Frage ",
+      pauseWord: "Pause",
+      continueWord: "Weiter",
+      typeANegLabel: "Typ A · Ausschluss",
+      typeALabel: "Typ A (1 aus 5)",
+      typeKLabel: "Typ K' (4× W/F)",
+      trueWord: "Wahr",
+      falseWord: "Falsch",
+      passedWord: "Bestanden",
+      failedWord: "Nicht bestanden",
+      onTrackPass: "Auf Bestehenskurs (>= 60 %)",
+      belowPass: "Unter 60 %-Grenze",
+      noAnswersYet: "Noch keine Antworten",
+      pktShort: "Pkt.",
+      earlyStopKicker: "Vorzeitiger Stopp (",
+      attemptedOf: " bearbeitet)",
+      earlyStopTitlePrefix: "Vorzeitig gestoppt — Auswertung der ",
+      earlyStopTitleSuffix: " bisher beantworteten Fragen",
+      earlyStopSubPrefix: "Du kannst alle bisherigen Fehler direkt analysieren/exportieren oder die Probeklausur exakt an Frage #",
+      earlyStopSubSuffix: " fortsetzen.",
+      projectedGradeLabel: "Hochgerechnete SME-Note",
+      regularKicker: "Reguläre Abgabe · Offizielle UNIFR-Notenskala",
+      regularTitle: "Probeklausur 2 abgeschlossen — Gesamtauswertung",
+      regularSub: "Vollständige Auswertung über alle 50 Fragen nach Modulen, Fehlerarten und Vorlesungsquellen.",
+      officialGradeLabel: "Offizielle SME-Note",
+      errPartialShort: " Fehler/Teilp.",
+      errOfAttemptedMid: " Fehler/Teilp. (von ",
+      errOfAttemptedEnd: " bearb.)",
+      errExportSummarySuffix: " Fehler / Teilpunkte erfasst — inklusive deiner Antwort, richtiger Lösung, Erklärung und PDF-Quelle.",
+      noErrExportSummary: "Bisher 0 Fehler oder Teilpunkte in den bearbeiteten Fragen!",
+      allModules: "Alle Module",
+      allErrorTypes: "Alle Fehlerarten",
+      noFilterMatch: "Keine Fragen entsprechen dem aktuellen Filter.",
+      openWord: "Offen",
+      correctTag: " · Korrekt",
+      yourChoiceTag: " · Deine Wahl",
+      yourChoiceLabel: "Deine Wahl:",
+      correctLabel: "Korrekt:",
+      explanationLabel: "Erklärung:",
+      sourceLabel: "Quelle:",
+      noMistakesExport: "Keine Fehler zum Exportieren",
+      copyRemNotePrefix: "Fehler für RemNote kopieren",
+      copiedWord: "Kopiert!",
+      gradeWord: "Note ",
+      mistakesWord: " Fehler",
+      attemptSavedOne: " Versuch gespeichert",
+      attemptSavedMany: " Versuche gespeichert",
+      bestGradePrefix: " · Beste Note: ",
+      firstAttempt: "Erster Versuch",
+      vsLastAttempt: " % vs. letzter Versuch",
+      confirmNewAttempt: "Möchten Sie den aktuellen Stand zurücksetzen und Probeklausur 2 neu starten?"
+    },
+    fr: {
+      pageTitle: "Examen blanc 2 — SME.01202 (50 questions)",
+      badgeActive: "Actif",
+      badgeSwitch: "Changer",
+      pk1Meta: "60 questions · 120/150 min",
+      pk1Title: "Examen blanc 1",
+      pk1Sub: "Systèmes Ia · Images histo/ME & schémas SVG",
+      pk2Meta: "50 questions · 0 chevauchement",
+      pk2Title: "Examen blanc 2",
+      pk2Sub: "Calibrage annales · Arrêt immédiat, pause & types d'erreurs",
+      kickerNoOverlap: "50 questions · 0 chevauchement avec l'EB 1",
+      startTitle: "Examen blanc 2 — Morphologie, biologie cellulaire, neuro & physiologie des systèmes",
+      startSubtitle: "50 nouvelles questions à choix multiples (32 type A, 18 type K\u2019) calibrées sur de véritables annales UNIFR — avec proportion accrue de transfert, calcul et exclusion, minuteur pausable, évaluation à arrêt immédiat et export des erreurs.",
+      resumeTitle: "Progression enregistrée dans l'Examen blanc 2",
+      btnResume: "Reprendre",
+      btnDiscard: "Supprimer",
+      lastResultTitle: "Dernier résultat enregistré",
+      btnOpenLastResult: "Ouvrir le dernier résultat",
+      historyHeading: "Historique & progression (Examen blanc 2)",
+      thAttempt: "Tentative",
+      thDate: "Date",
+      thPoints: "Points",
+      thPercent: "Pourcentage",
+      thGrade: "Note",
+      thMistakes: "Erreurs",
+      thTrend: "Tendance",
+      blueprintHeading: "Blueprint Examen blanc 2 (50 questions)",
+      thModule: "Module",
+      thQuestionsPoints: "Questions / Points",
+      totalLabel: "Total (32 type A dont 11 exclusions · 18 type K\u2019)",
+      ruleTypeA: "<strong>Type A (#01–#32) :</strong> 5 options (A–E), longueurs équilibrées sans biais de longueur (1.0 pt).",
+      ruleTypeK: "<strong>Type K\u2019 (#33–#50) :</strong> 4 affirmations (Vrai/Faux), réparties uniformément de 1/4 à 4/4 vraies (4/4 = 1.0, 3/4 = 0.5, &le; 2/4 = 0 pt).",
+      ruleStop: "<strong>Arrêt immédiat :</strong> interrompez à tout moment via le bouton rouge <strong>Stop</strong> en haut et exportez immédiatement l'évaluation des questions traitées avec la liste d'erreurs.",
+      rulePass: "<strong>Seuil de réussite SME :</strong> 60.0 % = note 4.0 (sans arrondi).",
+      timerHeading: "Choisir le mode de minuteur",
+      dur100Title: "100 minutes",
+      dur100Desc: "Rythme soutenu (2.0 min/question)",
+      dur100Badge: "Standard",
+      dur125Title: "125 minutes",
+      dur125Desc: "Rythme officiel SME (2.5 min/question)",
+      dur125Badge: "Officiel",
+      dur0Title: "Sans minuteur",
+      dur0Desc: "Mode entraînement libre avec temps écoulé",
+      dur0Badge: "Flexible",
+      btnStartExam: "Démarrer l'Examen blanc 2",
+      btnExportPaperNoSol: "Sujet d'examen sans solutions (.md)",
+      calibHeading: "Calibrage de difficulté vs annales UNIFR & Examen blanc 1",
+      calibBadge: "Niveau mention très bien",
+      btnFinishExam: "Rendre",
+      pauseBadge: "Minuteur en pause",
+      pauseTitle: "Courte pause d'étude",
+      pauseDesc: "Le chronomètre est suspendu. Cliquez sur « Continuer » pour reprendre exactement à cette question.",
+      btnResumeOverlay: "Reprendre l'examen",
+      btnFlag: "Marquée",
+      btnConfSicher: "Sûr",
+      btnConfGeraten: "Au hasard",
+      zoomHint: "Toucher pour agrandir",
+      btnPrev: "\u2190 Précédent",
+      btnNext: "Suivant \u2192",
+      btnNextFinish: "Terminer l'examen \u2192",
+      navTitle: "EB 2 · Questions 1–50",
+      legAnswered: "Répondu",
+      legOpen: "Ouvert",
+      legPartial: "Partiel (K\u2019)",
+      legFlagged: "Marquée",
+      revTitle: "Évaluation & analyse des erreurs",
+      btnExportPaper: "Sujet d'examen (.md)",
+      btnExportKey: "Corrigé détaillé (.md)",
+      btnContinueExam: "Reprendre l'examen",
+      btnNewAttempt: "Nouvelle session",
+      kpiHeading: "Indicateurs clés",
+      kpiHitrate: "Taux de réussite (traitées)",
+      kpiPointsAttempted: "Points / Traitées",
+      kpiTotalProgress: "Progression totale",
+      kpiTimeAvg: "Temps (moy. / question)",
+      kpiSicherFalsch: "Sûr mais faux",
+      kpiTypeSplit: "Type A / Type K\u2019",
+      revByModule: "Réussite & erreurs par module",
+      revByErrorType: "Erreurs par type d'erreur",
+      exportHeading: "Export des erreurs pour votre journal d'étude",
+      btnCopyErrors: "Copier les erreurs",
+      incSkipped: "incl. ignorées",
+      btnDownloadMd: "Télécharger .md",
+      btnDownloadCsv: "Télécharger .csv",
+      calibSummary: "Afficher le calibrage de difficulté vs annales UNIFR",
+      filterAttempted: "Traitées",
+      filterAll: "Toutes (50)",
+      filterWrong: "Erreurs & partiels",
+      filterFlagged: "Marquées",
+      filterSicherFalsch: "Sûr mais faux",
+      filterSlowest: "Plus lentes",
+      submitModalTitle: "Rendre l'Examen blanc 2 maintenant ?",
+      submitModalDesc: "Les 50 questions seront évaluées et les explications ainsi que l'export des erreurs seront débloqués.",
+      statAnswered: "Répondues",
+      statUnanswered: "Ouvertes / Part.",
+      statFlagged: "Marquées",
+      statTime: "Temps",
+      btnCancelSubmit: "Continuer l'examen",
+      btnConfirmSubmit: "Rendre définitivement",
+      lbHint: "Zoom par molette ou + / \u2212 \u00b7 Glisser pour déplacer \u00b7 Échap pour fermer",
+      qWord: "Question",
+      answeredWord: "répondues",
+      runningExamPrefix: "Examen en cours : Question ",
+      pauseWord: "Pause",
+      continueWord: "Continuer",
+      typeANegLabel: "Type A · Exclusion",
+      typeALabel: "Type A (1 sur 5)",
+      typeKLabel: "Type K' (4× V/F)",
+      trueWord: "Vrai",
+      falseWord: "Faux",
+      passedWord: "Réussi",
+      failedWord: "Échoué",
+      onTrackPass: "En voie de réussite (>= 60 %)",
+      belowPass: "Sous le seuil de 60 %",
+      noAnswersYet: "Aucune réponse pour l'instant",
+      pktShort: "pts",
+      earlyStopKicker: "Arrêt anticipé (",
+      attemptedOf: " traitées)",
+      earlyStopTitlePrefix: "Arrêt anticipé — Évaluation des ",
+      earlyStopTitleSuffix: " questions traitées",
+      earlyStopSubPrefix: "Vous pouvez analyser/exporter toutes les erreurs actuelles ou reprendre l'examen exactement à la question #",
+      earlyStopSubSuffix: ".",
+      projectedGradeLabel: "Note SME projetée",
+      regularKicker: "Remise régulière · Barème officiel UNIFR",
+      regularTitle: "Examen blanc 2 terminé — Évaluation globale",
+      regularSub: "Évaluation complète des 50 questions par module, type d'erreur et source de cours.",
+      officialGradeLabel: "Note officielle SME",
+      errPartialShort: " err./part.",
+      errOfAttemptedMid: " err./part. (sur ",
+      errOfAttemptedEnd: " trait.)",
+      errExportSummarySuffix: " erreurs / points partiels enregistrés — avec votre réponse, la solution, l'explication et la source PDF.",
+      noErrExportSummary: "0 erreur ou point partiel dans les questions traitées jusqu'ici !",
+      allModules: "Tous les modules",
+      allErrorTypes: "Tous les types d'erreurs",
+      noFilterMatch: "Aucune question ne correspond au filtre actuel.",
+      openWord: "Ouvert",
+      correctTag: " · Correct",
+      yourChoiceTag: " · Votre choix",
+      yourChoiceLabel: "Votre choix :",
+      correctLabel: "Correct :",
+      explanationLabel: "Explication :",
+      sourceLabel: "Source :",
+      noMistakesExport: "Aucune erreur à exporter",
+      copyRemNotePrefix: "Copier les erreurs pour RemNote",
+      copiedWord: "Copié !",
+      gradeWord: "Note ",
+      mistakesWord: " erreurs",
+      attemptSavedOne: " tentative enregistrée",
+      attemptSavedMany: " tentatives enregistrées",
+      bestGradePrefix: " · Meilleure note : ",
+      firstAttempt: "Première tentative",
+      vsLastAttempt: " % vs dernière tentative",
+      confirmNewAttempt: "Voulez-vous réinitialiser votre progression et redémarrer l'Examen blanc 2 ?"
+    }
+  };
   var TIMER_MODES = {
     defaultMinutes: 100,
     officialMinutes: 125,
@@ -785,7 +1097,22 @@
 
   // -------------------- Browser UI Controller --------------------
 
-  var EXAM_DATA = global.SME01202_EXAM_2;
+  var currentLang = "de";
+
+  function t(key) {
+    var dict = I18N[currentLang] || I18N.de;
+    return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (I18N.de[key] || key);
+  }
+
+  function getExamData(lang) {
+    var l = lang || currentLang;
+    if (l === "fr" && global.SME01202_EXAM_2_FR && Array.isArray(global.SME01202_EXAM_2_FR.questions)) {
+      return global.SME01202_EXAM_2_FR;
+    }
+    return global.SME01202_EXAM_2;
+  }
+
+  var EXAM_DATA = getExamData("de");
   if (!EXAM_DATA || !Array.isArray(EXAM_DATA.questions)) {
     alert("Fehler: ./data/exam_2.js konnte nicht geladen werden.");
     return;
@@ -1025,8 +1352,8 @@
     var hStats = computeHistoryStats(history);
     els.historySubtitle.textContent =
       hStats.count +
-      (hStats.count === 1 ? " Versuch gespeichert" : " Versuche gespeichert") +
-      " · Beste Note: " +
+      (hStats.count === 1 ? t("attemptSavedOne") : t("attemptSavedMany")) +
+      t("bestGradePrefix") +
       hStats.bestGrade.toFixed(1) +
       " (" +
       hStats.bestPercent.toFixed(1) +
@@ -1034,15 +1361,15 @@
 
     els.historyTrendPill.classList.remove("up", "down");
     if (hStats.deltaPercent === null) {
-      els.historyTrendPill.textContent = "Erster Versuch";
+      els.historyTrendPill.textContent = t("firstAttempt");
     } else if (hStats.deltaPercent > 0.05) {
       els.historyTrendPill.classList.add("up");
-      els.historyTrendPill.textContent = "↗ +" + hStats.deltaPercent.toFixed(1) + " % vs. letzter Versuch";
+      els.historyTrendPill.textContent = "↗ +" + hStats.deltaPercent.toFixed(1) + t("vsLastAttempt");
     } else if (hStats.deltaPercent < -0.05) {
       els.historyTrendPill.classList.add("down");
-      els.historyTrendPill.textContent = "↘ " + hStats.deltaPercent.toFixed(1) + " % vs. letzter Versuch";
+      els.historyTrendPill.textContent = "↘ " + hStats.deltaPercent.toFixed(1) + t("vsLastAttempt");
     } else {
-      els.historyTrendPill.textContent = "→ ±0.0 % vs. letzter Versuch";
+      els.historyTrendPill.textContent = "→ ±0.0" + t("vsLastAttempt");
     }
 
     var recentForBars = history.slice(-8);
@@ -1174,13 +1501,14 @@
     if (saved && saved.phase === "exam") {
       var answeredCnt = countAnswered(saved.answers || {});
       var statusTxt =
-        "Laufende Klausur: Frage " +
+        t("runningExamPrefix") +
         ((saved.currentIndex || 0) + 1) +
         "/50 · " +
         answeredCnt +
-        " beantwortet";
+        " " +
+        t("answeredWord");
       els.resumeSummary.textContent = statusTxt;
-      els.btnResume.textContent = "Fortsetzen";
+      els.btnResume.textContent = t("btnResume");
       els.resumeBanner.classList.remove("hidden");
     } else {
       els.resumeBanner.classList.add("hidden");
@@ -1204,19 +1532,19 @@
       var dispPct = lastResult.stoppedEarly ? lastEval.hitRatePercent : lastEval.exactPercentAll;
       var ts = formatSavedTimestamp(lastResult.submittedAtIso);
       var summaryParts = [
-        "Note " + dispGrade.toFixed(1),
-        dispEarned.toFixed(1) + "/" + dispMax + " Pkt. (" + dispPct.toFixed(2) + " %)",
-        lastMistakes + " Fehler"
+        t("gradeWord") + dispGrade.toFixed(1),
+        dispEarned.toFixed(1) + "/" + dispMax + " " + t("pktShort") + " (" + dispPct.toFixed(2) + " %)",
+        lastMistakes + t("mistakesWord")
       ];
       if (ts) summaryParts.push(ts);
       els.lastResultSummary.textContent = summaryParts.join(" · ");
       if (els.btnCopyLastRemNote) {
         if (lastMistakes === 0) {
           els.btnCopyLastRemNote.disabled = true;
-          els.btnCopyLastRemNote.textContent = "Keine Fehler zum Exportieren";
+          els.btnCopyLastRemNote.textContent = t("noMistakesExport");
         } else {
           els.btnCopyLastRemNote.disabled = false;
-          els.btnCopyLastRemNote.textContent = "Fehler für RemNote kopieren (" + lastMistakes + ")";
+          els.btnCopyLastRemNote.textContent = t("copyRemNotePrefix") + " (" + lastMistakes + ")";
         }
       }
       if (els.lastResultCopyFeedback) {
@@ -1310,7 +1638,7 @@
     if (paused && !state.paused) {
       commitElapsedToQuestion(state, Date.now());
       state.paused = true;
-      els.btnPauseTimer.textContent = "Weiter";
+      els.btnPauseTimer.textContent = t("continueWord");
       els.btnPauseTimer.setAttribute("aria-pressed", "true");
       els.pauseOverlay.classList.remove("hidden");
       updateTimerDisplay();
@@ -1319,7 +1647,7 @@
       state.paused = false;
       state.lastTickMs = Date.now();
       state.activeQuestionEnteredAtMs = Date.now();
-      els.btnPauseTimer.textContent = "Pause";
+      els.btnPauseTimer.textContent = t("pauseWord");
       els.btnPauseTimer.setAttribute("aria-pressed", "false");
       els.pauseOverlay.classList.add("hidden");
       updateTimerDisplay();
@@ -1348,7 +1676,7 @@
     state.reviewModule = "ALL";
     state.reviewErrorType = "ALL";
 
-    els.btnPauseTimer.textContent = "Pause";
+    els.btnPauseTimer.textContent = t("pauseWord");
     els.btnPauseTimer.setAttribute("aria-pressed", "false");
     els.pauseOverlay.classList.add("hidden");
 
@@ -1381,7 +1709,7 @@
       showEvaluationView(state.stoppedEarly);
     } else {
       state.activeQuestionEnteredAtMs = Date.now();
-      els.btnPauseTimer.textContent = "Pause";
+      els.btnPauseTimer.textContent = t("pauseWord");
       els.btnPauseTimer.setAttribute("aria-pressed", "false");
       els.pauseOverlay.classList.add("hidden");
       showView("exam");
@@ -1414,8 +1742,8 @@
         attempted++;
       }
     }
-    els.examProgressText.textContent = "Frage " + (state.currentIndex + 1) + " / " + total;
-    els.examAnsweredText.textContent = answered + " / " + total + " beantwortet";
+    els.examProgressText.textContent = t("qWord") + " " + (state.currentIndex + 1) + " / " + total;
+    els.examAnsweredText.textContent = answered + " / " + total + " " + t("answeredWord");
     els.examProgressFill.style.width = ((attempted / total) * 100).toFixed(1) + "%";
   }
 
@@ -1429,13 +1757,13 @@
 
     els.qTypeBadge.classList.remove("type-badge", "neg-badge");
     if (q.subtype === "A-neg") {
-      els.qTypeBadge.textContent = "Typ A · Ausschluss";
+      els.qTypeBadge.textContent = t("typeANegLabel");
       els.qTypeBadge.classList.add("neg-badge");
     } else if (q.type === "A") {
-      els.qTypeBadge.textContent = "Typ A (1 aus 5)";
+      els.qTypeBadge.textContent = t("typeALabel");
       els.qTypeBadge.classList.add("type-badge");
     } else {
-      els.qTypeBadge.textContent = "Typ K' (4× W/F)";
+      els.qTypeBadge.textContent = t("typeKLabel");
       els.qTypeBadge.classList.add("type-badge");
     }
 
@@ -1522,14 +1850,18 @@
               st.key +
               '" data-val="true" aria-pressed="' +
               (val === true ? "true" : "false") +
-              '">Wahr</button>' +
+              '">' +
+              escapeHtml(t("trueWord")) +
+              "</button>" +
               '<button type="button" class="tf-btn' +
               (val === false ? " selected-false" : "") +
               '" data-stmt="' +
               st.key +
               '" data-val="false" aria-pressed="' +
               (val === false ? "true" : "false") +
-              '">Falsch</button>' +
+              '">' +
+              escapeHtml(t("falseWord")) +
+              "</button>" +
               "</div>" +
               "</div>"
             );
@@ -1558,7 +1890,7 @@
 
     els.btnPrev.disabled = state.currentIndex === 0;
     els.btnNext.textContent =
-      state.currentIndex === EXAM_DATA.questions.length - 1 ? "Prüfung beenden →" : "Weiter →";
+      state.currentIndex === EXAM_DATA.questions.length - 1 ? t("btnNextFinish") : t("btnNext");
   }
 
   function renderNavigatorGrid() {
@@ -1672,29 +2004,28 @@
 
     if (evalData.earlyStop) {
       els.revModeKicker.textContent =
-        "Vorzeitiger Stopp (" + evalData.attemptedCount + " / " + evalData.maxPoints + " bearbeitet)";
+        t("earlyStopKicker") + evalData.attemptedCount + " / " + evalData.maxPoints + t("attemptedOf");
       els.revMainTitle.textContent =
-        "Vorzeitig gestoppt — Auswertung der " + evalData.attemptedCount + " bisher beantworteten Fragen";
+        t("earlyStopTitlePrefix") + evalData.attemptedCount + t("earlyStopTitleSuffix");
       els.revSubtitle.textContent =
-        "Du kannst alle bisherigen Fehler direkt analysieren/exportieren oder die Probeklausur exakt an Frage #" +
+        t("earlyStopSubPrefix") +
         (state.currentIndex + 1) +
-        " fortsetzen.";
+        t("earlyStopSubSuffix");
       els.btnContinueExam.classList.remove("hidden");
-      els.revGradeLabel.textContent = "Hochgerechnete SME-Note";
+      els.revGradeLabel.textContent = t("projectedGradeLabel");
     } else {
-      els.revModeKicker.textContent = "Reguläre Abgabe · Offizielle UNIFR-Notenskala";
-      els.revMainTitle.textContent = "Probeklausur 2 abgeschlossen — Gesamtauswertung";
-      els.revSubtitle.textContent =
-        "Vollständige Auswertung über alle 50 Fragen nach Modulen, Fehlerarten und Vorlesungsquellen.";
+      els.revModeKicker.textContent = t("regularKicker");
+      els.revMainTitle.textContent = t("regularTitle");
+      els.revSubtitle.textContent = t("regularSub");
       els.btnContinueExam.classList.add("hidden");
-      els.revGradeLabel.textContent = "Offizielle SME-Note";
+      els.revGradeLabel.textContent = t("officialGradeLabel");
     }
 
     if (evalData.attemptedCount === 0 && evalData.earlyStop) {
       els.revGrade.textContent = "—";
-      els.revPassPill.textContent = "Noch keine Antworten";
+      els.revPassPill.textContent = t("noAnswersYet");
       els.revPassPill.className = "status-pill neutral";
-      els.revScoreSub.textContent = "0.0 / 0.0 Pkt. (— %)";
+      els.revScoreSub.textContent = "0.0 / 0.0 " + t("pktShort") + " (— %)";
     } else {
       var shownGrade = evalData.earlyStop ? evalData.projectedGrade : evalData.overallGrade;
       var shownPass = evalData.earlyStop ? evalData.passedProjected : evalData.passedOverall;
@@ -1705,14 +2036,14 @@
       els.revGrade.textContent = shownGrade.toFixed(1);
       els.revPassPill.textContent = shownPass
         ? evalData.earlyStop
-          ? "Auf Bestehenskurs (>= 60 %)"
-          : "Bestanden"
+          ? t("onTrackPass")
+          : t("passedWord")
         : evalData.earlyStop
-          ? "Unter 60 %-Grenze"
-          : "Nicht bestanden";
+          ? t("belowPass")
+          : t("failedWord");
       els.revPassPill.className = "status-pill " + (shownPass ? "pass" : "fail");
       els.revScoreSub.textContent =
-        shownEarned.toFixed(1) + " / " + shownDenom.toFixed(1) + " Pkt. (" + shownPct.toFixed(2) + " %)";
+        shownEarned.toFixed(1) + " / " + shownDenom.toFixed(1) + " " + t("pktShort") + " (" + shownPct.toFixed(2) + " %)";
     }
 
     els.kpiHitrate.textContent =
@@ -1742,7 +2073,7 @@
         var denom = evalData.earlyStop ? m.attemptedCount : m.totalMax;
         var earned = evalData.earlyStop ? m.earnedAttempted : m.earnedAll;
         var pct = denom > 0 ? (earned / denom) * 100 : 0;
-        var errTxt = m.errorCount + m.partialCount > 0 ? " · " + (m.errorCount + m.partialCount) + " Fehler/Teilp." : "";
+        var errTxt = m.errorCount + m.partialCount > 0 ? " · " + (m.errorCount + m.partialCount) + t("errPartialShort") : "";
         return (
           '<div class="module-bar-item">' +
           '<div class="module-bar-head"><span>' +
@@ -1774,9 +2105,10 @@
           escapeHtml(et.key) +
           '</span><span class="tabular">' +
           et.issueCount +
-          " Fehler/Teilp. (von " +
+          t("errOfAttemptedMid") +
           et.attemptedCount +
-          " bearb.)</span></div>" +
+          t("errOfAttemptedEnd") +
+          "</span></div>" +
           '<div class="module-bar-track"><div class="module-bar-fill is-err" style="width:' +
           rate.toFixed(1) +
           '%"></div></div>' +
@@ -1788,8 +2120,8 @@
     els.exportSummaryText.textContent =
       evalData.errorItems.length > 0
         ? evalData.errorItems.length +
-          " Fehler / Teilpunkte erfasst — inklusive deiner Antwort, richtiger Lösung, Erklärung und PDF-Quelle."
-        : "Bisher 0 Fehler oder Teilpunkte in den bearbeiteten Fragen!";
+          t("errExportSummarySuffix")
+        : t("noErrExportSummary");
 
     var skippedCount = getSkippedQuestionCount(evalData);
     if (els.remNoteSkippedWrap) {
@@ -1805,10 +2137,10 @@
       var remNoteCount = getRemNoteMistakeItems(evalData, { includeSkipped: false }).length;
       if (remNoteCount === 0) {
         els.btnCopyRemNote.disabled = true;
-        els.btnCopyRemNote.textContent = "Keine Fehler zum Exportieren";
+        els.btnCopyRemNote.textContent = t("noMistakesExport");
       } else {
         els.btnCopyRemNote.disabled = false;
-        els.btnCopyRemNote.textContent = "Fehler für RemNote kopieren (" + remNoteCount + ")";
+        els.btnCopyRemNote.textContent = t("copyRemNotePrefix") + " (" + remNoteCount + ")";
       }
     }
 
@@ -1816,7 +2148,7 @@
 
     // Filter selects
     els.revModuleFilter.innerHTML =
-      '<option value="ALL">Alle Module</option>' +
+      '<option value="ALL">' + escapeHtml(t("allModules")) + "</option>" +
       evalData.modules
         .map(function (m) {
           return '<option value="' + escapeHtml(m.key) + '">' + escapeHtml(m.label) + "</option>";
@@ -1825,7 +2157,7 @@
     els.revModuleFilter.value = state.reviewModule;
 
     els.revErrortypeFilter.innerHTML =
-      '<option value="ALL">Alle Fehlerarten</option>' +
+      '<option value="ALL">' + escapeHtml(t("allErrorTypes")) + "</option>" +
       evalData.errorTypes
         .map(function (et) {
           return '<option value="' + escapeHtml(et.key) + '">' + escapeHtml(et.key) + "</option>";
@@ -1837,7 +2169,7 @@
     els.revFilterPills.forEach(function (pill) {
       var f = pill.getAttribute("data-filter");
       if (f === "attempted") {
-        pill.textContent = "Bearbeitete (" + evalData.attemptedCount + ")";
+        pill.textContent = t("filterAttempted") + " (" + evalData.attemptedCount + ")";
       }
       pill.classList.toggle("active", f === state.reviewFilter);
     });
@@ -1888,7 +2220,7 @@
 
     if (items.length === 0) {
       els.reviewList.innerHTML =
-        '<div class="card" style="text-align:center;color:var(--ink-muted);">Keine Fragen entsprechen dem aktuellen Filter.</div>';
+        '<div class="card" style="text-align:center;color:var(--ink-muted);">' + escapeHtml(t("noFilterMatch")) + "</div>";
       return;
     }
 
@@ -1909,7 +2241,7 @@
             : it.score === 0.5
               ? "half"
               : "zero";
-        var scoreTxt = !it.attempted ? "Offen" : it.score.toFixed(1) + " / 1.0 Pkt.";
+        var scoreTxt = !it.attempted ? t("openWord") : it.score.toFixed(1) + " / 1.0 " + t("pktShort");
 
         var bodyHtml = "";
         if (q.type === "A") {
@@ -1920,7 +2252,7 @@
                 var isRight = opt.key === q.correct;
                 var isUserWrong = it.answer === opt.key && !isRight;
                 var cls = "rev-opt-line" + (isRight ? " is-right" : isUserWrong ? " is-user-wrong" : "");
-                var tag = isRight ? " · Korrekt" : isUserWrong ? " · Deine Wahl" : "";
+                var tag = isRight ? t("correctTag") : isUserWrong ? t("yourChoiceTag") : "";
                 return (
                   '<div class="' +
                   cls +
@@ -1944,8 +2276,8 @@
                 var ok = typeof u === "boolean" && u === st.correct;
                 var uMissing = typeof u !== "boolean";
                 var cls = "rev-opt-line" + (ok ? " is-right" : !uMissing ? " is-user-wrong" : "");
-                var uTxt = uMissing ? "—" : u ? "Wahr" : "Falsch";
-                var cTxt = st.correct ? "Wahr" : "Falsch";
+                var uTxt = uMissing ? "—" : u ? t("trueWord") : t("falseWord");
+                var cTxt = st.correct ? t("trueWord") : t("falseWord");
                 return (
                   '<div class="' +
                   cls +
@@ -1953,9 +2285,13 @@
                   st.key +
                   ")</strong> " +
                   escapeHtml(st.text) +
-                  '<div style="font-size:0.82rem;margin-top:4px;color:var(--ink-muted);">Deine Wahl: <strong>' +
+                  '<div style="font-size:0.82rem;margin-top:4px;color:var(--ink-muted);">' +
+                  escapeHtml(t("yourChoiceLabel")) +
+                  " <strong>" +
                   uTxt +
-                  "</strong> · Korrekt: <strong>" +
+                  "</strong> · " +
+                  escapeHtml(t("correctLabel")) +
+                  " <strong>" +
                   cTxt +
                   "</strong></div></div>"
                 );
@@ -1966,10 +2302,10 @@
 
         var extraTags = "";
         if (it.sicherAberFalsch) {
-          extraTags += '<span class="tag-pill" style="background:var(--crimson-soft);color:var(--crimson);border-color:var(--crimson-border);">Sicher aber Falsch</span>';
+          extraTags += '<span class="tag-pill" style="background:var(--crimson-soft);color:var(--crimson);border-color:var(--crimson-border);">' + escapeHtml(t("kpiSicherFalsch")) + "</span>";
         }
         if (it.flagged) {
-          extraTags += '<span class="tag-pill" style="background:var(--amber-soft);color:var(--amber);border-color:var(--amber-border);">Markiert</span>';
+          extraTags += '<span class="tag-pill" style="background:var(--amber-soft);color:var(--amber);border-color:var(--amber-border);">' + escapeHtml(t("btnFlag")) + "</span>";
         }
 
         var figHtml = "";
@@ -1986,7 +2322,9 @@
             "</div></button>" +
             '<figcaption class="figure-caption-bar"><span>' +
             escapeHtml(q.image_caption || "") +
-            '</span><span class="zoom-hint">Tippen zum Vergrössern</span></figcaption></figure>';
+            '</span><span class="zoom-hint">' +
+            escapeHtml(t("zoomHint")) +
+            "</span></figcaption></figure>";
         }
 
         return (
@@ -2025,10 +2363,14 @@
           "</p>" +
           figHtml +
           bodyHtml +
-          '<div class="explanation-box"><strong>Erklärung:</strong> ' +
+          '<div class="explanation-box"><strong>' +
+          escapeHtml(t("explanationLabel")) +
+          "</strong> " +
           escapeHtml(q.explanation) +
           "</div>" +
-          '<div class="source-badge">Quelle: ' +
+          '<div class="source-badge">' +
+          escapeHtml(t("sourceLabel")) +
+          " " +
           escapeHtml(q.source_ref) +
           "</div>" +
           "</article>"
@@ -2194,7 +2536,57 @@
 
   els.btnDiscardSaved.addEventListener("click", function () {
     clearSavedState();
-    renderStartScreen();
+    function getSavedLang() {
+    try {
+      var l = localStorage.getItem(LANG_STORAGE_KEY);
+      return l === "fr" ? "fr" : "de";
+    } catch (_) {
+      return "de";
+    }
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = currentLang;
+    document.title = t("pageTitle");
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      el.innerHTML = t(el.getAttribute("data-i18n-html"));
+    });
+    document.querySelectorAll(".lang-btn").forEach(function (btn) {
+      var isAct = btn.getAttribute("data-lang") === currentLang;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+    });
+  }
+
+  function setLanguage(lang, opts) {
+    currentLang = lang === "fr" ? "fr" : "de";
+    EXAM_DATA = getExamData(currentLang);
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+    } catch (_) {}
+    applyI18n();
+    if (opts && opts.skipRender) return;
+    if (state.phase === "start") {
+      renderStartScreen();
+    } else if (state.phase === "exam") {
+      renderExamQuestion();
+      renderNavigatorGrid();
+    } else if (state.phase === "review") {
+      showEvaluationView(state.stoppedEarly);
+    }
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setLanguage(btn.getAttribute("data-lang"));
+    });
+  });
+
+  setLanguage(getSavedLang(), { skipRender: true });
+  renderStartScreen();
   });
 
   if (els.btnOpenLastResult) {
@@ -2463,10 +2855,60 @@
   });
 
   els.btnNewAttempt.addEventListener("click", function () {
-    if (confirm("Möchten Sie den aktuellen Stand zurücksetzen und Probeklausur 2 neu starten?")) {
+    if (confirm(t("confirmNewAttempt"))) {
       clearSavedState();
       showView("start");
+      function getSavedLang() {
+    try {
+      var l = localStorage.getItem(LANG_STORAGE_KEY);
+      return l === "fr" ? "fr" : "de";
+    } catch (_) {
+      return "de";
+    }
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = currentLang;
+    document.title = t("pageTitle");
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      el.innerHTML = t(el.getAttribute("data-i18n-html"));
+    });
+    document.querySelectorAll(".lang-btn").forEach(function (btn) {
+      var isAct = btn.getAttribute("data-lang") === currentLang;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+    });
+  }
+
+  function setLanguage(lang, opts) {
+    currentLang = lang === "fr" ? "fr" : "de";
+    EXAM_DATA = getExamData(currentLang);
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+    } catch (_) {}
+    applyI18n();
+    if (opts && opts.skipRender) return;
+    if (state.phase === "start") {
       renderStartScreen();
+    } else if (state.phase === "exam") {
+      renderExamQuestion();
+      renderNavigatorGrid();
+    } else if (state.phase === "review") {
+      showEvaluationView(state.stoppedEarly);
+    }
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setLanguage(btn.getAttribute("data-lang"));
+    });
+  });
+
+  setLanguage(getSavedLang(), { skipRender: true });
+  renderStartScreen();
     }
   });
 
@@ -2498,5 +2940,55 @@
     }
   } catch (e) {}
 
+  function getSavedLang() {
+    try {
+      var l = localStorage.getItem(LANG_STORAGE_KEY);
+      return l === "fr" ? "fr" : "de";
+    } catch (_) {
+      return "de";
+    }
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = currentLang;
+    document.title = t("pageTitle");
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      el.innerHTML = t(el.getAttribute("data-i18n-html"));
+    });
+    document.querySelectorAll(".lang-btn").forEach(function (btn) {
+      var isAct = btn.getAttribute("data-lang") === currentLang;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+    });
+  }
+
+  function setLanguage(lang, opts) {
+    currentLang = lang === "fr" ? "fr" : "de";
+    EXAM_DATA = getExamData(currentLang);
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+    } catch (_) {}
+    applyI18n();
+    if (opts && opts.skipRender) return;
+    if (state.phase === "start") {
+      renderStartScreen();
+    } else if (state.phase === "exam") {
+      renderExamQuestion();
+      renderNavigatorGrid();
+    } else if (state.phase === "review") {
+      showEvaluationView(state.stoppedEarly);
+    }
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setLanguage(btn.getAttribute("data-lang"));
+    });
+  });
+
+  setLanguage(getSavedLang(), { skipRender: true });
   renderStartScreen();
 })(typeof window !== "undefined" ? window : globalThis);

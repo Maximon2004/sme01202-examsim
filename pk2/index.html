@@ -14,56 +14,62 @@
        =================================================================== -->
   <section id="view-start" class="view">
     <main class="start-shell">
+      <div class="start-lang-row">
+        <div class="lang-toggle" role="group" aria-label="Sprache / Langue">
+          <button type="button" class="lang-btn active" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        </div>
+      </div>
       <nav class="exam-switcher" aria-label="Probeklausur auswählen">
         <a href="../index.html" class="exam-switch-card">
           <div class="exam-switch-top">
-            <span class="exam-switch-badge secondary">Wechseln</span>
-            <span class="exam-switch-meta">60 Fragen · 120/150 Min</span>
+            <span class="exam-switch-badge secondary" data-i18n="badgeSwitch">Wechseln</span>
+            <span class="exam-switch-meta" data-i18n="pk1Meta">60 Fragen · 120/150 Min</span>
           </div>
-          <div class="exam-switch-title">Probeklausur 1</div>
-          <div class="exam-switch-sub">Systeme Ia · Histologie/EM-Bilder &amp; SVG-Diagramme</div>
+          <div class="exam-switch-title" data-i18n="pk1Title">Probeklausur 1</div>
+          <div class="exam-switch-sub" data-i18n="pk1Sub">Systeme Ia · Histologie/EM-Bilder &amp; SVG-Diagramme</div>
         </a>
         <a href="./index.html" class="exam-switch-card active" aria-current="page">
           <div class="exam-switch-top">
-            <span class="exam-switch-badge">Aktiv</span>
-            <span class="exam-switch-meta">50 Fragen · 0 Überschneidungen</span>
+            <span class="exam-switch-badge" data-i18n="badgeActive">Aktiv</span>
+            <span class="exam-switch-meta" data-i18n="pk2Meta">50 Fragen · 0 Überschneidungen</span>
           </div>
-          <div class="exam-switch-title">Probeklausur 2</div>
-          <div class="exam-switch-sub">Altklausur-Kalibrierung · Sofort-Stopp, Pause &amp; Fehlerarten</div>
+          <div class="exam-switch-title" data-i18n="pk2Title">Probeklausur 2</div>
+          <div class="exam-switch-sub" data-i18n="pk2Sub">Altklausur-Kalibrierung · Sofort-Stopp, Pause &amp; Fehlerarten</div>
         </a>
       </nav>
 
       <div class="editorial-kicker">
-        <span class="pk2-badge">Probeklausur 2</span>
+        <span class="pk2-badge" data-i18n="pk2Title">Probeklausur 2</span>
         <span class="kicker-dot" aria-hidden="true"></span>
         <span>SME.01202 · UNIFR BMS 1</span>
         <span class="kicker-dot" aria-hidden="true"></span>
-        <span>50 Fragen · 0 Überschneidungen mit PK 1</span>
+        <span data-i18n="kickerNoOverlap">50 Fragen · 0 Überschneidungen mit PK 1</span>
       </div>
-      <h1 class="start-title">Probeklausur 2 — Morphologie, Zellbiologie, Neuro &amp; Systemphysiologie</h1>
-      <p class="start-subtitle">
+      <h1 class="start-title" data-i18n="startTitle">Probeklausur 2 — Morphologie, Zellbiologie, Neuro &amp; Systemphysiologie</h1>
+      <p class="start-subtitle" data-i18n="startSubtitle">
         50 brandneue Multiple-Choice-Fragen (32 Typ A, 18 Typ K&#8217;) kalibriert auf echte UNIFR-Altklausuren —
         mit erhöhtem Transfer-, Rechen- und Ausschlussanteil, pausierbarem Timer, Sofort-Stopp-Auswertung und Fehlerexport.
       </p>
 
       <div id="resume-banner" class="resume-banner hidden" role="status">
         <div class="resume-banner-info">
-          <strong>Aktiver Stand in Probeklausur 2 gespeichert</strong>
+          <strong data-i18n="resumeTitle">Aktiver Stand in Probeklausur 2 gespeichert</strong>
           <span id="resume-summary">Fortschritt vorhanden.</span>
         </div>
         <div class="resume-actions">
-          <button id="btn-resume" type="button" class="btn btn-primary">Fortsetzen</button>
-          <button id="btn-discard-saved" type="button" class="btn">Verwerfen</button>
+          <button id="btn-resume" type="button" class="btn btn-primary" data-i18n="btnResume">Fortsetzen</button>
+          <button id="btn-discard-saved" type="button" class="btn" data-i18n="btnDiscard">Verwerfen</button>
         </div>
       </div>
 
       <div id="last-result-banner" class="resume-banner hidden" role="status">
         <div class="resume-banner-info">
-          <strong>Letztes Ergebnis gespeichert</strong>
+          <strong data-i18n="lastResultTitle">Letztes Ergebnis gespeichert</strong>
           <span id="last-result-summary">Auswertung vorhanden.</span>
         </div>
         <div class="resume-actions">
-          <button id="btn-open-last-result" type="button" class="btn btn-primary">Letztes Ergebnis öffnen</button>
+          <button id="btn-open-last-result" type="button" class="btn btn-primary" data-i18n="btnOpenLastResult">Letztes Ergebnis öffnen</button>
           <button id="btn-copy-last-remnote" type="button" class="btn">Fehler für RemNote kopieren</button>
           <span id="last-result-copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
         </div>
@@ -72,7 +78,7 @@
       <section id="history-card" class="card history-card hidden" aria-label="Verlauf und Fortschritt">
         <div class="history-header">
           <div>
-            <h2 class="section-heading" style="margin-bottom:2px;">Verlauf &amp; Fortschritt (Probeklausur 2)</h2>
+            <h2 class="section-heading" style="margin-bottom:2px;" data-i18n="historyHeading">Verlauf &amp; Fortschritt (Probeklausur 2)</h2>
             <p id="history-subtitle" class="history-subtitle"></p>
           </div>
           <div id="history-trend-pill" class="history-trend-pill"></div>
@@ -82,13 +88,13 @@
           <table class="history-table">
             <thead>
               <tr>
-                <th>Versuch</th>
-                <th>Datum</th>
-                <th>Punkte</th>
-                <th>Prozent</th>
-                <th>Note</th>
-                <th>Fehler</th>
-                <th>Trend</th>
+                <th data-i18n="thAttempt">Versuch</th>
+                <th data-i18n="thDate">Datum</th>
+                <th data-i18n="thPoints">Punkte</th>
+                <th data-i18n="thPercent">Prozent</th>
+                <th data-i18n="thGrade">Note</th>
+                <th data-i18n="thMistakes">Fehler</th>
+                <th data-i18n="thTrend">Trend</th>
               </tr>
             </thead>
             <tbody id="history-table-body"></tbody>
@@ -98,62 +104,62 @@
 
       <div class="start-grid">
         <div class="card">
-          <h2 class="section-heading">Blueprint Probeklausur 2 (50 Fragen)</h2>
+          <h2 class="section-heading" data-i18n="blueprintHeading">Blueprint Probeklausur 2 (50 Fragen)</h2>
           <table class="blueprint-table">
             <thead>
               <tr>
-                <th>Modul</th>
-                <th>Fragen / Punkte</th>
+                <th data-i18n="thModule">Modul</th>
+                <th data-i18n="thQuestionsPoints">Fragen / Punkte</th>
               </tr>
             </thead>
             <tbody id="start-blueprint-body"></tbody>
             <tfoot>
               <tr class="total-row">
-                <td>Total (32 Typ A inkl. 11 Ausschluss · 18 Typ K&#8217;)</td>
+                <td data-i18n="totalLabel">Total (32 Typ A inkl. 11 Ausschluss · 18 Typ K&#8217;)</td>
                 <td id="start-total-count">50</td>
               </tr>
             </tfoot>
           </table>
 
           <ul class="rules-list">
-            <li><span class="rules-bullet">•</span><span><strong>Typ A (#01–#32):</strong> 5 Optionen (A–E), längenbalanciert ohne „längste Antwort = richtig“-Muster (1.0 Pkt.).</span></li>
-            <li><span class="rules-bullet">•</span><span><strong>Typ K&#8217; (#33–#50):</strong> 4 Aussagen (Wahr/Falsch), gleichmässig 1/4 bis 4/4 wahr (4/4 = 1.0, 3/4 = 0.5, &le; 2/4 = 0 Pkt.).</span></li>
-            <li><span class="rules-bullet">•</span><span><strong>Sofort-Stopp:</strong> Über den roten <strong>Stop</strong>-Button oben jederzeit abbrechen und sofort die Auswertung der bisher beantworteten Fragen samt Fehlerliste exportieren.</span></li>
-            <li><span class="rules-bullet">•</span><span><strong>SME-Bestehensgrenze:</strong> 60.0 % = Note 4.0 (ohne Rundung).</span></li>
+            <li><span class="rules-bullet">•</span><span data-i18n-html="ruleTypeA"><strong>Typ A (#01–#32):</strong> 5 Optionen (A–E), längenbalanciert ohne „längste Antwort = richtig“-Muster (1.0 Pkt.).</span></li>
+            <li><span class="rules-bullet">•</span><span data-i18n-html="ruleTypeK"><strong>Typ K&#8217; (#33–#50):</strong> 4 Aussagen (Wahr/Falsch), gleichmässig 1/4 bis 4/4 wahr (4/4 = 1.0, 3/4 = 0.5, &le; 2/4 = 0 Pkt.).</span></li>
+            <li><span class="rules-bullet">•</span><span data-i18n-html="ruleStop"><strong>Sofort-Stopp:</strong> Über den roten <strong>Stop</strong>-Button oben jederzeit abbrechen und sofort die Auswertung der bisher beantworteten Fragen samt Fehlerliste exportieren.</span></li>
+            <li><span class="rules-bullet">•</span><span data-i18n-html="rulePass"><strong>SME-Bestehensgrenze:</strong> 60.0 % = Note 4.0 (ohne Rundung).</span></li>
           </ul>
         </div>
 
         <div class="card">
-          <h2 class="section-heading">Timer-Modus wählen</h2>
+          <h2 class="section-heading" data-i18n="timerHeading">Timer-Modus wählen</h2>
           <div class="duration-options" role="radiogroup" aria-label="Timer-Modus">
             <button type="button" class="duration-card selected" data-duration="100" aria-pressed="true">
               <span>
-                <span class="duration-title">100 Minuten</span>
-                <span class="duration-desc">Straffes Tempo (2.0 Min./Frage)</span>
+                <span class="duration-title" data-i18n="dur100Title">100 Minuten</span>
+                <span class="duration-desc" data-i18n="dur100Desc">Straffes Tempo (2.0 Min./Frage)</span>
               </span>
-              <span class="duration-badge">Standard</span>
+              <span class="duration-badge" data-i18n="dur100Badge">Standard</span>
             </button>
             <button type="button" class="duration-card" data-duration="125" aria-pressed="false">
               <span>
-                <span class="duration-title">125 Minuten</span>
-                <span class="duration-desc">Offizielles SME-Tempo (2.5 Min./Frage)</span>
+                <span class="duration-title" data-i18n="dur125Title">125 Minuten</span>
+                <span class="duration-desc" data-i18n="dur125Desc">Offizielles SME-Tempo (2.5 Min./Frage)</span>
               </span>
-              <span class="duration-badge">Offiziell</span>
+              <span class="duration-badge" data-i18n="dur125Badge">Offiziell</span>
             </button>
             <button type="button" class="duration-card" data-duration="0" aria-pressed="false">
               <span>
-                <span class="duration-title">Kein Timer</span>
-                <span class="duration-desc">Fokus-Übungsmodus mit verstrichener Zeit</span>
+                <span class="duration-title" data-i18n="dur0Title">Kein Timer</span>
+                <span class="duration-desc" data-i18n="dur0Desc">Fokus-Übungsmodus mit verstrichener Zeit</span>
               </span>
-              <span class="duration-badge">Flexibel</span>
+              <span class="duration-badge" data-i18n="dur0Badge">Flexibel</span>
             </button>
           </div>
 
-          <button id="btn-start-exam" type="button" class="btn btn-primary btn-full">
+          <button id="btn-start-exam" type="button" class="btn btn-primary btn-full" data-i18n="btnStartExam">
             Probeklausur 2 starten
           </button>
           <div class="start-export-row">
-            <button id="btn-start-export-paper" type="button" class="btn btn-full">
+            <button id="btn-start-export-paper" type="button" class="btn btn-full" data-i18n="btnExportPaperNoSol">
               Prüfungsbogen ohne Lösungen (.md)
             </button>
           </div>
@@ -162,8 +168,8 @@
 
       <section class="card calibration-card" aria-label="Schwierigkeits-Kalibrierung vs. Altklausuren">
         <div class="calibration-header">
-          <h2 class="section-heading" style="margin-bottom:0;">Schwierigkeits-Kalibrierung vs. UNIFR-Altklausuren &amp; Probeklausur 1</h2>
-          <span class="tag-pill pk2-tag">Top-Notenschnitt-Niveau</span>
+          <h2 class="section-heading" style="margin-bottom:0;" data-i18n="calibHeading">Schwierigkeits-Kalibrierung vs. UNIFR-Altklausuren &amp; Probeklausur 1</h2>
+          <span class="tag-pill pk2-tag" data-i18n="calibBadge">Top-Notenschnitt-Niveau</span>
         </div>
         <div id="start-calibration-grid" class="calibration-grid"></div>
       </section>
@@ -182,6 +188,10 @@
           <span id="exam-answered-text" class="answered-pill tabular">0 / 50 beantwortet</span>
         </div>
         <div class="topbar-right">
+          <div class="lang-toggle" role="group" aria-label="Sprache / Langue">
+            <button type="button" class="lang-btn active" data-lang="de">DE</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          </div>
           <div id="exam-timer" class="timer-box tabular" aria-live="off">100:00</div>
           <button id="btn-pause-timer" type="button" class="btn btn-sm" aria-pressed="false">
             Pause
@@ -192,7 +202,7 @@
           <button id="btn-stop-exam" type="button" class="btn btn-stop btn-sm" title="Klausur sofort stoppen und bisherige Antworten auswerten">
             &#9632; Stop
           </button>
-          <button id="btn-finish-exam" type="button" class="btn btn-primary btn-sm">
+          <button id="btn-finish-exam" type="button" class="btn btn-primary btn-sm" data-i18n="btnFinishExam">
             Abgeben
           </button>
         </div>
@@ -208,10 +218,10 @@
       <article class="question-card" aria-live="polite">
         <div id="pause-overlay" class="pause-overlay hidden" role="status" aria-live="polite">
           <div class="pause-box">
-            <span class="pk2-badge">Timer pausiert</span>
-            <h3>Kurze Lernpause</h3>
-            <p>Die Zeitmessung ist angehalten. Klicken Sie auf „Weiter“, um genau an dieser Frage fortzufahren.</p>
-            <button id="btn-resume-from-overlay" type="button" class="btn btn-primary">Klausur fortsetzen</button>
+            <span class="pk2-badge" data-i18n="pauseBadge">Timer pausiert</span>
+            <h3 data-i18n="pauseTitle">Kurze Lernpause</h3>
+            <p data-i18n="pauseDesc">Die Zeitmessung ist angehalten. Klicken Sie auf „Weiter“, um genau an dieser Frage fortzufahren.</p>
+            <button id="btn-resume-from-overlay" type="button" class="btn btn-primary" data-i18n="btnResumeOverlay">Klausur fortsetzen</button>
           </div>
         </div>
 
@@ -224,12 +234,12 @@
           </div>
           <div class="question-tools">
             <button id="btn-flag" type="button" class="tool-toggle" aria-pressed="false">
-              <span>&#9873;</span> Markiert
+              <span>&#9873;</span> <span data-i18n="btnFlag">Markiert</span>
             </button>
-            <button id="btn-conf-sicher" type="button" class="tool-toggle" aria-pressed="false">
+            <button id="btn-conf-sicher" type="button" class="tool-toggle" aria-pressed="false" data-i18n="btnConfSicher">
               Sicher
             </button>
-            <button id="btn-conf-geraten" type="button" class="tool-toggle" aria-pressed="false">
+            <button id="btn-conf-geraten" type="button" class="tool-toggle" aria-pressed="false" data-i18n="btnConfGeraten">
               Geraten
             </button>
           </div>
@@ -243,29 +253,29 @@
           </button>
           <figcaption class="figure-caption-bar">
             <span id="q-image-caption"></span>
-            <span class="zoom-hint">Tippen zum Vergrössern</span>
+            <span class="zoom-hint" data-i18n="zoomHint">Tippen zum Vergrössern</span>
           </figcaption>
         </figure>
 
         <div id="q-interaction-area"></div>
 
         <div class="question-nav-footer">
-          <button id="btn-prev" type="button" class="btn">&larr; Zurück</button>
+          <button id="btn-prev" type="button" class="btn" data-i18n="btnPrev">&larr; Zurück</button>
           <button id="btn-next" type="button" class="btn btn-primary">Weiter &rarr;</button>
         </div>
       </article>
 
       <aside id="navigator-panel" class="navigator-panel" aria-label="Fragen-Navigator">
         <div class="navigator-header">
-          <h2>PK 2 · Fragen 1–50</h2>
+          <h2 data-i18n="navTitle">PK 2 · Fragen 1–50</h2>
           <button id="btn-close-drawer" type="button" class="btn navigator-close-btn" aria-label="Schliessen">&times;</button>
         </div>
         <div id="navigator-grid" class="navigator-grid"></div>
         <div class="navigator-legend">
-          <div class="legend-item"><span class="legend-swatch ans"></span><span>Beantwortet</span></div>
-          <div class="legend-item"><span class="legend-swatch"></span><span>Offen</span></div>
-          <div class="legend-item"><span class="legend-swatch part"></span><span>Teilweise (K&#8217;)</span></div>
-          <div class="legend-item"><span class="legend-swatch flag"></span><span>Markiert</span></div>
+          <div class="legend-item"><span class="legend-swatch ans"></span><span data-i18n="legAnswered">Beantwortet</span></div>
+          <div class="legend-item"><span class="legend-swatch"></span><span data-i18n="legOpen">Offen</span></div>
+          <div class="legend-item"><span class="legend-swatch part"></span><span data-i18n="legPartial">Teilweise (K&#8217;)</span></div>
+          <div class="legend-item"><span class="legend-swatch flag"></span><span data-i18n="legFlagged">Markiert</span></div>
         </div>
       </aside>
     </div>
@@ -279,18 +289,22 @@
       <div class="review-topbar">
         <div>
           <div class="editorial-kicker">
-            <span class="pk2-badge">Probeklausur 2</span>
+            <span class="pk2-badge" data-i18n="pk2Title">Probeklausur 2</span>
             <span class="kicker-dot" aria-hidden="true"></span>
             <span id="rev-mode-kicker">Auswertung</span>
           </div>
-          <h1 id="rev-main-title" class="start-title" style="margin-bottom:4px;">Auswertung &amp; Fehleranalyse</h1>
+          <h1 id="rev-main-title" class="start-title" style="margin-bottom:4px;" data-i18n="revTitle">Auswertung &amp; Fehleranalyse</h1>
           <p id="rev-subtitle" class="start-subtitle" style="margin-bottom:0;"></p>
         </div>
         <div class="review-top-actions">
-          <button id="btn-export-paper" type="button" class="btn btn-sm">Prüfungsbogen (.md)</button>
-          <button id="btn-export-key" type="button" class="btn btn-sm">Lösungsschlüssel (.md)</button>
-          <button id="btn-continue-exam" type="button" class="btn hidden">Klausur fortsetzen</button>
-          <button id="btn-new-attempt" type="button" class="btn btn-primary">Neue Runde starten</button>
+          <div class="lang-toggle" role="group" aria-label="Sprache / Langue">
+            <button type="button" class="lang-btn active" data-lang="de">DE</button>
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          </div>
+          <button id="btn-export-paper" type="button" class="btn btn-sm" data-i18n="btnExportPaper">Prüfungsbogen (.md)</button>
+          <button id="btn-export-key" type="button" class="btn btn-sm" data-i18n="btnExportKey">Lösungsschlüssel (.md)</button>
+          <button id="btn-continue-exam" type="button" class="btn hidden" data-i18n="btnContinueExam">Klausur fortsetzen</button>
+          <button id="btn-new-attempt" type="button" class="btn btn-primary" data-i18n="btnNewAttempt">Neue Runde starten</button>
         </div>
       </div>
 
@@ -303,30 +317,30 @@
         </div>
 
         <div class="card">
-          <h2 class="section-heading">Kennzahlen</h2>
+          <h2 class="section-heading" data-i18n="kpiHeading">Kennzahlen</h2>
           <div class="kpi-grid">
             <div class="kpi-tile">
-              <div class="kpi-title">Trefferquote (bearbeitet)</div>
+              <div class="kpi-title" data-i18n="kpiHitrate">Trefferquote (bearbeitet)</div>
               <div id="kpi-hitrate" class="kpi-num tabular">0.0 %</div>
             </div>
             <div class="kpi-tile">
-              <div class="kpi-title">Punkte / Bearbeitet</div>
+              <div class="kpi-title" data-i18n="kpiPointsAttempted">Punkte / Bearbeitet</div>
               <div id="kpi-points" class="kpi-num tabular">0.0 / 0</div>
             </div>
             <div class="kpi-tile">
-              <div class="kpi-title">Gesamtfortschritt</div>
+              <div class="kpi-title" data-i18n="kpiTotalProgress">Gesamtfortschritt</div>
               <div id="kpi-total-progress" class="kpi-num tabular">0 / 50</div>
             </div>
             <div class="kpi-tile">
-              <div class="kpi-title">Zeit (&Oslash; / Frage)</div>
+              <div class="kpi-title" data-i18n="kpiTimeAvg">Zeit (&Oslash; / Frage)</div>
               <div id="kpi-time-summary" class="kpi-num tabular">00m 00s</div>
             </div>
             <div class="kpi-tile">
-              <div class="kpi-title">Sicher aber Falsch</div>
+              <div class="kpi-title" data-i18n="kpiSicherFalsch">Sicher aber Falsch</div>
               <div id="kpi-sicher-falsch" class="kpi-num warn-text tabular">0</div>
             </div>
             <div class="kpi-tile">
-              <div class="kpi-title">Typ A / Typ K&#8217;</div>
+              <div class="kpi-title" data-i18n="kpiTypeSplit">Typ A / Typ K&#8217;</div>
               <div id="kpi-type-split" class="kpi-num tabular">0 / 0</div>
             </div>
           </div>
@@ -335,11 +349,11 @@
 
       <div class="analytics-row">
         <div class="card">
-          <h2 class="section-heading">Trefferquote &amp; Fehler nach Modul</h2>
+          <h2 class="section-heading" data-i18n="revByModule">Trefferquote &amp; Fehler nach Modul</h2>
           <div id="rev-module-bars"></div>
         </div>
         <div class="card">
-          <h2 class="section-heading">Fehlerliste nach Fehlerart</h2>
+          <h2 class="section-heading" data-i18n="revByErrorType">Fehlerliste nach Fehlerart</h2>
           <div id="rev-errortype-bars"></div>
         </div>
       </div>
@@ -347,38 +361,38 @@
       <section class="card export-card" aria-label="Fehler exportieren">
         <div class="export-row">
           <div>
-            <h2 class="section-heading" style="margin-bottom:4px;">Fehlerexport für dein Lernjournal</h2>
+            <h2 class="section-heading" style="margin-bottom:4px;" data-i18n="exportHeading">Fehlerexport für dein Lernjournal</h2>
             <p id="export-summary-text" style="margin:0;color:var(--ink-muted);font-size:0.88rem;">
               Exportiere alle falschen und teilweise gelösten Fragen inkl. Thema, Fehlerart, Erklärung und Vorlesungsquelle.
             </p>
           </div>
           <div class="export-actions">
-            <button id="btn-copy-errors" type="button" class="btn btn-primary btn-sm">Fehler kopieren</button>
+            <button id="btn-copy-errors" type="button" class="btn btn-primary btn-sm" data-i18n="btnCopyErrors">Fehler kopieren</button>
             <button id="btn-copy-remnote" type="button" class="btn btn-sm">Fehler für RemNote kopieren</button>
             <label id="remnote-skipped-wrap" class="remnote-skipped-toggle hidden">
               <input id="chk-remnote-skipped" type="checkbox">
-              <span>inkl. Übersprungene (<span id="remnote-skipped-count">0</span>)</span>
+              <span><span data-i18n="incSkipped">inkl. Übersprungene</span> (<span id="remnote-skipped-count">0</span>)</span>
             </label>
-            <button id="btn-download-md" type="button" class="btn btn-sm">Als .md laden</button>
-            <button id="btn-download-csv" type="button" class="btn btn-sm">Als .csv laden</button>
+            <button id="btn-download-md" type="button" class="btn btn-sm" data-i18n="btnDownloadMd">Als .md laden</button>
+            <button id="btn-download-csv" type="button" class="btn btn-sm" data-i18n="btnDownloadCsv">Als .csv laden</button>
             <span id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
           </div>
         </div>
       </section>
 
       <details class="card calibration-details">
-        <summary class="calibration-summary">Schwierigkeits-Kalibrierung vs. UNIFR-Altklausuren anzeigen</summary>
+        <summary class="calibration-summary" data-i18n="calibSummary">Schwierigkeits-Kalibrierung vs. UNIFR-Altklausuren anzeigen</summary>
         <div id="rev-calibration-grid" class="calibration-grid" style="margin-top:14px;"></div>
       </details>
 
       <div class="review-filters">
         <div class="filter-pills" role="tablist" aria-label="Fragen filtern">
-          <button type="button" class="filter-pill" data-filter="attempted">Bearbeitete</button>
-          <button type="button" class="filter-pill active" data-filter="all">Alle (50)</button>
-          <button type="button" class="filter-pill" data-filter="wrong">Fehler &amp; Teilpunkte</button>
-          <button type="button" class="filter-pill" data-filter="flagged">Markiert</button>
-          <button type="button" class="filter-pill" data-filter="sicher_falsch">Sicher aber Falsch</button>
-          <button type="button" class="filter-pill" data-filter="slowest">Langsamste</button>
+          <button type="button" class="filter-pill" data-filter="attempted" data-i18n="filterAttempted">Bearbeitete</button>
+          <button type="button" class="filter-pill active" data-filter="all" data-i18n="filterAll">Alle (50)</button>
+          <button type="button" class="filter-pill" data-filter="wrong" data-i18n="filterWrong">Fehler &amp; Teilpunkte</button>
+          <button type="button" class="filter-pill" data-filter="flagged" data-i18n="filterFlagged">Markiert</button>
+          <button type="button" class="filter-pill" data-filter="sicher_falsch" data-i18n="filterSicherFalsch">Sicher aber Falsch</button>
+          <button type="button" class="filter-pill" data-filter="slowest" data-i18n="filterSlowest">Langsamste</button>
         </div>
         <div class="filter-selects">
           <select id="rev-module-filter" class="module-select" aria-label="Modul filtern">
@@ -399,19 +413,19 @@
        =================================================================== -->
   <div id="modal-submit" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
     <div class="modal-card">
-      <h3 id="submit-modal-title">Probeklausur 2 jetzt regulär abgeben?</h3>
-      <p style="margin:0;color:var(--ink-muted);font-size:0.93rem;">
+      <h3 id="submit-modal-title" data-i18n="submitModalTitle">Probeklausur 2 jetzt regulär abgeben?</h3>
+      <p style="margin:0;color:var(--ink-muted);font-size:0.93rem;" data-i18n="submitModalDesc">
         Alle 50 Fragen werden gewertet und Erklärungen sowie Fehlerexport freigeschaltet.
       </p>
       <div class="modal-stats">
-        <div class="modal-stat-item">Beantwortet<strong id="sub-stat-answered">0</strong></div>
-        <div class="modal-stat-item">Offen / Teilw.<strong id="sub-stat-unanswered">50</strong></div>
-        <div class="modal-stat-item">Markiert<strong id="sub-stat-flagged">0</strong></div>
-        <div class="modal-stat-item">Zeit<strong id="sub-stat-time">100:00</strong></div>
+        <div class="modal-stat-item"><span data-i18n="statAnswered">Beantwortet</span><strong id="sub-stat-answered">0</strong></div>
+        <div class="modal-stat-item"><span data-i18n="statUnanswered">Offen / Teilw.</span><strong id="sub-stat-unanswered">50</strong></div>
+        <div class="modal-stat-item"><span data-i18n="statFlagged">Markiert</span><strong id="sub-stat-flagged">0</strong></div>
+        <div class="modal-stat-item"><span data-i18n="statTime">Zeit</span><strong id="sub-stat-time">100:00</strong></div>
       </div>
       <div class="modal-actions">
-        <button id="btn-cancel-submit" type="button" class="btn">Weiter prüfen</button>
-        <button id="btn-confirm-submit" type="button" class="btn btn-primary">Definitiv abgeben</button>
+        <button id="btn-cancel-submit" type="button" class="btn" data-i18n="btnCancelSubmit">Weiter prüfen</button>
+        <button id="btn-confirm-submit" type="button" class="btn btn-primary" data-i18n="btnConfirmSubmit">Definitiv abgeben</button>
       </div>
     </div>
   </div>
@@ -432,10 +446,11 @@
     <div id="lightbox-stage" class="lightbox-stage">
       <img id="lb-img" src="" alt="Vergrössertes Diagramm">
     </div>
-    <div class="lightbox-hint">Zoom per Mausrad oder + / &minus; &middot; Ziehen zum Verschieben &middot; Esc zum Schliessen</div>
+    <div class="lightbox-hint" data-i18n="lbHint">Zoom per Mausrad oder + / &minus; &middot; Ziehen zum Verschieben &middot; Esc zum Schliessen</div>
   </div>
 
   <script src="./data/exam_2.js?v=6"></script>
+  <script src="./data/exam_2_fr.js?v=6"></script>
   <script src="./app.js?v=6"></script>
 </body>
 </html>

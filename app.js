@@ -8,8 +8,294 @@
   var STORAGE_KEY = "sme01202_exam1_v1";
   var LAST_RESULT_KEY = "sme01202_exam1_last_result_v1";
   var HISTORY_KEY = "sme01202_exam1_history_v1";
+  var LANG_STORAGE_KEY = "sme01202_lang_v1";
   var PIN_CODE = "2027";
   var PIN_SESSION_KEY = "sme01202_pin_unlocked_v1";
+
+  var I18N = {
+    de: {
+      pageTitle: "Probeklausur 1 — SME.01202 (UNIFR BMS 1)",
+      pinTitle: "Prüfungszugang",
+      pinSubtitle: "Bitte geben Sie den 4-stelligen PIN ein, um die Prüfungssimulation zu öffnen.",
+      pinUnlock: "Entsperren",
+      pinWrong: "Falscher PIN",
+      badgeActive: "Aktiv",
+      badgeSwitch: "Wechseln",
+      pk1Meta: "60 Fragen · 120/150 Min",
+      pk1Title: "Probeklausur 1",
+      pk1Sub: "Systeme Ia · Histologie/EM-Bilder & SVG-Diagramme",
+      pk2Meta: "50 Fragen · 0 Überschneidungen",
+      pk2Title: "Probeklausur 2",
+      pk2Sub: "Altklausur-Kalibrierung · Sofort-Stopp, Pause & Fehlerarten",
+      kickerUni: "Universität Freiburg (UNIFR)",
+      kickerProgram: "BSc Biomedizinische Wissenschaften (BMS 1)",
+      kickerMode: "Offline-Prüfungsmodus",
+      startTitle: "Probeklausur 1 — SME.01202: Morphologische und funktionelle Grundlagen (Systeme Ia)",
+      startSubtitle: "Realistische Prüfungssimulation nach offiziellem UNIFR-Blueprint: 60 Fragen (60 Punkte), Typ A und Typ K\u2019, integrierte Histologie- und Physiologie-Abbildungen sowie exakte SME-Notenskala ohne Rundung.",
+      resumeTitle: "Aktive Prüfung gespeichert",
+      btnResume: "Prüfung fortsetzen",
+      btnDiscard: "Verwerfen",
+      lastResultTitle: "Letztes Ergebnis gespeichert",
+      btnOpenLastResult: "Letztes Ergebnis öffnen",
+      historyHeading: "Verlauf & Fortschritt (Probeklausur 1)",
+      thAttempt: "Versuch",
+      thDate: "Datum",
+      thPoints: "Punkte",
+      thPercent: "Prozent",
+      thGrade: "Note",
+      thMistakes: "Fehler",
+      thTrend: "Trend",
+      blueprintHeading: "Prüfungs-Blueprint (SME.01202)",
+      thModule: "Modul",
+      thQuestionsPoints: "Fragen / Punkte",
+      totalPrefix: "Total (inkl. TP-Integration &",
+      totalSuffix: "Bildfragen)",
+      ruleTypeA: "<strong>Typ A (Fragen 1–39):</strong> 5 Optionen (A–E), 1 beste/korrekte Antwort (1.0 Punkt).",
+      ruleTypeK: "<strong>Typ K\u2019 (Fragen 40–60):</strong> 4 unabhängige Aussagen (Wahr/Falsch): 4/4 = 1.0 Pkt., 3/4 = 0.5 Pkt., &le; 2/4 = 0 Pkt.",
+      ruleStrict: "<strong>Strikter Prüfungsmodus:</strong> Keine Lösungen oder Erklärungen bis zur Abgabe; stiller Zeittracker pro Frage.",
+      rulePass: "<strong>Bestehensgrenze (SME):</strong> 60.0 % = Note 4.0 (keine Rundung).",
+      durationHeading: "Prüfungsdauer wählen",
+      dur120Title: "120 Minuten",
+      dur120Desc: "Strafferes Training (2.0 Min./Frage)",
+      dur120Badge: "Standard",
+      dur150Title: "150 Minuten",
+      dur150Desc: "Offizielle SME.01202-Zeit (2.5 Min./Frage)",
+      dur150Badge: "Offiziell",
+      btnStartExam: "Prüfung starten",
+      btnExportPaperNoSol: "Prüfungsbogen ohne Lösungen (.md)",
+      btnSubmitExam: "Prüfung abgeben",
+      tpBadge: "TP-Relevant",
+      btnFlag: "Markiert",
+      btnConfSicher: "Sicher",
+      btnConfGeraten: "Geraten",
+      zoomHint: "Tippen zum Vergrössern",
+      btnPrev: "\u2190 Zurück",
+      btnNext: "Weiter \u2192",
+      btnNextSubmit: "Zur Abgabe \u2192",
+      navTitle: "Fragen 1–60",
+      legAnswered: "Beantwortet",
+      legOpen: "Offen",
+      legPartial: "Teilweise (K\u2019)",
+      legFlagged: "Markiert",
+      revKickerLeft: "SME.01202 Auswertung",
+      revKickerRight: "Offizielle UNIFR-Notenskala (ohne Rundung)",
+      revTitle: "Prüfungsergebnis & Detailanalyse",
+      incSkipped: "inkl. Übersprungene",
+      btnExportPaper: "Prüfungsbogen (.md)",
+      btnExportKey: "Lösungsschlüssel (.md)",
+      btnNewAttempt: "Neue Prüfung starten",
+      gradeLabel: "SME-Note",
+      kpiHeading: "Kennzahlen",
+      kpiTotalPoints: "Gesamtpunktzahl",
+      kpiPercent: "Prozent (exakt)",
+      kpiTime: "Benötigte Zeit",
+      kpiAvgTime: "\u00d8 Zeit / Frage",
+      kpiSicherFalsch: "Sicher aber Falsch",
+      kpiTypeSplit: "Typ A / Typ K\u2019",
+      revByModule: "Ergebnis nach Modul",
+      revScaleHeading: "Offizielle SME-Notenskala",
+      thThreshold: "Schwelle",
+      filterAll: "Alle (60)",
+      filterWrong: "Falsch / Teilpunkte",
+      filterFlagged: "Markiert",
+      filterSlowest: "Langsamste",
+      filterSicherFalsch: "Sicher aber Falsch",
+      allModules: "Alle Module",
+      submitModalTitle: "Prüfung jetzt abgeben?",
+      submitModalDesc: "Nach der Abgabe werden Ihre Antworten ausgewertet und Lösungen sowie Quellenverweise freigeschaltet.",
+      statAnswered: "Beantwortet",
+      statUnanswered: "Unbeantwortet / Teilw.",
+      statFlagged: "Markiert",
+      statRemaining: "Restzeit",
+      btnCancelSubmit: "Weiter prüfen",
+      btnConfirmSubmit: "Definitiv abgeben",
+      lbHint: "Pinch-to-Zoom oder Doppeltippen zum Vergrössern \u00b7 Ziehen zum Verschieben \u00b7 Esc zum Schliessen",
+      qWord: "Frage",
+      answeredWord: "beantwortet",
+      pkPrefix: "PK 1 · Frage ",
+      typeALabel: "Typ A (1 aus 5)",
+      typeKLabel: "Typ K' (4× Wahr/Falsch)",
+      typeAShort: "Typ A",
+      typeKShort: "Typ K'",
+      kprimeNote: "Beurteilen Sie jede der vier Aussagen unabhängig als Wahr oder Falsch:",
+      trueWord: "Wahr",
+      falseWord: "Falsch",
+      passedWord: "Bestanden",
+      failedWord: "Nicht bestanden",
+      pointsWord: "Punkte",
+      pktShort: "Pkt.",
+      timePrefix: "Zeit: ",
+      explanationTitle: "Erklärung",
+      sourcePrefix: "Quelle:",
+      correctTag: " \u2713 (Korrekt)",
+      userWrongTag: " \u2717 (Ihre Wahl)",
+      userRightTag: " \u2713 (Ihre Wahl · Korrekt)",
+      noAnswerSelected: "Keine Antwort ausgewählt.",
+      thStatement: "Aussage",
+      thYourChoice: "Ihre Wahl",
+      thSolution: "Lösung",
+      thStatus: "Status",
+      imgAltDefault: "Prüfungsabbildung",
+      diagDefault: "Diagramm",
+      imgPrefix: "Abbildung Frage ",
+      diagPrefix: "Diagramm Frage ",
+      noMistakesExport: "Keine Fehler zum Exportieren",
+      copyRemNotePrefix: "Fehler für RemNote kopieren",
+      copiedWord: "Kopiert!",
+      confirmNewAttempt: "Möchten Sie das aktuelle Ergebnis zurücksetzen und eine neue Prüfung starten?",
+      runningExamPrefix: "Laufende Prüfung: Frage ",
+      remainingPrefix: " · Restzeit ",
+      gradeWord: "Note ",
+      mistakesWord: " Fehler",
+      attemptSavedOne: " Versuch gespeichert",
+      attemptSavedMany: " Versuche gespeichert",
+      bestGradePrefix: " · Beste Note: ",
+      firstAttempt: "Erster Versuch",
+      vsLastAttempt: " % vs. letzter Versuch",
+      attemptLabel: "Versuch "
+    },
+    fr: {
+      pageTitle: "Examen blanc 1 — SME.01202 (UNIFR BMS 1)",
+      pinTitle: "Accès à l'examen",
+      pinSubtitle: "Veuillez saisir le code PIN à 4 chiffres pour ouvrir la simulation d'examen.",
+      pinUnlock: "Déverrouiller",
+      pinWrong: "Code PIN incorrect",
+      badgeActive: "Actif",
+      badgeSwitch: "Changer",
+      pk1Meta: "60 questions · 120/150 min",
+      pk1Title: "Examen blanc 1",
+      pk1Sub: "Systèmes Ia · Images histo/ME & schémas SVG",
+      pk2Meta: "50 questions · 0 chevauchement",
+      pk2Title: "Examen blanc 2",
+      pk2Sub: "Calibrage annales · Arrêt immédiat, pause & types d'erreurs",
+      kickerUni: "Université de Fribourg (UNIFR)",
+      kickerProgram: "BSc Sciences biomédicales (BMS 1)",
+      kickerMode: "Mode examen hors ligne",
+      startTitle: "Examen blanc 1 — SME.01202 : Bases morphologiques et fonctionnelles (Systèmes Ia)",
+      startSubtitle: "Simulation d'examen réaliste selon le blueprint officiel UNIFR : 60 questions (60 points), type A et type K\u2019, figures d'histologie et de physiologie intégrées ainsi que barème officiel SME sans arrondi.",
+      resumeTitle: "Examen en cours enregistré",
+      btnResume: "Reprendre l'examen",
+      btnDiscard: "Supprimer",
+      lastResultTitle: "Dernier résultat enregistré",
+      btnOpenLastResult: "Ouvrir le dernier résultat",
+      historyHeading: "Historique & progression (Examen blanc 1)",
+      thAttempt: "Tentative",
+      thDate: "Date",
+      thPoints: "Points",
+      thPercent: "Pourcentage",
+      thGrade: "Note",
+      thMistakes: "Erreurs",
+      thTrend: "Tendance",
+      blueprintHeading: "Blueprint de l'examen (SME.01202)",
+      thModule: "Module",
+      thQuestionsPoints: "Questions / Points",
+      totalPrefix: "Total (incl. intégration TP &",
+      totalSuffix: "questions avec image)",
+      ruleTypeA: "<strong>Type A (Questions 1–39) :</strong> 5 options (A–E), 1 seule réponse correcte (1.0 point).",
+      ruleTypeK: "<strong>Type K\u2019 (Questions 40–60) :</strong> 4 affirmations indépendantes (Vrai/Faux) : 4/4 = 1.0 pt, 3/4 = 0.5 pt, &le; 2/4 = 0 pt.",
+      ruleStrict: "<strong>Mode examen strict :</strong> aucune solution ni explication avant la remise ; suivi silencieux du temps par question.",
+      rulePass: "<strong>Seuil de réussite (SME) :</strong> 60.0 % = note 4.0 (sans arrondi).",
+      durationHeading: "Choisir la durée de l'examen",
+      dur120Title: "120 minutes",
+      dur120Desc: "Entraînement intensif (2.0 min/question)",
+      dur120Badge: "Standard",
+      dur150Title: "150 minutes",
+      dur150Desc: "Durée officielle SME.01202 (2.5 min/question)",
+      dur150Badge: "Officiel",
+      btnStartExam: "Démarrer l'examen",
+      btnExportPaperNoSol: "Sujet d'examen sans solutions (.md)",
+      btnSubmitExam: "Rendre l'examen",
+      tpBadge: "Pertinent TP",
+      btnFlag: "Marquée",
+      btnConfSicher: "Sûr",
+      btnConfGeraten: "Au hasard",
+      zoomHint: "Toucher pour agrandir",
+      btnPrev: "\u2190 Précédent",
+      btnNext: "Suivant \u2192",
+      btnNextSubmit: "Vers la remise \u2192",
+      navTitle: "Questions 1–60",
+      legAnswered: "Répondu",
+      legOpen: "Ouvert",
+      legPartial: "Partiel (K\u2019)",
+      legFlagged: "Marquée",
+      revKickerLeft: "SME.01202 Évaluation",
+      revKickerRight: "Barème officiel UNIFR (sans arrondi)",
+      revTitle: "Résultat d'examen & analyse détaillée",
+      incSkipped: "incl. ignorées",
+      btnExportPaper: "Sujet d'examen (.md)",
+      btnExportKey: "Corrigé détaillé (.md)",
+      btnNewAttempt: "Nouvel examen",
+      gradeLabel: "Note SME",
+      kpiHeading: "Indicateurs clés",
+      kpiTotalPoints: "Score total",
+      kpiPercent: "Pourcentage (exact)",
+      kpiTime: "Temps écoulé",
+      kpiAvgTime: "Temps moy. / question",
+      kpiSicherFalsch: "Sûr mais faux",
+      kpiTypeSplit: "Type A / Type K\u2019",
+      revByModule: "Résultat par module",
+      revScaleHeading: "Barème officiel SME",
+      thThreshold: "Seuil",
+      filterAll: "Toutes (60)",
+      filterWrong: "Fausses / Partiels",
+      filterFlagged: "Marquées",
+      filterSlowest: "Plus lentes",
+      filterSicherFalsch: "Sûr mais faux",
+      allModules: "Tous les modules",
+      submitModalTitle: "Rendre l'examen maintenant ?",
+      submitModalDesc: "Après la remise, vos réponses seront corrigées et les solutions ainsi que les références seront débloquées.",
+      statAnswered: "Répondues",
+      statUnanswered: "Sans réponse / Part.",
+      statFlagged: "Marquées",
+      statRemaining: "Temps restant",
+      btnCancelSubmit: "Continuer l'examen",
+      btnConfirmSubmit: "Rendre définitivement",
+      lbHint: "Pincer pour zoomer ou double-toucher \u00b7 Glisser pour déplacer \u00b7 Échap pour fermer",
+      qWord: "Question",
+      answeredWord: "répondues",
+      pkPrefix: "EB 1 · Question ",
+      typeALabel: "Type A (1 sur 5)",
+      typeKLabel: "Type K' (4× Vrai/Faux)",
+      typeAShort: "Type A",
+      typeKShort: "Type K'",
+      kprimeNote: "Évaluez chacune des quatre affirmations indépendamment comme Vraie ou Fausse :",
+      trueWord: "Vrai",
+      falseWord: "Faux",
+      passedWord: "Réussi",
+      failedWord: "Échoué",
+      pointsWord: "points",
+      pktShort: "pts",
+      timePrefix: "Temps : ",
+      explanationTitle: "Explication",
+      sourcePrefix: "Source :",
+      correctTag: " \u2713 (Correct)",
+      userWrongTag: " \u2717 (Votre choix)",
+      userRightTag: " \u2713 (Votre choix · Correct)",
+      noAnswerSelected: "Aucune réponse sélectionnée.",
+      thStatement: "Affirmation",
+      thYourChoice: "Votre choix",
+      thSolution: "Solution",
+      thStatus: "Statut",
+      imgAltDefault: "Illustration d'examen",
+      diagDefault: "Schéma",
+      imgPrefix: "Figure question ",
+      diagPrefix: "Schéma question ",
+      noMistakesExport: "Aucune erreur à exporter",
+      copyRemNotePrefix: "Copier les erreurs pour RemNote",
+      copiedWord: "Copié !",
+      confirmNewAttempt: "Voulez-vous réinitialiser le résultat actuel et démarrer un nouvel examen ?",
+      runningExamPrefix: "Examen en cours : Question ",
+      remainingPrefix: " · Temps restant ",
+      gradeWord: "Note ",
+      mistakesWord: " erreurs",
+      attemptSavedOne: " tentative enregistrée",
+      attemptSavedMany: " tentatives enregistrées",
+      bestGradePrefix: " · Meilleure note : ",
+      firstAttempt: "Première tentative",
+      vsLastAttempt: " % vs dernière tentative",
+      attemptLabel: "Tentative "
+    }
+  };
   var DURATION_PRESETS = {
     defaultMinutes: 120,
     officialMinutes: 150,
@@ -540,7 +826,22 @@
     return;
   }
 
-  var EXAM_DATA = global.SME01202_EXAM_1;
+  var currentLang = "de";
+
+  function t(key) {
+    var dict = I18N[currentLang] || I18N.de;
+    return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (I18N.de[key] || key);
+  }
+
+  function getExamData(lang) {
+    var l = lang || currentLang;
+    if (l === "fr" && global.SME01202_EXAM_1_FR && Array.isArray(global.SME01202_EXAM_1_FR.questions)) {
+      return global.SME01202_EXAM_1_FR;
+    }
+    return global.SME01202_EXAM_1;
+  }
+
+  var EXAM_DATA = getExamData("de");
   if (!EXAM_DATA || !Array.isArray(EXAM_DATA.questions)) {
     alert("Fehler: data/exam_1.js konnte nicht geladen werden.");
     return;
@@ -770,8 +1071,8 @@
     var hStats = computeHistoryStats(history);
     els.historySubtitle.textContent =
       hStats.count +
-      (hStats.count === 1 ? " Versuch gespeichert" : " Versuche gespeichert") +
-      " · Beste Note: " +
+      (hStats.count === 1 ? t("attemptSavedOne") : t("attemptSavedMany")) +
+      t("bestGradePrefix") +
       hStats.bestGrade.toFixed(1) +
       " (" +
       hStats.bestPercent.toFixed(1) +
@@ -779,15 +1080,15 @@
 
     els.historyTrendPill.classList.remove("up", "down");
     if (hStats.deltaPercent === null) {
-      els.historyTrendPill.textContent = "Erster Versuch";
+      els.historyTrendPill.textContent = t("firstAttempt");
     } else if (hStats.deltaPercent > 0.05) {
       els.historyTrendPill.classList.add("up");
-      els.historyTrendPill.textContent = "↗ +" + hStats.deltaPercent.toFixed(1) + " % vs. letzter Versuch";
+      els.historyTrendPill.textContent = "↗ +" + hStats.deltaPercent.toFixed(1) + t("vsLastAttempt");
     } else if (hStats.deltaPercent < -0.05) {
       els.historyTrendPill.classList.add("down");
-      els.historyTrendPill.textContent = "↘ " + hStats.deltaPercent.toFixed(1) + " % vs. letzter Versuch";
+      els.historyTrendPill.textContent = "↘ " + hStats.deltaPercent.toFixed(1) + t("vsLastAttempt");
     } else {
-      els.historyTrendPill.textContent = "→ ±0.0 % vs. letzter Versuch";
+      els.historyTrendPill.textContent = "→ ±0.0" + t("vsLastAttempt");
     }
 
     var recentForBars = history.slice(-8);
@@ -909,15 +1210,17 @@
     if (saved && saved.phase === "exam") {
       var answeredCnt = countAnswered(saved.answers || {});
       var label =
-        "Laufende Prüfung: Frage " +
+        t("runningExamPrefix") +
         ((saved.currentIndex || 0) + 1) +
-        "/60 · Restzeit " +
+        "/60" +
+        t("remainingPrefix") +
         formatCountdown(saved.remainingSeconds || 0) +
         " · " +
         answeredCnt +
-        " beantwortet";
+        " " +
+        t("answeredWord");
       els.resumeSummary.textContent = label;
-      els.btnResume.textContent = "Prüfung fortsetzen";
+      els.btnResume.textContent = t("btnResume");
       els.resumeBanner.classList.remove("hidden");
     } else {
       els.resumeBanner.classList.add("hidden");
@@ -934,19 +1237,19 @@
       var lastMistakes = getRemNoteMistakeItems(lastStats, { includeSkipped: false }).length;
       var ts = formatSavedTimestamp(lastResult.submittedAtIso);
       var summaryParts = [
-        "Note " + lastStats.grade.toFixed(1),
-        lastStats.totalScore.toFixed(1) + "/" + lastStats.maxPoints + " Pkt. (" + lastStats.exactPercent.toFixed(2) + " %)",
-        lastMistakes + " Fehler"
+        t("gradeWord") + lastStats.grade.toFixed(1),
+        lastStats.totalScore.toFixed(1) + "/" + lastStats.maxPoints + " " + t("pktShort") + " (" + lastStats.exactPercent.toFixed(2) + " %)",
+        lastMistakes + t("mistakesWord")
       ];
       if (ts) summaryParts.push(ts);
       els.lastResultSummary.textContent = summaryParts.join(" · ");
       if (els.btnCopyLastRemNote) {
         if (lastMistakes === 0) {
           els.btnCopyLastRemNote.disabled = true;
-          els.btnCopyLastRemNote.textContent = "Keine Fehler zum Exportieren";
+          els.btnCopyLastRemNote.textContent = t("noMistakesExport");
         } else {
           els.btnCopyLastRemNote.disabled = false;
-          els.btnCopyLastRemNote.textContent = "Fehler für RemNote kopieren (" + lastMistakes + ")";
+          els.btnCopyLastRemNote.textContent = t("copyRemNotePrefix") + " (" + lastMistakes + ")";
         }
       }
       if (els.lastResultCopyFeedback) {
@@ -1099,8 +1402,8 @@
 
   function updateTopBar() {
     var total = EXAM_DATA.questions.length;
-    els.examProgressText.textContent = "Frage " + (state.currentIndex + 1) + " / " + total;
-    els.examAnsweredText.textContent = countAnswered(state.answers) + " / " + total + " beantwortet";
+    els.examProgressText.textContent = t("qWord") + " " + (state.currentIndex + 1) + " / " + total;
+    els.examAnsweredText.textContent = countAnswered(state.answers) + " / " + total + " " + t("answeredWord");
     updateTimerUI();
   }
 
@@ -1125,8 +1428,8 @@
     var isFlagged = Boolean(state.flagged[q.id]);
     var conf = state.confidence[q.id] || null;
 
-    els.qNumBadge.textContent = "PK 1 · Frage " + (state.currentIndex + 1);
-    els.qTypeBadge.textContent = q.type === "A" ? "Typ A (1 aus 5)" : "Typ K' (4× Wahr/Falsch)";
+    els.qNumBadge.textContent = t("pkPrefix") + (state.currentIndex + 1);
+    els.qTypeBadge.textContent = q.type === "A" ? t("typeALabel") : t("typeKLabel");
     els.qModuleBadge.textContent = q.module;
     els.qTpBadge.classList.toggle("hidden", !q.tp_integrated);
 
@@ -1148,14 +1451,14 @@
         els.qSvgWrap.innerHTML = "";
         els.qSvgWrap.classList.add("hidden");
       }
-      els.qImageCaption.textContent = q.image_caption || "Prüfungsabbildung";
+      els.qImageCaption.textContent = q.image_caption || t("imgAltDefault");
       els.qFigure.classList.remove("hidden");
     } else if (q.svg && els.qSvgWrap) {
       els.qImage.removeAttribute("src");
       els.qImage.classList.add("hidden");
       els.qSvgWrap.innerHTML = q.svg;
       els.qSvgWrap.classList.remove("hidden");
-      els.qImageCaption.textContent = q.image_caption || "Diagramm";
+      els.qImageCaption.textContent = q.image_caption || t("diagDefault");
       els.qFigure.classList.remove("hidden");
     } else {
       els.qFigure.classList.add("hidden");
@@ -1175,9 +1478,9 @@
 
     els.btnPrev.disabled = state.currentIndex === 0;
     if (state.currentIndex === EXAM_DATA.questions.length - 1) {
-      els.btnNext.textContent = "Zur Abgabe →";
+      els.btnNext.textContent = t("btnNextSubmit");
     } else {
-      els.btnNext.textContent = "Weiter →";
+      els.btnNext.textContent = t("btnNext");
     }
   }
 
@@ -1218,7 +1521,7 @@
 
     var note = document.createElement("p");
     note.className = "kprime-note";
-    note.textContent = "Beurteilen Sie jede der vier Aussagen unabhängig als Wahr oder Falsch:";
+    note.textContent = t("kprimeNote");
     wrap.appendChild(note);
 
     var list = document.createElement("div");
@@ -1244,7 +1547,7 @@
       var btnTrue = document.createElement("button");
       btnTrue.type = "button";
       btnTrue.className = "tf-btn" + (val === true ? " selected-true" : "");
-      btnTrue.textContent = "Wahr";
+      btnTrue.textContent = t("trueWord");
       btnTrue.setAttribute("aria-pressed", val === true ? "true" : "false");
       btnTrue.addEventListener("click", function () {
         if (!state.answers[q.id] || typeof state.answers[q.id] !== "object") {
@@ -1260,7 +1563,7 @@
       var btnFalse = document.createElement("button");
       btnFalse.type = "button";
       btnFalse.className = "tf-btn" + (val === false ? " selected-false" : "");
-      btnFalse.textContent = "Falsch";
+      btnFalse.textContent = t("falseWord");
       btnFalse.setAttribute("aria-pressed", val === false ? "true" : "false");
       btnFalse.addEventListener("click", function () {
         if (!state.answers[q.id] || typeof state.answers[q.id] !== "object") {
@@ -1367,7 +1670,7 @@
     els.revGrade.classList.toggle("pass", stats.passed);
     els.revGrade.classList.toggle("fail", !stats.passed);
 
-    els.revPassPill.textContent = stats.passed ? "Bestanden" : "Nicht bestanden";
+    els.revPassPill.textContent = stats.passed ? t("passedWord") : t("failedWord");
     els.revPassPill.classList.toggle("pass", stats.passed);
     els.revPassPill.classList.toggle("fail", !stats.passed);
 
@@ -1375,7 +1678,9 @@
       stats.totalScore.toFixed(1) +
       " / " +
       stats.maxPoints.toFixed(1) +
-      " Punkte (" +
+      " " +
+      t("pointsWord") +
+      " (" +
       stats.exactPercent.toFixed(2) +
       " %)";
 
@@ -1439,7 +1744,7 @@
     els.revScaleBody.innerHTML = rows.join("");
 
     // Module dropdown
-    var modOpts = ['<option value="ALL">Alle Module</option>'].concat(
+    var modOpts = ['<option value="ALL">' + escapeHtml(t("allModules")) + "</option>"].concat(
       EXAM_DATA.meta.modules.map(function (m) {
         return (
           '<option value="' +
@@ -1466,10 +1771,10 @@
         var mistakesCount = getRemNoteMistakeItems(stats, { includeSkipped: includeSkipped }).length;
         if (mistakesCount === 0) {
           els.btnCopyRemNote.disabled = true;
-          els.btnCopyRemNote.textContent = "Keine Fehler zum Exportieren";
+          els.btnCopyRemNote.textContent = t("noMistakesExport");
         } else {
           els.btnCopyRemNote.disabled = false;
-          els.btnCopyRemNote.textContent = "Fehler für RemNote kopieren (" + mistakesCount + ")";
+          els.btnCopyRemNote.textContent = t("copyRemNotePrefix") + " (" + mistakesCount + ")";
         }
       }
     }
@@ -1530,24 +1835,28 @@
       var chipCls = it.score === 1.0 ? "full" : it.score === 0.5 ? "half" : "zero";
       var confBadge = it.confidence
         ? '<span class="tag-pill">' +
-          (it.confidence === "sicher" ? "Sicher" : "Geraten") +
+          (it.confidence === "sicher" ? t("btnConfSicher") : t("btnConfGeraten")) +
           "</span>"
         : "";
       var flagBadge = it.flagged
-        ? '<span class="tag-pill" style="background:var(--amber-soft);color:var(--amber);border-color:var(--amber-border);">&#9873; Markiert</span>'
+        ? '<span class="tag-pill" style="background:var(--amber-soft);color:var(--amber);border-color:var(--amber-border);">&#9873; ' +
+          escapeHtml(t("btnFlag")) +
+          "</span>"
         : "";
       var tpBadge = q.tp_integrated
-        ? '<span class="tag-pill tp-badge">TP-Relevant</span>'
+        ? '<span class="tag-pill tp-badge">' + escapeHtml(t("tpBadge")) + "</span>"
         : "";
 
       var headHtml =
         '<div class="review-item-head">' +
         '<div class="meta-badges">' +
-        '<span class="q-num-badge tabular">Frage ' +
+        '<span class="q-num-badge tabular">' +
+        escapeHtml(t("qWord")) +
+        " " +
         q.id +
         "</span>" +
         '<span class="tag-pill type-badge">' +
-        (q.type === "A" ? "Typ A" : "Typ K'") +
+        (q.type === "A" ? t("typeAShort") : t("typeKShort")) +
         "</span>" +
         '<span class="tag-pill">' +
         escapeHtml(q.module) +
@@ -1557,14 +1866,17 @@
         confBadge +
         "</div>" +
         '<div class="meta-badges">' +
-        '<span class="tag-pill tabular">Zeit: ' +
+        '<span class="tag-pill tabular">' +
+        escapeHtml(t("timePrefix")) +
         formatDurationVerbose(it.timeSec) +
         "</span>" +
         '<span class="score-chip ' +
         chipCls +
         '">' +
         it.score.toFixed(1) +
-        " / 1.0 Pkt.</span>" +
+        " / 1.0 " +
+        escapeHtml(t("pktShort")) +
+        "</span>" +
         "</div></div>";
 
       var bodyHtml = '<p class="question-stem" style="margin-bottom:12px;">' + escapeHtml(q.stem) + "</p>";
@@ -1575,30 +1887,34 @@
           '<button type="button" class="figure-btn rev-zoom-btn" data-src="' +
           escapeHtml(q.image) +
           '" data-cap="' +
-          escapeHtml(q.image_caption || "Abbildung Frage " + q.id) +
+          escapeHtml(q.image_caption || t("imgPrefix") + q.id) +
           '">' +
           '<img src="' +
           escapeHtml(q.image) +
-          '" alt="Abbildung Frage ' +
-          q.id +
+          '" alt="' +
+          escapeHtml(t("imgPrefix") + q.id) +
           '"></button>' +
           '<figcaption class="figure-caption-bar"><span>' +
           escapeHtml(q.image_caption || "") +
-          '</span><span class="zoom-hint">Tippen zum Vergrössern</span></figcaption></figure>';
+          '</span><span class="zoom-hint">' +
+          escapeHtml(t("zoomHint")) +
+          "</span></figcaption></figure>";
       } else if (q.svg) {
         bodyHtml +=
           '<figure class="question-figure" style="margin-bottom:14px;">' +
           '<button type="button" class="figure-btn rev-zoom-btn" data-qid="' +
           q.id +
           '" data-cap="' +
-          escapeHtml(q.image_caption || "Diagramm Frage " + q.id) +
+          escapeHtml(q.image_caption || t("diagPrefix") + q.id) +
           '">' +
           '<div class="svg-wrap">' +
           q.svg +
           "</div></button>" +
           '<figcaption class="figure-caption-bar"><span>' +
           escapeHtml(q.image_caption || "") +
-          '</span><span class="zoom-hint">Tippen zum Vergrössern</span></figcaption></figure>';
+          '</span><span class="zoom-hint">' +
+          escapeHtml(t("zoomHint")) +
+          "</span></figcaption></figure>";
       }
 
       if (q.type === "A") {
@@ -1610,13 +1926,13 @@
             var marker = "";
             if (isRight) {
               cls += " is-right";
-              marker = " ✓ (Korrekt)";
+              marker = t("correctTag");
             } else if (isUser && !isRight) {
               cls += " is-user-wrong";
-              marker = " ✗ (Ihre Wahl)";
+              marker = t("userWrongTag");
             }
             if (isUser && isRight) {
-              marker = " ✓ (Ihre Wahl · Korrekt)";
+              marker = t("userRightTag");
             }
             return (
               '<div class="' +
@@ -1632,17 +1948,27 @@
           .join("");
         if (!it.answer) {
           bodyHtml +=
-            '<div style="color:var(--crimson);font-size:0.86rem;font-weight:600;margin-top:4px;">Keine Antwort ausgewählt.</div>';
+            '<div style="color:var(--crimson);font-size:0.86rem;font-weight:600;margin-top:4px;">' +
+            escapeHtml(t("noAnswerSelected")) +
+            "</div>";
         }
       } else {
         var ansMap = it.answer && typeof it.answer === "object" ? it.answer : {};
         bodyHtml +=
-          '<table class="review-answers-table"><thead><tr><th>Aussage</th><th>Ihre Wahl</th><th>Lösung</th><th>Status</th></tr></thead><tbody>' +
+          '<table class="review-answers-table"><thead><tr><th>' +
+          escapeHtml(t("thStatement")) +
+          "</th><th>" +
+          escapeHtml(t("thYourChoice")) +
+          "</th><th>" +
+          escapeHtml(t("thSolution")) +
+          "</th><th>" +
+          escapeHtml(t("thStatus")) +
+          "</th></tr></thead><tbody>" +
           q.statements
             .map(function (st) {
               var u = ansMap[st.key];
-              var uLabel = u === true ? "Wahr" : u === false ? "Falsch" : "—";
-              var cLabel = st.correct ? "Wahr" : "Falsch";
+              var uLabel = u === true ? t("trueWord") : u === false ? t("falseWord") : "—";
+              var cLabel = st.correct ? t("trueWord") : t("falseWord");
               var ok = typeof u === "boolean" && u === st.correct;
               return (
                 "<tr><td><strong>" +
@@ -1665,10 +1991,14 @@
       }
 
       bodyHtml +=
-        '<div class="explanation-box"><strong>Erklärung</strong>' +
+        '<div class="explanation-box"><strong>' +
+        escapeHtml(t("explanationTitle")) +
+        "</strong>" +
         escapeHtml(q.explanation) +
         "</div>" +
-        '<div class="source-badge"><span>&#128214; Quelle:</span><span>' +
+        '<div class="source-badge"><span>&#128214; ' +
+        escapeHtml(t("sourcePrefix")) +
+        "</span><span>" +
         escapeHtml(q.source_ref) +
         "</span></div>";
 
@@ -1882,7 +2212,7 @@
         navigator.clipboard
           .writeText(md)
           .then(function () {
-            showLastFeedback("Kopiert!", false);
+            showLastFeedback(t("copiedWord"), false);
           })
           .catch(function () {
             showLastFeedback("Kopieren fehlgeschlagen", true);
@@ -1980,10 +2310,10 @@
       if (els.btnCopyRemNote) {
         if (mistakesCount === 0) {
           els.btnCopyRemNote.disabled = true;
-          els.btnCopyRemNote.textContent = "Keine Fehler zum Exportieren";
+          els.btnCopyRemNote.textContent = t("noMistakesExport");
         } else {
           els.btnCopyRemNote.disabled = false;
-          els.btnCopyRemNote.textContent = "Fehler für RemNote kopieren (" + mistakesCount + ")";
+          els.btnCopyRemNote.textContent = t("copyRemNotePrefix") + " (" + mistakesCount + ")";
         }
       }
     });
@@ -2012,7 +2342,7 @@
         navigator.clipboard
           .writeText(md)
           .then(function () {
-            showRemNoteFeedback("Kopiert!", false);
+            showRemNoteFeedback(t("copiedWord"), false);
           })
           .catch(function () {
             showRemNoteFeedback("Kopieren fehlgeschlagen", true);
@@ -2042,7 +2372,7 @@
   }
 
   els.btnNewAttempt.addEventListener("click", function () {
-    if (confirm("Möchten Sie das aktuelle Ergebnis zurücksetzen und eine neue Prüfung starten?")) {
+    if (confirm(t("confirmNewAttempt"))) {
       clearSavedState();
       showView("start");
       renderStartScreen();
@@ -2077,7 +2407,7 @@
       showView("start");
       renderStartScreen();
     } else {
-      if (els.pinError) els.pinError.textContent = "Falscher PIN";
+      if (els.pinError) els.pinError.textContent = t("pinWrong");
       if (els.pinInput) {
         els.pinInput.value = "";
         els.pinInput.classList.remove("pin-shake");
@@ -2120,7 +2450,58 @@
     });
   }
 
+  function getSavedLang() {
+    try {
+      var l = localStorage.getItem(LANG_STORAGE_KEY);
+      return l === "fr" ? "fr" : "de";
+    } catch (_) {
+      return "de";
+    }
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = currentLang;
+    document.title = t("pageTitle");
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      el.innerHTML = t(el.getAttribute("data-i18n-html"));
+    });
+    document.querySelectorAll(".lang-btn").forEach(function (btn) {
+      var isAct = btn.getAttribute("data-lang") === currentLang;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+    });
+  }
+
+  function setLanguage(lang, opts) {
+    currentLang = lang === "fr" ? "fr" : "de";
+    EXAM_DATA = getExamData(currentLang);
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+    } catch (_) {}
+    applyI18n();
+    if (opts && opts.skipRender) return;
+    if (state.phase === "start") {
+      renderStartScreen();
+    } else if (state.phase === "exam") {
+      renderExamQuestion();
+      renderNavigatorGrid();
+      updateTopBar();
+    } else if (state.phase === "review") {
+      renderReviewScreen();
+    }
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setLanguage(btn.getAttribute("data-lang"));
+    });
+  });
+
   // Boot
+  setLanguage(getSavedLang(), { skipRender: true });
   if (isPinUnlocked()) {
     showView("start");
     renderStartScreen();
