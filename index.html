@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Probeklausur 1 — SME.01202 (UNIFR BMS 1)</title>
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
   <!-- ===================================================================
@@ -52,6 +52,25 @@
        =================================================================== -->
   <section id="view-start" class="view hidden">
     <main class="start-shell">
+      <nav class="exam-switcher" aria-label="Probeklausur auswählen">
+        <a href="./index.html" class="exam-switch-card active" aria-current="page">
+          <div class="exam-switch-top">
+            <span class="exam-switch-badge">Aktiv</span>
+            <span class="exam-switch-meta">60 Fragen · 120/150 Min</span>
+          </div>
+          <div class="exam-switch-title">Probeklausur 1</div>
+          <div class="exam-switch-sub">Systeme Ia · Histologie/EM-Bilder &amp; SVG-Diagramme</div>
+        </a>
+        <a href="./pk2/index.html" class="exam-switch-card">
+          <div class="exam-switch-top">
+            <span class="exam-switch-badge secondary">Wechseln</span>
+            <span class="exam-switch-meta">50 Fragen · 0 Überschneidungen</span>
+          </div>
+          <div class="exam-switch-title">Probeklausur 2</div>
+          <div class="exam-switch-sub">Altklausur-Kalibrierung · Sofort-Stopp, Pause &amp; Fehlerarten</div>
+        </a>
+      </nav>
+
       <div class="editorial-kicker">
         <span>Universität Freiburg (UNIFR)</span>
         <span class="kicker-dot" aria-hidden="true"></span>
@@ -87,6 +106,33 @@
           <span id="last-result-copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
         </div>
       </div>
+
+      <section id="history-card" class="card history-card hidden" aria-label="Verlauf und Fortschritt">
+        <div class="history-header">
+          <div>
+            <h2 class="section-heading" style="margin-bottom:2px;">Verlauf &amp; Fortschritt (Probeklausur 1)</h2>
+            <p id="history-subtitle" class="history-subtitle"></p>
+          </div>
+          <div id="history-trend-pill" class="history-trend-pill"></div>
+        </div>
+        <div id="history-bars" class="history-bars" aria-label="Prozentverlauf der letzten Versuche"></div>
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Versuch</th>
+                <th>Datum</th>
+                <th>Punkte</th>
+                <th>Prozent</th>
+                <th>Note</th>
+                <th>Fehler</th>
+                <th>Trend</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body"></tbody>
+          </table>
+        </div>
+      </section>
 
       <div class="start-grid">
         <div class="card">
@@ -371,7 +417,7 @@
     <div class="lightbox-hint">Pinch-to-Zoom oder Doppeltippen zum Vergrössern &middot; Ziehen zum Verschieben &middot; Esc zum Schliessen</div>
   </div>
 
-  <script src="./data/exam_1.js?v=5"></script>
-  <script src="./app.js?v=5"></script>
+  <script src="./data/exam_1.js?v=6"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>

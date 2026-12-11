@@ -7,6 +7,7 @@
 
   var STORAGE_KEY = "sme01202_exam1_v1";
   var LAST_RESULT_KEY = "sme01202_exam1_last_result_v1";
+  var HISTORY_KEY = "sme01202_exam1_history_v1";
   var PIN_CODE = "2027";
   var PIN_SESSION_KEY = "sme01202_pin_unlocked_v1";
   var DURATION_PRESETS = {
@@ -408,6 +409,56 @@
     };
   }
 
+  function buildHistoryEntry(examData, currentState) {
+    var stats = computeExamStats(examData, currentState);
+    var answeredCount = 0;
+    for (var i = 0; i < stats.perQuestion.length; i++) {
+      if (isQuestionAttempted(stats.perQuestion[i].question, stats.perQuestion[i].answer)) {
+        answeredCount++;
+      }
+    }
+    return {
+      submittedAtIso: currentState.submittedAtIso || new Date().toISOString(),
+      grade: stats.grade,
+      passed: stats.passed,
+      totalScore: stats.totalScore,
+      maxPoints: stats.maxPoints,
+      exactPercent: stats.exactPercent,
+      mistakeCount: getRemNoteMistakeItems(stats, { includeSkipped: false }).length,
+      answeredCount: answeredCount
+    };
+  }
+
+  function computeHistoryStats(entries) {
+    var list = Array.isArray(entries) ? entries : [];
+    if (list.length === 0) {
+      return {
+        count: 0,
+        bestPercent: 0,
+        bestGrade: 1.0,
+        latestPercent: 0,
+        deltaPercent: null,
+        deltaGrade: null
+      };
+    }
+    var bestPercent = list[0].exactPercent || 0;
+    var bestGrade = list[0].grade || 1.0;
+    for (var i = 1; i < list.length; i++) {
+      if ((list[i].exactPercent || 0) > bestPercent) bestPercent = list[i].exactPercent || 0;
+      if ((list[i].grade || 1.0) > bestGrade) bestGrade = list[i].grade || 1.0;
+    }
+    var latest = list[list.length - 1];
+    var prev = list.length >= 2 ? list[list.length - 2] : null;
+    return {
+      count: list.length,
+      bestPercent: bestPercent,
+      bestGrade: bestGrade,
+      latestPercent: latest.exactPercent || 0,
+      deltaPercent: prev ? (latest.exactPercent || 0) - (prev.exactPercent || 0) : null,
+      deltaGrade: prev ? (latest.grade || 1.0) - (prev.grade || 1.0) : null
+    };
+  }
+
   function formatSavedTimestamp(isoStr) {
     if (!isoStr) return "";
     try {
@@ -463,6 +514,7 @@
       module.exports = {
         STORAGE_KEY: STORAGE_KEY,
         LAST_RESULT_KEY: LAST_RESULT_KEY,
+        HISTORY_KEY: HISTORY_KEY,
         PIN_SESSION_KEY: PIN_SESSION_KEY,
         verifyPin: verifyPin,
         DURATION_PRESETS: DURATION_PRESETS,
@@ -480,7 +532,9 @@
         normalizeRemNoteText: normalizeRemNoteText,
         getRemNoteMistakeItems: getRemNoteMistakeItems,
         buildRemNoteMistakesMarkdown: buildRemNoteMistakesMarkdown,
-        buildLastResultSnapshot: buildLastResultSnapshot
+        buildLastResultSnapshot: buildLastResultSnapshot,
+        buildHistoryEntry: buildHistoryEntry,
+        computeHistoryStats: computeHistoryStats
       };
     }
     return;
@@ -535,6 +589,11 @@
     btnOpenLastResult: document.getElementById("btn-open-last-result"),
     btnCopyLastRemNote: document.getElementById("btn-copy-last-remnote"),
     lastResultCopyFeedback: document.getElementById("last-result-copy-feedback"),
+    historyCard: document.getElementById("history-card"),
+    historySubtitle: document.getElementById("history-subtitle"),
+    historyTrendPill: document.getElementById("history-trend-pill"),
+    historyBars: document.getElementById("history-bars"),
+    historyTableBody: document.getElementById("history-table-body"),
     btnStartExam: document.getElementById("btn-start-exam"),
     btnStartExportPaper: document.getElementById("btn-start-export-paper"),
     durationCards: document.querySelectorAll(".duration-card"),
@@ -668,6 +727,142 @@
     }
   }
 
+  function loadAttemptHistory() {
+    try {
+      var raw = localStorage.getItem(HISTORY_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+      var last = loadLastResult();
+      if (last && last.answers) {
+        return [buildHistoryEntry(EXAM_DATA, last)];
+      }
+      return [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function appendAttemptHistory() {
+    try {
+      var history = loadAttemptHistory();
+      var entry = buildHistoryEntry(EXAM_DATA, state);
+      if (history.length > 0 && history[history.length - 1].submittedAtIso === entry.submittedAtIso) {
+        history[history.length - 1] = entry;
+      } else {
+        history.push(entry);
+      }
+      if (history.length > 20) {
+        history = history.slice(history.length - 20);
+      }
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+    } catch (e) {}
+  }
+
+  function renderAttemptHistory() {
+    if (!els.historyCard) return;
+    var history = loadAttemptHistory();
+    if (history.length === 0) {
+      els.historyCard.classList.add("hidden");
+      return;
+    }
+    var hStats = computeHistoryStats(history);
+    els.historySubtitle.textContent =
+      hStats.count +
+      (hStats.count === 1 ? " Versuch gespeichert" : " Versuche gespeichert") +
+      " · Beste Note: " +
+      hStats.bestGrade.toFixed(1) +
+      " (" +
+      hStats.bestPercent.toFixed(1) +
+      " %)";
+
+    els.historyTrendPill.classList.remove("up", "down");
+    if (hStats.deltaPercent === null) {
+      els.historyTrendPill.textContent = "Erster Versuch";
+    } else if (hStats.deltaPercent > 0.05) {
+      els.historyTrendPill.classList.add("up");
+      els.historyTrendPill.textContent = "↗ +" + hStats.deltaPercent.toFixed(1) + " % vs. letzter Versuch";
+    } else if (hStats.deltaPercent < -0.05) {
+      els.historyTrendPill.classList.add("down");
+      els.historyTrendPill.textContent = "↘ " + hStats.deltaPercent.toFixed(1) + " % vs. letzter Versuch";
+    } else {
+      els.historyTrendPill.textContent = "→ ±0.0 % vs. letzter Versuch";
+    }
+
+    var recentForBars = history.slice(-8);
+    var offset = history.length - recentForBars.length;
+    els.historyBars.innerHTML = recentForBars
+      .map(function (entry, idx) {
+        var pct = Math.max(0, Math.min(100, entry.exactPercent || 0));
+        var hPx = Math.max(4, Math.round((pct / 100) * 44));
+        var cls = entry.passed ? "pass" : "fail";
+        return (
+          '<div class="history-bar-col">' +
+          '<span class="history-bar-val tabular">' +
+          pct.toFixed(0) +
+          "%</span>" +
+          '<div class="history-bar-fill ' +
+          cls +
+          '" style="height:' +
+          hPx +
+          'px" title="Versuch ' +
+          (offset + idx + 1) +
+          ": " +
+          pct.toFixed(1) +
+          '% (Note ' +
+          (entry.grade || 1.0).toFixed(1) +
+          ')"></div>' +
+          '<span class="history-bar-lbl">#' +
+          (offset + idx + 1) +
+          "</span></div>"
+        );
+      })
+      .join("");
+
+    var rows = [];
+    for (var i = history.length - 1; i >= Math.max(0, history.length - 8); i--) {
+      var cur = history[i];
+      var prev = i > 0 ? history[i - 1] : null;
+      var deltaHtml = '<span class="delta-flat">—</span>';
+      if (prev) {
+        var d = (cur.exactPercent || 0) - (prev.exactPercent || 0);
+        if (d > 0.05) deltaHtml = '<span class="delta-up">↗ +' + d.toFixed(1) + " %</span>";
+        else if (d < -0.05) deltaHtml = '<span class="delta-down">↘ ' + d.toFixed(1) + " %</span>";
+        else deltaHtml = '<span class="delta-flat">→ 0.0 %</span>';
+      }
+      rows.push(
+        "<tr>" +
+          '<td class="tabular">#' +
+          (i + 1) +
+          "</td>" +
+          "<td>" +
+          escapeHtml(formatSavedTimestamp(cur.submittedAtIso) || "—") +
+          "</td>" +
+          '<td class="tabular">' +
+          (cur.totalScore || 0).toFixed(1) +
+          " / " +
+          (cur.maxPoints || EXAM_DATA.questions.length) +
+          "</td>" +
+          '<td class="tabular">' +
+          (cur.exactPercent || 0).toFixed(1) +
+          " %</td>" +
+          '<td class="tabular"><strong>' +
+          (cur.grade || 1.0).toFixed(1) +
+          "</strong></td>" +
+          '<td class="tabular">' +
+          (cur.mistakeCount != null ? cur.mistakeCount : "—") +
+          "</td>" +
+          "<td>" +
+          deltaHtml +
+          "</td>" +
+          "</tr>"
+      );
+    }
+    els.historyTableBody.innerHTML = rows.join("");
+    els.historyCard.classList.remove("hidden");
+  }
+
   function isPinUnlocked() {
     try {
       return sessionStorage.getItem(PIN_SESSION_KEY) === "1";
@@ -762,6 +957,8 @@
     } else if (els.lastResultBanner) {
       els.lastResultBanner.classList.add("hidden");
     }
+
+    renderAttemptHistory();
   }
 
   function selectDuration(minutes) {
@@ -1156,6 +1353,7 @@
     state.submittedAtIso = new Date().toISOString();
     saveState();
     saveLastResult();
+    appendAttemptHistory();
     showView("review");
     renderReviewScreen();
   }
