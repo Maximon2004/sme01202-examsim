@@ -999,8 +999,8 @@
       lines.push("");
       lines.push(q.stem);
       lines.push("");
-      if (q.svg) {
-        lines.push("_[Diagramm: " + (q.image_caption || "Prüfungsdiagramm") + "]_");
+      if (q.image || q.svg) {
+        lines.push("_[Abbildung / Diagramm: " + (q.image_caption || "Prüfungsabbildung") + "]_");
         lines.push("");
       }
       if (q.type === "A" && Array.isArray(q.options)) {
@@ -1192,6 +1192,7 @@
     qStem: document.getElementById("q-stem"),
     qFigure: document.getElementById("q-figure"),
     btnOpenLightbox: document.getElementById("btn-open-lightbox"),
+    qImage: document.getElementById("q-image"),
     qSvgWrap: document.getElementById("q-svg-wrap"),
     qImageCaption: document.getElementById("q-image-caption"),
     qInteractionArea: document.getElementById("q-interaction-area"),
@@ -1779,14 +1780,38 @@
 
     els.qStem.textContent = q.stem;
 
-    if (q.svg && els.qFigure && els.qSvgWrap) {
+    if (q.image && els.qFigure && els.qImage) {
+      els.qImage.src = q.image;
+      els.qImage.alt = q.image_caption || "Abbildung #" + String(q.id).padStart(2, "0");
+      els.qImage.classList.remove("hidden");
+      if (els.qSvgWrap) {
+        els.qSvgWrap.innerHTML = "";
+        els.qSvgWrap.classList.add("hidden");
+      }
+      if (els.qImageCaption) {
+        els.qImageCaption.textContent = q.image_caption || "Abbildung #" + String(q.id).padStart(2, "0");
+      }
+      els.qFigure.classList.remove("hidden");
+    } else if (q.svg && els.qFigure && els.qSvgWrap) {
+      if (els.qImage) {
+        els.qImage.src = "";
+        els.qImage.classList.add("hidden");
+      }
       els.qSvgWrap.innerHTML = q.svg;
+      els.qSvgWrap.classList.remove("hidden");
       if (els.qImageCaption) {
         els.qImageCaption.textContent = q.image_caption || "Diagramm #" + String(q.id).padStart(2, "0");
       }
       els.qFigure.classList.remove("hidden");
-    } else if (els.qFigure && els.qSvgWrap) {
-      els.qSvgWrap.innerHTML = "";
+    } else if (els.qFigure) {
+      if (els.qImage) {
+        els.qImage.src = "";
+        els.qImage.classList.add("hidden");
+      }
+      if (els.qSvgWrap) {
+        els.qSvgWrap.innerHTML = "";
+        els.qSvgWrap.classList.add("hidden");
+      }
       els.qFigure.classList.add("hidden");
     }
 
@@ -2309,7 +2334,25 @@
         }
 
         var figHtml = "";
-        if (q.svg) {
+        if (q.image) {
+          figHtml =
+            '<figure class="question-figure" style="margin-bottom:14px;">' +
+            '<button type="button" class="figure-btn rev-zoom-btn" data-qid="' +
+            q.id +
+            '" data-cap="' +
+            escapeHtml(q.image_caption || "Abbildung #" + String(q.id).padStart(2, "0")) +
+            '">' +
+            '<img src="' +
+            escapeHtml(q.image) +
+            '" alt="' +
+            escapeHtml(q.image_caption || "Abbildung #" + String(q.id).padStart(2, "0")) +
+            '"></button>' +
+            '<figcaption class="figure-caption-bar"><span>' +
+            escapeHtml(q.image_caption || "") +
+            '</span><span class="zoom-hint">' +
+            escapeHtml(t("zoomHint")) +
+            "</span></figcaption></figure>";
+        } else if (q.svg) {
           figHtml =
             '<figure class="question-figure" style="margin-bottom:14px;">' +
             '<button type="button" class="figure-btn rev-zoom-btn" data-qid="' +
@@ -2384,7 +2427,9 @@
         var found = EXAM_DATA.questions.filter(function (qq) {
           return qq.id === qid;
         })[0];
-        if (found && found.svg) {
+        if (found && found.image) {
+          openLightbox(found.image, btn.getAttribute("data-cap") || found.image_caption || "Abbildung");
+        } else if (found && found.svg) {
           openLightbox(svgToDataUri(found.svg), btn.getAttribute("data-cap") || found.image_caption || "Diagramm");
         }
       });
@@ -2710,7 +2755,9 @@
   if (els.btnOpenLightbox) {
     els.btnOpenLightbox.addEventListener("click", function () {
       var q = EXAM_DATA.questions[state.currentIndex];
-      if (q && q.svg) {
+      if (q && q.image) {
+        openLightbox(q.image, q.image_caption || "Abbildung #" + String(q.id).padStart(2, "0"));
+      } else if (q && q.svg) {
         openLightbox(svgToDataUri(q.svg), q.image_caption || "Diagramm #" + String(q.id).padStart(2, "0"));
       }
     });
