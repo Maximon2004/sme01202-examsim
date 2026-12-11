@@ -634,6 +634,17 @@ button {
   align-items: center;
 }
 
+.copy-feedback {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--emerald, #1f7a4d);
+  min-height: 1em;
+}
+
+.copy-feedback.is-error {
+  color: var(--crimson, #b91c1c);
+}
+
 .figure-caption-bar {
   display: flex;
   flex-wrap: wrap;

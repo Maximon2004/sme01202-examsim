@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Probeklausur 1 — SME.01202 (UNIFR BMS 1)</title>
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
   <!-- ===================================================================
@@ -73,6 +73,18 @@
         <div class="resume-actions">
           <button id="btn-resume" type="button" class="btn btn-primary">Prüfung fortsetzen</button>
           <button id="btn-discard-saved" type="button" class="btn">Verwerfen</button>
+        </div>
+      </div>
+
+      <div id="last-result-banner" class="resume-banner hidden" role="status">
+        <div class="resume-banner-info">
+          <strong>Letztes Ergebnis gespeichert</strong>
+          <span id="last-result-summary">Auswertung vorhanden.</span>
+        </div>
+        <div class="resume-actions">
+          <button id="btn-open-last-result" type="button" class="btn btn-primary">Letztes Ergebnis öffnen</button>
+          <button id="btn-copy-last-remnote" type="button" class="btn">Fehler für RemNote kopieren</button>
+          <span id="last-result-copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
         </div>
       </div>
 
@@ -234,6 +246,8 @@
           <h1 class="start-title" style="margin-bottom:0;">Prüfungsergebnis &amp; Detailanalyse</h1>
         </div>
         <div class="review-actions">
+          <button id="btn-copy-remnote" type="button" class="btn">Fehler für RemNote kopieren</button>
+          <span id="remnote-copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
           <button id="btn-export-paper" type="button" class="btn">Prüfungsbogen (.md)</button>
           <button id="btn-export-key" type="button" class="btn">Lösungsschlüssel (.md)</button>
           <button id="btn-new-attempt" type="button" class="btn btn-primary">Neue Prüfung starten</button>
@@ -353,7 +367,7 @@
     <div class="lightbox-hint">Pinch-to-Zoom oder Doppeltippen zum Vergrössern &middot; Ziehen zum Verschieben &middot; Esc zum Schliessen</div>
   </div>
 
-  <script src="./data/exam_1.js?v=3"></script>
-  <script src="./app.js?v=3"></script>
+  <script src="./data/exam_1.js?v=4"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
   "use strict";
 
   var STORAGE_KEY = "sme01202_exam1_v1";
+  var LAST_RESULT_KEY = "sme01202_exam1_last_result_v1";
   var PIN_CODE = "2027";
   var PIN_SESSION_KEY = "sme01202_pin_unlocked_v1";
   var DURATION_PRESETS = {
@@ -268,6 +269,145 @@
     return lines.join("\n");
   }
 
+  function normalizeRemNoteText(str) {
+    return String(str == null ? "" : str)
+      .replace(/\r?\n+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function resolveOptionText(options, key) {
+    if (!Array.isArray(options)) return "";
+    for (var i = 0; i < options.length; i++) {
+      if (options[i] && options[i].key === key) {
+        return normalizeRemNoteText(options[i].text);
+      }
+    }
+    return "";
+  }
+
+  function formatRemNoteCorrectText(q) {
+    if (q.type === "A") {
+      var text = resolveOptionText(q.options, q.correct);
+      return text || normalizeRemNoteText(q.correct);
+    }
+    if (Array.isArray(q.statements)) {
+      return q.statements
+        .map(function (st) {
+          return st.key + ": " + normalizeRemNoteText(st.text) + " (" + (st.correct ? "Wahr" : "Falsch") + ")";
+        })
+        .join("; ");
+    }
+    return "";
+  }
+
+  function formatRemNoteUserText(q, answer) {
+    if (q.type === "A") {
+      if (typeof answer !== "string" || answer.length === 0) {
+        return "Keine Antwort (übersprungen)";
+      }
+      var text = resolveOptionText(q.options, answer);
+      return text || normalizeRemNoteText(answer);
+    }
+    if (Array.isArray(q.statements)) {
+      var hasAny = false;
+      if (answer && typeof answer === "object") {
+        for (var i = 0; i < q.statements.length; i++) {
+          if (typeof answer[q.statements[i].key] === "boolean") {
+            hasAny = true;
+            break;
+          }
+        }
+      }
+      if (!hasAny) {
+        return "Keine Antwort (übersprungen)";
+      }
+      return q.statements
+        .map(function (st) {
+          var val = typeof answer[st.key] === "boolean" ? (answer[st.key] ? "Wahr" : "Falsch") : "übersprungen";
+          return st.key + ": " + normalizeRemNoteText(st.text) + " (" + val + ")";
+        })
+        .join("; ");
+    }
+    return "Keine Antwort (übersprungen)";
+  }
+
+  function getRemNoteMistakeItems(stats) {
+    if (!stats || !Array.isArray(stats.perQuestion)) return [];
+    return stats.perQuestion.filter(function (item) {
+      return item.score < 1.0;
+    });
+  }
+
+  function buildRemNoteMistakesMarkdown(examData, stats) {
+    var mistakes = getRemNoteMistakeItems(stats);
+    if (mistakes.length === 0) return "";
+
+    var blocks = mistakes.map(function (item, i) {
+      var q = item.question;
+      var qNum = q.id != null ? q.id : i + 1;
+      var stem = normalizeRemNoteText(q.stem);
+      var correctText = formatRemNoteCorrectText(q);
+      var userText = formatRemNoteUserText(q, item.answer);
+      var explanation = normalizeRemNoteText(q.explanation);
+      var hasDiagram = Boolean(q.image || q.svg || q.diagram || q.chart);
+
+      var lines = [
+        "- **Frage " + qNum + ":** " + stem + " #MockExam-Fehler",
+        "  - **Korrekt:** " + correctText,
+        "  - *Deine Falle:* " + userText
+      ];
+      if (explanation) {
+        lines.push("  - *Erklärung:* " + explanation);
+      }
+      if (hasDiagram) {
+        lines.push("  - *Diagramm:* [Bild hier einfügen]");
+      }
+      return lines.join("\n");
+    });
+
+    return blocks.join("\n");
+  }
+
+  function buildLastResultSnapshot(examData, currentState) {
+    var stats = computeExamStats(examData, currentState);
+    return {
+      phase: "review",
+      durationMinutes: currentState.durationMinutes,
+      remainingSeconds: currentState.remainingSeconds,
+      answers: currentState.answers || {},
+      flagged: currentState.flagged || {},
+      confidence: currentState.confidence || {},
+      timeSpentSec: currentState.timeSpentSec || {},
+      submittedAtIso: currentState.submittedAtIso || new Date().toISOString(),
+      summary: {
+        grade: stats.grade,
+        passed: stats.passed,
+        totalScore: stats.totalScore,
+        maxPoints: stats.maxPoints,
+        exactPercent: stats.exactPercent,
+        mistakeCount: getRemNoteMistakeItems(stats).length
+      }
+    };
+  }
+
+  function formatSavedTimestamp(isoStr) {
+    if (!isoStr) return "";
+    try {
+      var d = new Date(isoStr);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleString("de-CH", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    } catch (e) {
+      return "";
+    }
+  }
+
   function triggerDownload(filename, content, mimeType) {
     if (typeof document === "undefined" || typeof Blob === "undefined") return;
     var blob = new Blob([content], { type: mimeType || "text/markdown;charset=utf-8" });
@@ -305,6 +445,7 @@
     if (typeof module !== "undefined" && module.exports) {
       module.exports = {
         STORAGE_KEY: STORAGE_KEY,
+        LAST_RESULT_KEY: LAST_RESULT_KEY,
         PIN_SESSION_KEY: PIN_SESSION_KEY,
         verifyPin: verifyPin,
         DURATION_PRESETS: DURATION_PRESETS,
@@ -318,7 +459,11 @@
         formatCountdown: formatCountdown,
         svgToDataUri: svgToDataUri,
         buildExamPaperMarkdown: buildExamPaperMarkdown,
-        buildAnswerKeyMarkdown: buildAnswerKeyMarkdown
+        buildAnswerKeyMarkdown: buildAnswerKeyMarkdown,
+        normalizeRemNoteText: normalizeRemNoteText,
+        getRemNoteMistakeItems: getRemNoteMistakeItems,
+        buildRemNoteMistakesMarkdown: buildRemNoteMistakesMarkdown,
+        buildLastResultSnapshot: buildLastResultSnapshot
       };
     }
     return;
@@ -368,6 +513,11 @@
     resumeSummary: document.getElementById("resume-summary"),
     btnResume: document.getElementById("btn-resume"),
     btnDiscardSaved: document.getElementById("btn-discard-saved"),
+    lastResultBanner: document.getElementById("last-result-banner"),
+    lastResultSummary: document.getElementById("last-result-summary"),
+    btnOpenLastResult: document.getElementById("btn-open-last-result"),
+    btnCopyLastRemNote: document.getElementById("btn-copy-last-remnote"),
+    lastResultCopyFeedback: document.getElementById("last-result-copy-feedback"),
     btnStartExam: document.getElementById("btn-start-exam"),
     btnStartExportPaper: document.getElementById("btn-start-export-paper"),
     durationCards: document.querySelectorAll(".duration-card"),
@@ -421,6 +571,8 @@
     revFilterPills: document.querySelectorAll(".filter-pill"),
     revModuleFilter: document.getElementById("rev-module-filter"),
     reviewList: document.getElementById("review-list"),
+    btnCopyRemNote: document.getElementById("btn-copy-remnote"),
+    remNoteCopyFeedback: document.getElementById("remnote-copy-feedback"),
     btnExportPaper: document.getElementById("btn-export-paper"),
     btnExportKey: document.getElementById("btn-export-key"),
     btnNewAttempt: document.getElementById("btn-new-attempt"),
@@ -473,6 +625,29 @@
     } catch (e) {}
   }
 
+  function saveLastResult() {
+    try {
+      var snapshot = buildLastResultSnapshot(EXAM_DATA, state);
+      localStorage.setItem(LAST_RESULT_KEY, JSON.stringify(snapshot));
+    } catch (e) {
+      // Ignore storage quota errors in restricted private browsing
+    }
+  }
+
+  function loadLastResult() {
+    try {
+      var raw = localStorage.getItem(LAST_RESULT_KEY);
+      if (raw) return JSON.parse(raw);
+      var legacy = loadSavedState();
+      if (legacy && legacy.phase === "review") {
+        return legacy;
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function isPinUnlocked() {
     try {
       return sessionStorage.getItem(PIN_SESSION_KEY) === "1";
@@ -516,24 +691,56 @@
     els.startTotalCount.textContent = String(EXAM_DATA.questions.length);
 
     var saved = loadSavedState();
-    if (saved && (saved.phase === "exam" || saved.phase === "review")) {
+    if (saved && saved.phase === "exam") {
       var answeredCnt = countAnswered(saved.answers || {});
       var label =
-        saved.phase === "review"
-          ? "Abgeschlossene Prüfung vorhanden (" + answeredCnt + "/60 beantwortet)"
-          : "Laufende Prüfung: Frage " +
-            ((saved.currentIndex || 0) + 1) +
-            "/60 · Restzeit " +
-            formatCountdown(saved.remainingSeconds || 0) +
-            " · " +
-            answeredCnt +
-            " beantwortet";
+        "Laufende Prüfung: Frage " +
+        ((saved.currentIndex || 0) + 1) +
+        "/60 · Restzeit " +
+        formatCountdown(saved.remainingSeconds || 0) +
+        " · " +
+        answeredCnt +
+        " beantwortet";
       els.resumeSummary.textContent = label;
-      els.btnResume.textContent =
-        saved.phase === "review" ? "Auswertung anzeigen" : "Prüfung fortsetzen";
+      els.btnResume.textContent = "Prüfung fortsetzen";
       els.resumeBanner.classList.remove("hidden");
     } else {
       els.resumeBanner.classList.add("hidden");
+    }
+
+    var lastResult = loadLastResult();
+    if (els.lastResultBanner && lastResult && lastResult.answers) {
+      var lastStats = computeExamStats(EXAM_DATA, {
+        answers: lastResult.answers || {},
+        timeSpentSec: lastResult.timeSpentSec || {},
+        confidence: lastResult.confidence || {},
+        flagged: lastResult.flagged || {}
+      });
+      var lastMistakes = getRemNoteMistakeItems(lastStats).length;
+      var ts = formatSavedTimestamp(lastResult.submittedAtIso);
+      var summaryParts = [
+        "Note " + lastStats.grade.toFixed(1),
+        lastStats.totalScore.toFixed(1) + "/" + lastStats.maxPoints + " Pkt. (" + lastStats.exactPercent.toFixed(2) + " %)",
+        lastMistakes + " Fehler"
+      ];
+      if (ts) summaryParts.push(ts);
+      els.lastResultSummary.textContent = summaryParts.join(" · ");
+      if (els.btnCopyLastRemNote) {
+        if (lastMistakes === 0) {
+          els.btnCopyLastRemNote.disabled = true;
+          els.btnCopyLastRemNote.textContent = "Keine Fehler zum Exportieren";
+        } else {
+          els.btnCopyLastRemNote.disabled = false;
+          els.btnCopyLastRemNote.textContent = "Fehler für RemNote kopieren";
+        }
+      }
+      if (els.lastResultCopyFeedback) {
+        els.lastResultCopyFeedback.textContent = "";
+        els.lastResultCopyFeedback.classList.remove("is-error");
+      }
+      els.lastResultBanner.classList.remove("hidden");
+    } else if (els.lastResultBanner) {
+      els.lastResultBanner.classList.add("hidden");
     }
   }
 
@@ -610,6 +817,24 @@
     renderNavigatorGrid();
     updateTopBar();
     startTimer();
+  }
+
+  function openLastResult() {
+    var last = loadLastResult();
+    if (!last) return;
+    stopTimer();
+    state.durationMinutes = last.durationMinutes || DURATION_PRESETS.defaultMinutes;
+    state.remainingSeconds =
+      typeof last.remainingSeconds === "number" ? last.remainingSeconds : 0;
+    state.answers = last.answers || {};
+    state.flagged = last.flagged || {};
+    state.confidence = last.confidence || {};
+    state.timeSpentSec = last.timeSpentSec || {};
+    state.submittedAtIso = last.submittedAtIso || null;
+    state.reviewFilter = "all";
+    state.reviewModule = "ALL";
+    showView("review");
+    renderReviewScreen();
   }
 
   function startTimer() {
@@ -910,6 +1135,7 @@
     state.phase = "review";
     state.submittedAtIso = new Date().toISOString();
     saveState();
+    saveLastResult();
     showView("review");
     renderReviewScreen();
   }
@@ -1008,6 +1234,21 @@
     );
     els.revModuleFilter.innerHTML = modOpts.join("");
     els.revModuleFilter.value = state.reviewModule;
+
+    if (els.btnCopyRemNote) {
+      var mistakesCount = getRemNoteMistakeItems(stats).length;
+      if (mistakesCount === 0) {
+        els.btnCopyRemNote.disabled = true;
+        els.btnCopyRemNote.textContent = "Keine Fehler zum Exportieren";
+      } else {
+        els.btnCopyRemNote.disabled = false;
+        els.btnCopyRemNote.textContent = "Fehler für RemNote kopieren";
+      }
+    }
+    if (els.remNoteCopyFeedback) {
+      els.remNoteCopyFeedback.textContent = "";
+      els.remNoteCopyFeedback.classList.remove("is-error");
+    }
 
     renderReviewList(stats);
   }
@@ -1375,6 +1616,50 @@
     renderStartScreen();
   });
 
+  if (els.btnOpenLastResult) {
+    els.btnOpenLastResult.addEventListener("click", openLastResult);
+  }
+
+  if (els.btnCopyLastRemNote) {
+    els.btnCopyLastRemNote.addEventListener("click", function () {
+      var last = loadLastResult();
+      if (!last) return;
+      var lastStats = computeExamStats(EXAM_DATA, {
+        answers: last.answers || {},
+        timeSpentSec: last.timeSpentSec || {},
+        confidence: last.confidence || {},
+        flagged: last.flagged || {}
+      });
+      var md = buildRemNoteMistakesMarkdown(EXAM_DATA, lastStats);
+      if (!md) return;
+
+      function showLastFeedback(msg, isError) {
+        if (!els.lastResultCopyFeedback) return;
+        els.lastResultCopyFeedback.textContent = msg;
+        els.lastResultCopyFeedback.classList.toggle("is-error", Boolean(isError));
+        setTimeout(function () {
+          if (els.lastResultCopyFeedback && els.lastResultCopyFeedback.textContent === msg) {
+            els.lastResultCopyFeedback.textContent = "";
+            els.lastResultCopyFeedback.classList.remove("is-error");
+          }
+        }, 2000);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(md)
+          .then(function () {
+            showLastFeedback("Kopiert!", false);
+          })
+          .catch(function () {
+            showLastFeedback("Kopieren fehlgeschlagen", true);
+          });
+      } else {
+        showLastFeedback("Zwischenablage nicht verfügbar", true);
+      }
+    });
+  }
+
   els.btnPrev.addEventListener("click", function () {
     goToQuestion(state.currentIndex - 1);
   });
@@ -1453,6 +1738,39 @@
     state.reviewModule = els.revModuleFilter.value;
     renderReviewList(computeExamStats(EXAM_DATA, state));
   });
+
+  if (els.btnCopyRemNote) {
+    els.btnCopyRemNote.addEventListener("click", function () {
+      var stats = computeExamStats(EXAM_DATA, state);
+      var md = buildRemNoteMistakesMarkdown(EXAM_DATA, stats);
+      if (!md) return;
+
+      function showRemNoteFeedback(msg, isError) {
+        if (!els.remNoteCopyFeedback) return;
+        els.remNoteCopyFeedback.textContent = msg;
+        els.remNoteCopyFeedback.classList.toggle("is-error", Boolean(isError));
+        setTimeout(function () {
+          if (els.remNoteCopyFeedback && els.remNoteCopyFeedback.textContent === msg) {
+            els.remNoteCopyFeedback.textContent = "";
+            els.remNoteCopyFeedback.classList.remove("is-error");
+          }
+        }, 2000);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(md)
+          .then(function () {
+            showRemNoteFeedback("Kopiert!", false);
+          })
+          .catch(function () {
+            showRemNoteFeedback("Kopieren fehlgeschlagen", true);
+          });
+      } else {
+        showRemNoteFeedback("Zwischenablage nicht verfügbar", true);
+      }
+    });
+  }
 
   if (els.btnStartExportPaper) {
     els.btnStartExportPaper.addEventListener("click", function () {
