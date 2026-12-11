@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Probeklausur 1 — SME.01202 (UNIFR BMS 1)</title>
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body>
   <!-- ===================================================================
@@ -247,6 +247,10 @@
         </div>
         <div class="review-actions">
           <button id="btn-copy-remnote" type="button" class="btn">Fehler für RemNote kopieren</button>
+          <label id="remnote-skipped-wrap" class="remnote-skipped-toggle hidden">
+            <input id="chk-remnote-skipped" type="checkbox">
+            <span>inkl. Übersprungene (<span id="remnote-skipped-count">0</span>)</span>
+          </label>
           <span id="remnote-copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
           <button id="btn-export-paper" type="button" class="btn">Prüfungsbogen (.md)</button>
           <button id="btn-export-key" type="button" class="btn">Lösungsschlüssel (.md)</button>
@@ -367,7 +371,7 @@
     <div class="lightbox-hint">Pinch-to-Zoom oder Doppeltippen zum Vergrössern &middot; Ziehen zum Verschieben &middot; Esc zum Schliessen</div>
   </div>
 
-  <script src="./data/exam_1.js?v=4"></script>
-  <script src="./app.js?v=4"></script>
+  <script src="./data/exam_1.js?v=5"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>

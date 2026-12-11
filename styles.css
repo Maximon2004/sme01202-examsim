@@ -645,6 +645,20 @@ button {
   color: var(--crimson, #b91c1c);
 }
 
+.remnote-skipped-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.remnote-skipped-toggle.hidden {
+  display: none;
+}
+
 .figure-caption-bar {
   display: flex;
   flex-wrap: wrap;
